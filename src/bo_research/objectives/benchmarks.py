@@ -108,3 +108,17 @@ def make(name: str) -> Objective:
     if name.startswith("anisoquad"):
         return AnisotropicQuadratic(int(name[9:]))
     raise ValueError(name)
+
+
+ARGMAX = {
+    "forrester": [0.7572487],
+    "branin": [[0.1238938, 0.8166667], [0.5427728, 0.1516667], [0.9616520, 0.1650000]],
+    "hartmann6": [0.20169, 0.150011, 0.476874, 0.275332, 0.311652, 0.6573],
+}
+
+
+def argmax_points(obj):
+    if obj.name.startswith("ackley"):
+        return torch.full((1, obj.d), 0.5)
+    v = torch.tensor(ARGMAX[obj.name], dtype=torch.float64)
+    return v.reshape(-1, obj.d)
