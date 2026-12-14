@@ -1,0 +1,79 @@
+model: CLEAN
+K:
+- 32
+- 64
+T: 128
+banks:
+- two_ls
+- M4
+budgets:
+- 0
+mags:
+- 0
+advs:
+- clean
+seeds:
+  smoke:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  screening:
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+pols:
+- - hp
+  - log
+  - 0
+  - gp
+- - pe
+- - map
+  - log
+  - 0
+  - gp
+- - fixed
+  - gp
+hypothesis: 'HP-GP-TS and PE-GP-TS reproduce their clean qualitative behaviour: close
+  to the true-prior oracle, better than a misspecified fixed prior, no access to the
+  true prior.'
+pass_rule: PASS iff (i) no policy receives p* (static); (ii) for both banks HP-GP-TS
+  and PE-GP-TS mean regret <= the mean regret of the worst fixed prior and paired
+  ratio vs true-prior oracle CI lower end <= 1.5.
+test_id: B0
+label: EXPLORATORY (B Wave-0 INCONCLUSIVE; run at owner's explicit request)
+sigma: 0.25
+delta: 0.1
+banks_def:
+  two_ls:
+  - - rbf
+    - 0.05
+  - - rbf
+    - 0.3
+  M4:
+  - - rbf
+    - 0.04
+  - - rbf
+    - 0.08
+  - - rbf
+    - 0.16
+  - - rbf
+    - 0.32

@@ -1,0 +1,26 @@
+test_id: B9
+label: EXPLORATORY (B Wave-0 INCONCLUSIVE; run at owner's explicit request)
+M:
+- 2
+- 4
+- 8
+T:
+- 128
+- 256
+- 512
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+K: 64
+model: FREQ
+hypothesis: Per-step cost grows linearly in M (O(M K^2) updates + one O(K^3) sample;
+  PE-GP-TS samples every active prior).
+pass_rule: PASS iff no failure and ms/step ratio M=8 vs M=2 <= 4.5 for HP-type methods

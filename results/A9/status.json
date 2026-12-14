@@ -1,0 +1,28 @@
+{
+ "test_id": "A9",
+ "status": "PASS",
+ "hypothesis": "All branch-A methods run in O(K^2) per step (A2: O(K^3)) with no numerical failure.",
+ "seeds": 3,
+ "total_runs": 84,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/A9/aggregate_results.json",
+  "results/A9/config.yaml",
+  "results/A9/raw_results.csv",
+  "results/A9/run_manifest.json",
+  "results/A9/status.json",
+  "results/A9/test_report.md"
+ ],
+ "limitations": [
+  "Single machine (container CPU); absolute times are machine-specific."
+ ],
+ "next_jobs_allowed": [
+  "-"
+ ],
+ "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
+ "timestamp_utc": "2026-12-14T15:24:56.694266+00:00",
+ "model": "FREQ",
+ "primary_metric": "ms per step, peak memory",
+ "pass_rule": "PASS iff no failures and ms/step grows at most linearly in history size for every method",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

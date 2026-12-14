@@ -1,0 +1,75 @@
+model: CLEAN/FREQ
+K:
+- 64
+T: 128
+banks:
+- nonstationary_pair
+budgets:
+- 0
+- 3
+mags:
+- 100.0
+advs:
+- query_adaptive
+seeds:
+  screening:
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+pols:
+- - hp
+  - log
+  - 0
+  - gp
+- - hp
+  - log
+  - 0
+  - rcgp
+- - hp
+  - dpd
+  - 0.1
+  - rcgp
+- - hp
+  - dpd
+  - 0.3
+  - rcgp
+- - hp
+  - dpd
+  - 0.1
+  - gp
+- - pe
+- - map
+  - log
+  - 0
+  - gp
+- - fixed
+  - gp
+- - fixed
+  - rcgp
+hypothesis: When priors agree on the queried region, no method identifies the true
+  prior; regret is unaffected.
+pass_rule: PASS iff results complete and no method's final true-prior weight is reported
+  as an identification claim when the priors agree on >= 90% of queries (descriptive).
+test_id: B5
+label: EXPLORATORY (B Wave-0 INCONCLUSIVE; run at owner's explicit request)
+sigma: 0.25
+delta: 0.1
+banks_def:
+  nonstationary_pair: nonstationary RBF(0.1) pair

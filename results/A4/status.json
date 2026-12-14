@@ -1,0 +1,32 @@
+{
+ "test_id": "A4",
+ "status": "PASS",
+ "hypothesis": "MS-FRCGP layer invariants hold: nesting, monotone sets, x* retained by robust layers, deterministic replay.",
+ "seeds": 5,
+ "total_runs": 120,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/A4/aggregate_results.json",
+  "results/A4/config.yaml",
+  "results/A4/figures/cum_regret.png",
+  "results/A4/raw_results.csv",
+  "results/A4/run_manifest.json",
+  "results/A4/status.json",
+  "results/A4/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening (20-30 seeds); Wave-0 gate INCONCLUSIVE, so no result here supports a paper claim.",
+  "Finite-arm exact engine, synthetic objectives; K <= 128, T <= 512.",
+  "Theory-configured RCGP-UCB widths are vacuous at these T (see reports/A_wave0); '{u}' variants use the upstream practical schedule beta_t = max(1.7 sqrt(2 log(t+1)), 1) without the Psi factor (no guarantee).",
+  "Smoke seeds only (invariant test)."
+ ],
+ "next_jobs_allowed": [
+  "A5-A9"
+ ],
+ "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
+ "timestamp_utc": "2026-12-14T15:24:39.534804+00:00",
+ "model": "FREQ",
+ "primary_metric": "invariant pass rates",
+ "pass_rule": "PASS iff for intersect-mode runs nesting+monotonicity hold at every round, replay is bit-identical, and x* is never removed from robust layers in clean runs (and in >= 90% of corrupted runs).",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

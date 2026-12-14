@@ -1,0 +1,34 @@
+{
+ "test_id": "C4",
+ "status": "INCONCLUSIVE",
+ "hypothesis": "The trajectory-shift amplification (regret change per corruption beyond the direct erased information) is not specific to GP-UCB, and the Gibbsized robust policy (Gibbs-RCGP) has a better robustness/regret trade-off than strong robust baselines.",
+ "seeds": 30,
+ "total_runs": 7560,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/C4/aggregate_results.json",
+  "results/C4/config.yaml",
+  "results/C4/figures/cum_regret.png",
+  "results/C4/raw_results.csv",
+  "results/C4/run_manifest.json",
+  "results/C4/status.json",
+  "results/C4/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening; C Wave-0 INCONCLUSIVE (spec Theorem C1 false as stated; corrected coupling form vacuous for constant eta), so nothing here supports a paper claim.",
+  "Finite-arm exact engine (C1, C2, C4-C6) and the M1 bump family (C3, C7); synthetic objectives only.",
+  "RGP-PE draws are data-dependent: its clean/corrupted pairing is not exact CRN (crn_exact=False).",
+  "GP-TS one-step TV is an MC estimate (512 common-normal samples)."
+ ],
+ "next_jobs_allowed": [
+  "C5",
+  "C6",
+  "C7"
+ ],
+ "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
+ "timestamp_utc": "2026-12-14T15:33:12.447266+00:00",
+ "model": "REP (bump: rep_in_support; gp: rep_value) and FREQ query-adaptive (A = 100 sigma)",
+ "primary_metric": "paired cumulative regret; shift_I/used; coupling proxy",
+ "pass_rule": "C main-branch PASS iff ALL of: (i) under REP the paired mean shift_I (bump) has 95% CI > 0 for GP-UCB[d/3] AND for at least one other policy; (ii) some Gibbs-RCGP variant (eta in {0.1,0.5,1,8,32}, theory or {u} schedule; Holm-corrected over the 7 variants) has corrupted cumulative regret below the best of {FC[0], FC{u}[0], RGP-PE[oracle]} with paired ratio CI upper < 1 in at least one corrupted cell and in no cell CI lower > 1; (iii) its clean ratio vs GP-UCB{u} has CI upper <= 1.25; (iv) the path-wise coupling proxy covers the mean |dR| (mean dR <= mean Bhat) in every cell for every policy with defined q.  FAIL iff (ii) fails with Gibbs-RCGP strictly worse (ratio CI lower > 1) than FC[0] in every corrupted cell, or shift_I CI includes 0 for all policies.  Else INCONCLUSIVE.",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

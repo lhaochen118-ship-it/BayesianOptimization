@@ -1,0 +1,31 @@
+{
+ "test_id": "B0",
+ "status": "PASS",
+ "hypothesis": "HP-GP-TS and PE-GP-TS reproduce their clean qualitative behaviour: close to the true-prior oracle, better than a misspecified fixed prior, no access to the true prior.",
+ "seeds": 20,
+ "total_runs": 480,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/B0/aggregate_results.json",
+  "results/B0/config.yaml",
+  "results/B0/figures/cum_regret.png",
+  "results/B0/raw_results.csv",
+  "results/B0/run_manifest.json",
+  "results/B0/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening (20 seeds); B Wave-0 INCONCLUSIVE, so nothing here supports a paper claim.",
+  "1-D finite arms (K = 32/64), T = 128, synthetic f ~ GP(0, k_{p*}) with p* drawn uniformly from the bank.",
+  "eta = 1 for every hyperprior method (not tuned); the theoretical eta of PE-GP-TS is used as published.",
+  "'best fixed prior in hindsight' is a per-seed oracle (minimum over the bank after the fact): ORACLE."
+ ],
+ "next_jobs_allowed": [
+  "B1-B9"
+ ],
+ "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
+ "timestamp_utc": "2026-12-14T15:26:42.890444+00:00",
+ "model": "CLEAN",
+ "primary_metric": "cumulative regret (clean)",
+ "pass_rule": "PASS iff (i) no policy receives p* (static); (ii) for both banks HP-GP-TS and PE-GP-TS mean regret <= the mean regret of the worst fixed prior and paired ratio vs true-prior oracle CI lower end <= 1.5.",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

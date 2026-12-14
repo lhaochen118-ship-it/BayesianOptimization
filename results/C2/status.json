@@ -1,0 +1,29 @@
+{
+ "test_id": "C2",
+ "status": "PASS",
+ "hypothesis": "A single corrupted observation has a magnitude-free effect on the FC-RCGP acquisition and Gibbs policy (bounded by the derived Lambda), but not on the GP one.",
+ "seeds": 30,
+ "total_runs": 4800,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/C2/aggregate_results.json",
+  "results/C2/config.yaml",
+  "results/C2/figures/tv_vs_magnitude.png",
+  "results/C2/raw_results.csv",
+  "results/C2/run_manifest.json",
+  "results/C2/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening; C Wave-0 INCONCLUSIVE (spec Theorem C1 false as stated; corrected coupling form vacuous for constant eta), so nothing here supports a paper claim.",
+  "Finite-arm exact engine (C1, C2, C4-C6) and the M1 bump family (C3, C7); synthetic objectives only."
+ ],
+ "next_jobs_allowed": [
+  "C3-C7"
+ ],
+ "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
+ "timestamp_utc": "2026-12-14T15:32:28.498708+00:00",
+ "model": "CLEAN history + one FREQ corruption",
+ "primary_metric": "||Da||_inf, TV(pi, pi'), Lambda",
+ "pass_rule": "(post hoc, derived from spec C.7) PASS iff in every case |Da| <= Lambda (magnitude-free FC-RCGP bound), TV <= min(1, eta||Da||) and TV <= magnitude-free bound; and RCGP influence saturates in A/sigma (mean ||Da|| at 1e4 <= 1.1 x at 1e2) while GP grows (>= 50x).",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

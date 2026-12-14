@@ -1,0 +1,32 @@
+{
+ "test_id": "A7",
+ "status": "FAIL",
+ "hypothesis": "MS-FRCGP's clean-regime overhead is at most polylogarithmic in T.",
+ "seeds": 30,
+ "total_runs": 4320,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/A7/aggregate_results.json",
+  "results/A7/config.yaml",
+  "results/A7/figures/clean_regret_vs_T.png",
+  "results/A7/raw_results.csv",
+  "results/A7/run_manifest.json",
+  "results/A7/status.json",
+  "results/A7/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening (20-30 seeds); Wave-0 gate INCONCLUSIVE, so no result here supports a paper claim.",
+  "Finite-arm exact engine, synthetic objectives; K <= 128, T <= 512.",
+  "Theory-configured RCGP-UCB widths are vacuous at these T (see reports/A_wave0); '{u}' variants use the upstream practical schedule beta_t = max(1.7 sqrt(2 log(t+1)), 1) without the Psi factor (no guarantee).",
+  "Three horizons only; slopes are descriptive."
+ ],
+ "next_jobs_allowed": [
+  "A8-A9"
+ ],
+ "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
+ "timestamp_utc": "2026-12-14T15:25:21.398411+00:00",
+ "model": "FREQ",
+ "primary_metric": "log-log slope of mean cumulative regret in T (clean) per method",
+ "pass_rule": "PASS iff the clean regret slope of MS-FRCGP is <= GP-UCB slope + 0.1 in every d and the clean ratio MS-FRCGP/GP-UCB at T=512 has CI upper <= 1.5.  (Wave-0 prediction: FAIL.)",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

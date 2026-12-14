@@ -1,0 +1,31 @@
+{
+ "test_id": "B5",
+ "status": "PASS",
+ "hypothesis": "When priors agree on the queried region, no method identifies the true prior; regret is unaffected.",
+ "seeds": 20,
+ "total_runs": 520,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/B5/aggregate_results.json",
+  "results/B5/config.yaml",
+  "results/B5/figures/cum_regret.png",
+  "results/B5/raw_results.csv",
+  "results/B5/run_manifest.json",
+  "results/B5/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening (20 seeds); B Wave-0 INCONCLUSIVE, so nothing here supports a paper claim.",
+  "1-D finite arms (K = 32/64), T = 128, synthetic f ~ GP(0, k_{p*}) with p* drawn uniformly from the bank.",
+  "eta = 1 for every hyperprior method (not tuned); the theoretical eta of PE-GP-TS is used as published.",
+  "'best fixed prior in hindsight' is a per-seed oracle (minimum over the bank after the fact): ORACLE."
+ ],
+ "next_jobs_allowed": [
+  "B9"
+ ],
+ "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
+ "timestamp_utc": "2026-12-14T15:26:52.248779+00:00",
+ "model": "CLEAN/FREQ",
+ "primary_metric": "cumulative regret (clean f), paired",
+ "pass_rule": "PASS iff results complete and no method's final true-prior weight is reported as an identification claim when the priors agree on >= 90% of queries (descriptive).",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

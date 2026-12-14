@@ -1,0 +1,97 @@
+objectives:
+- bump
+- gp
+d:
+- 1
+K:
+- 64
+T:
+- 128
+budgets:
+- 1
+- 2
+- 4
+- 8
+eps:
+- 0.0
+advs:
+  bump:
+  - rep_in_support
+  - query_adaptive
+  gp:
+  - rep_value
+  - query_adaptive
+seeds:
+  smoke:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  screening:
+  - 200
+  - 201
+  - 202
+  - 203
+  - 204
+  - 205
+  - 206
+  - 207
+  - 208
+  - 209
+  - 210
+  - 211
+  - 212
+  - 213
+  - 214
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  - 220
+  - 221
+  - 222
+  - 223
+  - 224
+  - 225
+  - 226
+  - 227
+  - 228
+  - 229
+pols:
+- GP-UCB[d/3]
+- GP-UCB{u}
+- GP-TS
+- FC[0]
+- FC{u}[0]
+- RGP-PE[oracle]
+- Gibbs-RCGP(0.1)
+- Gibbs-RCGP(0.5)
+- Gibbs-RCGP(1)
+- Gibbs-RCGP(8)
+- Gibbs-RCGP(32)
+- Gibbs-GP(32)
+- Gibbs-RCGP{u}(8)
+- Gibbs-RCGP{u}(32)
+hypothesis: The trajectory-shift amplification (regret change per corruption beyond
+  the direct erased information) is not specific to GP-UCB, and the Gibbsized robust
+  policy (Gibbs-RCGP) has a better robustness/regret trade-off than strong robust
+  baselines.
+pass_rule: 'C main-branch PASS iff ALL of: (i) under REP the paired mean shift_I (bump)
+  has 95% CI > 0 for GP-UCB[d/3] AND for at least one other policy; (ii) some Gibbs-RCGP
+  variant (eta in {0.1,0.5,1,8,32}, theory or {u} schedule; Holm-corrected over the
+  7 variants) has corrupted cumulative regret below the best of {FC[0], FC{u}[0],
+  RGP-PE[oracle]} with paired ratio CI upper < 1 in at least one corrupted cell and
+  in no cell CI lower > 1; (iii) its clean ratio vs GP-UCB{u} has CI upper <= 1.25;
+  (iv) the path-wise coupling proxy covers the mean |dR| (mean dR <= mean Bhat) in
+  every cell for every policy with defined q.  FAIL iff (ii) fails with Gibbs-RCGP
+  strictly worse (ratio CI lower > 1) than FC[0] in every corrupted cell, or shift_I
+  CI includes 0 for all policies.  Else INCONCLUSIVE.'
+test_id: C4
+label: EXPLORATORY (C Wave-0 INCONCLUSIVE; run at owner's explicit request)
+sigma: 0.25
+delta: 0.1
+FREQ_magnitude: 100 sigma
+NMC_TS: 512
+n_jobs: 70

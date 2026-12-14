@@ -1,4 +1,5 @@
 {
+ "label": "Wave-0 unit test (deterministic)",
  "n_cases": 1000,
  "all_ok_spec": true,
  "all_ok_sharp": true,

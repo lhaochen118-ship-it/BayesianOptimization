@@ -1,0 +1,32 @@
+{
+ "test_id": "A0",
+ "status": "PASS",
+ "hypothesis": "Our port of Fast-Slow Alg. 3 (unknown C_add) reproduces the theorem-level behaviour: nesting, robust-layer validity, optimum retention and Lemma-6-type corruption dilution, without receiving C_add.",
+ "seeds": 20,
+ "total_runs": 480,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/A0/aggregate_results.json",
+  "results/A0/config.yaml",
+  "results/A0/figures/cum_regret.png",
+  "results/A0/raw_results.csv",
+  "results/A0/run_manifest.json",
+  "results/A0/status.json",
+  "results/A0/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening (20-30 seeds); Wave-0 gate INCONCLUSIVE, so no result here supports a paper claim.",
+  "Finite-arm exact engine, synthetic objectives; K <= 128, T <= 512.",
+  "Theory-configured RCGP-UCB widths are vacuous at these T (see reports/A_wave0); '{u}' variants use the upstream practical schedule beta_t = max(1.7 sqrt(2 log(t+1)), 1) without the Psi factor (no guarantee).",
+  "The ADD adversary is distribution-aware (knows pi_t) but FS-Alg3 sampling makes its single target mostly miss the robust layer; a stronger layer-aware adversary is not implemented."
+ ],
+ "next_jobs_allowed": [
+  "A1-A9 (all run)"
+ ],
+ "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
+ "timestamp_utc": "2026-12-14T15:24:37.367150+00:00",
+ "model": "ADD",
+ "primary_metric": "robust-layer confidence coverage and x* retention (fraction of runs); cumulative regret",
+ "pass_rule": "PASS iff (i) FS-Alg3 constructor takes no C (static); (ii) nesting+monotonicity hold at every round of every intersect-mode run; (iii) for C_add>0 the robust layers (2^l >= C) keep f inside their running bands in >= 90% of runs (1-delta); (iv) x* retained by robust layers in >= 90% of runs; (v) corruption seen by the first robust layer <= 3 + B0 ln(4(1+log2 T)/delta) in >= 90% of runs.  FAIL if (ii) fails or (iii)/(iv) < 90%.",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

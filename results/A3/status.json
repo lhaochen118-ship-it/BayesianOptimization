@@ -1,0 +1,32 @@
+{
+ "test_id": "A3",
+ "status": "PASS",
+ "hypothesis": "The P-IMQ plateau count estimates T_c with few clean false positives but misses in-plateau corruptions (underestimation for small A/sigma).",
+ "seeds": 30,
+ "total_runs": 1500,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/A3/aggregate_results.json",
+  "results/A3/config.yaml",
+  "results/A3/figures/fnr_vs_magnitude.png",
+  "results/A3/raw_results.csv",
+  "results/A3/run_manifest.json",
+  "results/A3/status.json",
+  "results/A3/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening (20-30 seeds); Wave-0 gate INCONCLUSIVE, so no result here supports a paper claim.",
+  "Finite-arm exact engine, synthetic objectives; K <= 128, T <= 512.",
+  "Theory-configured RCGP-UCB widths are vacuous at these T (see reports/A_wave0); '{u}' variants use the upstream practical schedule beta_t = max(1.7 sqrt(2 log(t+1)), 1) without the Psi factor (no guarantee).",
+  "Descriptive diagnostic test; cannot make A PASS."
+ ],
+ "next_jobs_allowed": [
+  "A4-A9"
+ ],
+ "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
+ "timestamp_utc": "2026-12-14T15:24:39.264940+00:00",
+ "model": "FREQ/CLEAN",
+ "primary_metric": "false positives (clean flagged), false negatives (corrupted unflagged), T_hat_c - T_c",
+ "pass_rule": "PASS iff diagnostics (FP, FN, FPR, FNR, count error) are complete for every cell, for both the theory plateau and the App.-I practical plateau (this test cannot make A PASS).",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

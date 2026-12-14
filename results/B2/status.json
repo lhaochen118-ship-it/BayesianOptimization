@@ -1,0 +1,31 @@
+{
+ "test_id": "B2",
+ "status": "PASS",
+ "hypothesis": "The effect persists as the bank grows (M = 2, 4, 8).",
+ "seeds": 20,
+ "total_runs": 0,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/B2/aggregate_results.json",
+  "results/B2/config.yaml",
+  "results/B2/figures/cum_regret.png",
+  "results/B2/raw_results.csv",
+  "results/B2/run_manifest.json",
+  "results/B2/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening (20 seeds); B Wave-0 INCONCLUSIVE, so nothing here supports a paper claim.",
+  "1-D finite arms (K = 32/64), T = 128, synthetic f ~ GP(0, k_{p*}) with p* drawn uniformly from the bank.",
+  "eta = 1 for every hyperprior method (not tuned); the theoretical eta of PE-GP-TS is used as published.",
+  "'best fixed prior in hindsight' is a per-seed oracle (minimum over the bank after the fact): ORACLE."
+ ],
+ "next_jobs_allowed": [
+  "B5-B9"
+ ],
+ "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
+ "timestamp_utc": "2026-12-14T15:26:46.666395+00:00",
+ "model": "FREQ",
+ "primary_metric": "cumulative regret on clean f (paired); max one-step |Delta log-odds|; final true-prior weight",
+ "pass_rule": "B1-B4 rule (spec B.8): PASS iff (i) the bounded-score/log-odds lemma passes exact numerical checks in every step of every DPD run (|Delta log-odds| <= eta*D_alpha + 1e-9); (ii) clean regret not materially degraded: clean paired ratio DPD-HP-RCGP-TS(0.1)/HP-GP-TS has 95% CI upper <= 1.10; (iii) max one-step |Delta log-odds| of DPD runs does not grow with A/sigma.  Main-branch signal (reported, needs a theorem for branch PASS): DPD-HP-RCGP-TS beats BOTH HP-GP-TS and the best fixed RCGP-TS in hindsight with paired CIs excluding 1 in the corrupted cells.",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

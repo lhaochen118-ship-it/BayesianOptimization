@@ -1,0 +1,31 @@
+{
+ "test_id": "A6",
+ "status": "PASS",
+ "hypothesis": "The robust confidence events hold for oblivious and query-adaptive adversaries but can fail for the value-adaptive adversary.",
+ "seeds": 20,
+ "total_runs": 3120,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/A6/aggregate_results.json",
+  "results/A6/config.yaml",
+  "results/A6/figures/cum_regret.png",
+  "results/A6/raw_results.csv",
+  "results/A6/run_manifest.json",
+  "results/A6/status.json",
+  "results/A6/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening (20-30 seeds); Wave-0 gate INCONCLUSIVE, so no result here supports a paper claim.",
+  "Finite-arm exact engine, synthetic objectives; K <= 128, T <= 512.",
+  "Theory-configured RCGP-UCB widths are vacuous at these T (see reports/A_wave0); '{u}' variants use the upstream practical schedule beta_t = max(1.7 sqrt(2 log(t+1)), 1) without the Psi factor (no guarantee)."
+ ],
+ "next_jobs_allowed": [
+  "A7-A9"
+ ],
+ "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
+ "timestamp_utc": "2026-12-14T15:24:47.941451+00:00",
+ "model": "FREQ",
+ "primary_metric": "E_conf coverage on the uncorrupted subsequence; robust-layer coverage; regret",
+ "pass_rule": "PASS iff for oblivious and query-adaptive adversaries the uncorrupted-subsequence E_conf event and the MS-FRCGP robust-layer bands hold in >= 90% of runs (report value-adaptive separately).",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

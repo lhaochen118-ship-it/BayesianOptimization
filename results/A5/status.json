@@ -1,0 +1,32 @@
+{
+ "test_id": "A5",
+ "status": "PASS",
+ "hypothesis": "MS-FRCGP is magnitude-robust: regret does not grow with A/sigma, no numerical failures.",
+ "seeds": 20,
+ "total_runs": 3120,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/A5/aggregate_results.json",
+  "results/A5/config.yaml",
+  "results/A5/figures/regret_vs_magnitude_Tc4.png",
+  "results/A5/numerical_limit_test.csv",
+  "results/A5/raw_results.csv",
+  "results/A5/run_manifest.json",
+  "results/A5/status.json",
+  "results/A5/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening (20-30 seeds); Wave-0 gate INCONCLUSIVE, so no result here supports a paper claim.",
+  "Finite-arm exact engine, synthetic objectives; K <= 128, T <= 512.",
+  "Theory-configured RCGP-UCB widths are vacuous at these T (see reports/A_wave0); '{u}' variants use the upstream practical schedule beta_t = max(1.7 sqrt(2 log(t+1)), 1) without the Psi factor (no guarantee)."
+ ],
+ "next_jobs_allowed": [
+  "A6-A9"
+ ],
+ "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
+ "timestamp_utc": "2026-12-14T15:25:13.767330+00:00",
+ "model": "FREQ",
+ "primary_metric": "cumulative regret vs A/sigma (paired)",
+ "pass_rule": "PASS iff (i) zero numerical/policy failures (incl. A/sigma up to 1e15 limit test); (ii) for every T_c, the paired ratio MS-FRCGP(A=1e4)/MS-FRCGP(A=10) has CI upper <= 1.10; (iii) MS-FRCGP is competitive with known-T_c FC: paired ratio vs FC[oracle] CI upper <= 1.10.",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}
