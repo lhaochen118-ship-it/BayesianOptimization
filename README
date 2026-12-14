@@ -1,1 +1,23 @@
+BayesianOptimization research programme: JARBO / MABO / FRG-BO
+===============================================================
 
+Start here: reports/RESEARCH_LOG_AND_HANDOFF.md
+  Full handoff: hypotheses, reasoning, findings, deviations, open questions, next steps.
+
+Status (2026-12-14)
+  JARBO   STOP
+  FRG-BO  STOP
+  MABO    continue as theory (no theorem yet)
+
+Reports (reports/)
+  FINAL_RESEARCH_REPORT.md           decision matrix and per-test findings
+  EXPERIMENTAL_SUMMARY.md            tables, CIs, runtimes, reproduction commands
+  MATHEMATICAL_VERIFICATION.md       proofs, derived lemmas, counterexamples, open claims
+  PAPER_RECOMMENDATION.md            publication options and readiness
+  WORKSHOP_NOTE_NEGATIVE_RESULTS.md  draft workshop note from the negative results
+  PRIOR_ART_NOTES.md                 verified papers and leads
+
+Per-test artifacts: results/<TEST>/  (J0 J1 J2 J2R J3 J4R J5 F1 F2 F3 F3R M1 M2 M3 M3C M4)
+Original spec:      handoff/
+Owner rules:        OPERATING_RULES.md
+Code:               src/bo_research/, experiments/, tools/kaggle_ops.py, jobs/kaggle/
