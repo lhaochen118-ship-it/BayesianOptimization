@@ -1,0 +1,37 @@
+test_id: F3R
+version: '1.0'
+benchmarks:
+- branin
+- hartmann6
+- anisoquad10
+n_rule: 10*d+10 scrambled Sobol points
+noise_std_rel: 0.05
+budgets:
+- 2
+- 4
+- 8
+magnitudes_rel:
+- 10.0
+- 100.0
+magnitude_unit: std of clean f over design
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+n_query: 48
+query_design: Sobol + incumbent
+models:
+- gp (BoTorch MLL, Standardize)
+- rcgp (upstream forrester config)
+primary_metric: median relative Frobenius distortion D_G, paired RCGP vs GP per (bench,
+  C, A) cell
+pass_rule: RCGP median D_G < GP median D_G with paired Wilcoxon p<0.01 in >= 9 of
+  18 cells, and RCGP-vs-clean-GP distortion also lower than GP in those cells
+redesign: robust outcome scaling (median/MAD) before RCGP, standardize=False

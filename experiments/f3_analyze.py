@@ -7,7 +7,7 @@ from bo_research.experiment_runner.artifacts import TestDir
 res, cfg = [], None
 for f in sorted(glob.glob(os.path.join(sys.argv[1], "**", "F3_shard*.json"), recursive=True)):
     j = json.load(open(f)); cfg = j["config"]; res += j["results"]
-td = TestDir("F3"); td.write_config(cfg)
+td = TestDir(cfg.get("test_id", "F3")); td.write_config(cfg)
 df = pd.DataFrame(res); df.to_csv(td.path("raw_results.csv"), index=False)
 failed = int(df["failed"].notna().sum()) if "failed" in df else 0
 ok = df[df["failed"].isna()] if "failed" in df else df

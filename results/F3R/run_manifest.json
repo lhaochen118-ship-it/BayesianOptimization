@@ -1,0 +1,19 @@
+{
+ "test_id": "F3R",
+ "run_id": "F3R-2026-12-14T10:03:10.368780+00:00",
+ "git_commit": "17c6aa4cbc665d0ca90641fec086f8f5581b542e",
+ "config_path": "results/F3R/config.yaml",
+ "seed": 0,
+ "python_version": "3.12.3",
+ "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "device": "cpu",
+ "cuda_version": null,
+ "notes": [
+  "Kaggle CPU, upstream RCGP env"
+ ],
+ "torch_version": "2.15.0+cpu",
+ "botorch_version": "0.18.1",
+ "gpytorch_version": "1.15.2",
+ "start_time_utc": "2026-12-14T10:03:10.368780+00:00",
+ "end_time_utc": "2026-12-14T10:03:10.422822+00:00"
+}

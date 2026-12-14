@@ -1,0 +1,24 @@
+{
+ "test_id": "F3R",
+ "status": "FAIL",
+ "hypothesis": "F3-R: with robust median/MAD outcome scaling, RCGP Fisher geometry is more stable than GP's under corruption",
+ "seeds": 10,
+ "total_runs": 180,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/F3R/aggregate_results.json",
+  "results/F3R/config.yaml",
+  "results/F3R/raw_results.csv",
+  "results/F3R/run_manifest.json",
+  "results/F3R/test_report.md"
+ ],
+ "limitations": [
+  "single redesign attempt (no sweeps)",
+  "upstream RCGP weighting otherwise unchanged",
+  "random corruption only"
+ ],
+ "next_jobs_allowed": [],
+ "commit": "17c6aa4cbc665d0ca90641fec086f8f5581b542e",
+ "timestamp_utc": "2026-12-14T10:03:24.664915+00:00",
+ "decision": "FRG-BO stop; F4 blocked"
+}
