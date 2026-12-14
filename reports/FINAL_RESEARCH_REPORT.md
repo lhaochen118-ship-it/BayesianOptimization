@@ -49,7 +49,13 @@ Every number below comes from `results/<TEST>/` artifacts. No test was rerun sel
   - Six-expert (ν, C) aggregation with clipped log-score rewards gives median G_T = 1.08. It beats the non-robust fixed expert in 5/6 cells.
   - The corruption budget is identified; smoothness is not.
   - The true-parameter oracle is not the best expert at T=100.
-- **M3C confirmation (W3-B; 30 fresh seeds, adaptive "hide" adversary, hindsight comparator):** __M3C_SUMMARY__
+- **M3C confirmation (W3-B; 30 fresh seeds, adaptive "hide" adversary, hindsight comparator):** **PASS.**
+  - 1,260 runs, 0 failed.
+  - Median G = 1.03; adapt_both beats fixed in 5/6 cells.
+  - G's CI lies above 1 in 2/6 cells (+5 %, +12 %). The gap to the best single expert in hindsight is ≤ 13 % (cell level).
+  - Ignoring the adaptive adversary costs 1.5–3.2×.
+  - The corruption budget is identified: 63–93 % of the final weight sits on the right C. Smoothness is not.
+  - The ORACLE is the best single expert in only 3/6 cells.
 - **M4 (INCONCLUSIVE, diagnostic).** Regret slopes in T are steeper than −β/(2β+d); the CI contains the reference in 2/8 a=0 cells. The slope partly restates the construction (Δ_T is set at the critical rate). Identification error is flat in T at a=0, as critical scaling predicts. Corruption raises error in d=2.
 
 ## 3. Prior-art comparison (details: `reports/PRIOR_ART_NOTES.md`)

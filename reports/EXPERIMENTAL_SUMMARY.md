@@ -26,7 +26,7 @@ Each test's full artifacts are in `results/<TEST>/`: config.yaml, run_manifest.j
 | M1 packing + KL + Fano | **PASS** | 1,500 (0) | 5 | KL chain rule = LLR (d ≤ 2); Fano consistent 54/54 | local |
 | M2 corruption lower bound | INCONCLUSIVE (H-M2 supported) | 7,000 (0) | 5 | KL monotone 61/72; d=2 GP-UCB KL 1.16 → 0.15; 3.3 informative obs lost per corruption (random: 1.0) | local |
 | M3 adaptation gap (pilot) | **PASS** (screening) | 300 (0) | 10 | median G_both 1.08; beats fixed 5/6; C identified, ν not | Kaggle CPU ×3 |
-| M3C confirmation | see `results/M3C/` | 1,260 | 30 (200–229) | see §3 | Kaggle CPU ×6 |
+| M3C confirmation | **PASS** | 1,260 (0) | 30 (200–229) | median G 1.03; beats fixed 5/6; hindsight gap ≤ 13 %; fixed costs 1.5–3.2× under adaptive corruption | Kaggle CPU ×6 |
 | M4 regret scaling | INCONCLUSIVE (diagnostic) | 10,240 (0) | 20 | a=0 CI contains −β/(2β+d) in 2/8 cells; identification error flat in T | local |
 
 Blocked by gates, never run: **J6** (needs J5 PASS) and **F4** (needs F3/F3-R PASS).
@@ -73,7 +73,16 @@ Paired bootstrap 95 % CIs vs the best robust baseline:
 | 2, 2 | −0.33 | −0.65 [−0.84, −0.46] | −1.11 [−1.26, −0.94] |
 
 ## 3. M3 confirmation (W3-B)
-See `results/M3C/test_report.md`, summarised in `reports/FINAL_RESEARCH_REPORT.md` §2.3.
+| true ν, C | G = both/oracle [CI] | H_cell [CI] | fixed/oracle | win-rate vs fixed |
+|---|---|---|---|---|
+| 1.5, 0 | 1.05 [1.02, 1.17] | 1.05 [1.02, 1.17] | 1.19 | 0.53 |
+| 1.5, 1 | 1.12 [1.00, 1.22] | 1.12 [1.00, 1.22] | 3.20 | 0.90 |
+| 1.5, 3 | 0.99 [0.87, 1.23] | 1.00 [0.92, 1.18] | 1.54 | 0.93 |
+| 2.5, 0 | 1.01 [0.88, 1.12] | 0.99 [0.92, 1.15] | 1.00 | 0.43 |
+| 2.5, 1 | 0.94 [0.81, 1.04] | 1.07 [0.93, 1.18] | 3.07 | 0.97 |
+| 2.5, 3 | 1.13 [0.92, 1.37] | 1.13 [0.92, 1.32] | 1.67 | 0.93 |
+
+fixed/oracle is the ratio of medians. Full table: `results/M3C/test_report.md`.
 
 ## 4. Figures
 - `results/J0/figures/regret_comparison_multiseed.png`

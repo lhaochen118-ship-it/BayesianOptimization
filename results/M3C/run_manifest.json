@@ -1,0 +1,19 @@
+{
+ "test_id": "M3C",
+ "run_id": "M3C-2026-12-14T12:13:29.237843+00:00",
+ "git_commit": "bcdf4da564f46e67f1a8660f6ad63e5fc1b0ed2f",
+ "config_path": "results/M3C/config.yaml",
+ "seed": 200,
+ "python_version": "3.12.3",
+ "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "device": "cpu",
+ "cuda_version": null,
+ "notes": [
+  "Kaggle CPU, 6 shards x 4 processes (3 accounts x 2 sessions)"
+ ],
+ "torch_version": "2.15.0+cpu",
+ "botorch_version": "0.18.1",
+ "gpytorch_version": "1.15.2",
+ "start_time_utc": "2026-12-14T12:13:29.237843+00:00",
+ "end_time_utc": "2026-12-14T12:13:29.836829+00:00"
+}

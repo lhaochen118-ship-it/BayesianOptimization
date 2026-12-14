@@ -1,0 +1,28 @@
+{
+ "test_id": "M3C",
+ "status": "PASS",
+ "hypothesis": "H-M3 confirmation: adaptation to (nu,C) costs a bounded factor vs oracle under adaptive corruption",
+ "seeds": 30,
+ "total_runs": 1260,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/M3C/aggregate_results.json",
+  "results/M3C/config.yaml",
+  "results/M3C/raw_results.csv",
+  "results/M3C/run_manifest.json",
+  "results/M3C/status.json",
+  "results/M3C/test_report.md"
+ ],
+ "limitations": [
+  "d=2, T=100 only",
+  "bank contains the true C",
+  "H_seed biased upward by min-of-6 selection",
+  "no regret theorem; heuristic aggregation"
+ ],
+ "next_jobs_allowed": [
+  "theory work (no further gated experiments)"
+ ],
+ "commit": "bcdf4da564f46e67f1a8660f6ad63e5fc1b0ed2f",
+ "timestamp_utc": "2026-12-14T12:14:15.964229+00:00",
+ "decision": "confirmed: budget identified, smoothness not; median G 1.03, adapt_both beats fixed 5/6"
+}

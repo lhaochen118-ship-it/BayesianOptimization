@@ -10,7 +10,7 @@ This document keeps four questions separate: mathematical novelty, empirical val
 **Actual contribution so far (empirical and diagnostic).**
 1. A validated lower-bound harness: a C^∞ bump packing with verified constants, the chain-rule adaptive KL checked against the LLR, and Fano consistency (M1).
 2. An empirical finding. Under replacement corruption, an adaptive policy (GP-UCB) loses about 3.3 informative observations per corruption, versus exactly 1 for a non-adaptive policy (M2, d=2). A value-aware adversary achieves the same suppression with fewer than half the corruptions.
-3. Expert aggregation over (smoothness, budget) identifies the corruption budget from clipped predictive log-scores, but not smoothness (M3; M3C: __M3C_SHORT__).
+3. Expert aggregation over (smoothness, budget) identifies the corruption budget from clipped predictive log-scores, but not smoothness (M3; M3C: with 30 fresh seeds and a value-adaptive adversary, median G = 1.03, a hindsight gap ≤ 13 %, and an ignore-corruption cost of 1.5–3.2×).
 
 **Closest prior work.**
 - Locatelli & Carpentier (COLT 2018) and Hadiji (NeurIPS 2019): the cost of adapting to smoothness.
