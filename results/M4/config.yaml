@@ -1,0 +1,47 @@
+test_id: M4
+version: '1.0'
+dimensions:
+- 1
+- 2
+smoothness:
+- 1
+- 2
+T:
+- 64
+- 128
+- 256
+budget_exponents:
+- 0.0
+- 0.14285714285714285
+- 0.25
+- 0.3333333333333333
+adversary: query_value_adaptive
+policies:
+- random
+- gp_ucb
+seeds:
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+- 110
+- 111
+- 112
+- 113
+- 114
+- 115
+- 116
+- 117
+- 118
+- 119
+max_functions_per_config: 6
+primary_metric: log-log slope of mean simple regret vs T per (d,beta,a,policy) with
+  bootstrap CI; compare to -beta/(2beta+d)
+pass_rule: 'diagnostic only: report slopes/CIs; ''consistent'' if the a=0 CI contains
+  -beta/(2beta+d)'
