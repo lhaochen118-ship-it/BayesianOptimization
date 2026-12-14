@@ -1,0 +1,36 @@
+test_id: F1
+version: '1.0'
+dtype: float64
+dimensions:
+- 1
+- 2
+- 6
+- 10
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+n_train: 25
+n_query: 40
+kernels:
+- rbf
+- matern52
+noise_vars:
+- 0.01
+- 0.0001
+- 1.0e-06
+sigma_definition: latent posterior std (noise excluded)
+symmetry_tolerance: 1.0e-08
+psd_tolerance: 1.0e-08
+fd_step: 1.0e-06
+fd_rel_tolerance: 1.0e-05
+botorch_crosscheck: true
+pass_rule: symmetric & PSD within tol everywhere; autodiff vs FD rel err < 1e-5 on
+  non-degenerate points; posterior matches BoTorch

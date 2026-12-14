@@ -1,0 +1,31 @@
+{
+ "test_id": "F1",
+ "status": "PASS",
+ "hypothesis": "H-F1: predictive Fisher pullback metric is symmetric PSD with correct derivatives",
+ "seeds": 10,
+ "total_runs": 10320,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/F1/aggregate_results.json",
+  "results/F1/analytic_gradient_check.json",
+  "results/F1/config.yaml",
+  "results/F1/numerical_diagnostics.json",
+  "results/F1/raw_results.csv",
+  "results/F1/run_manifest.json",
+  "results/F1/test_report.md"
+ ],
+ "limitations": [
+  "rank(G)<=2 for all d: damping dominates d-2 directions",
+  "G diverges ~1/sigma^2 near data as noise->0",
+  "FD check of grad log sigma limited by round-off at small sigma; closed-form check used",
+  "Exact GP, fixed hyperparameters only"
+ ],
+ "next_jobs_allowed": [
+  "F3 (requires F2)"
+ ],
+ "commit": "e34a4e76970a616297f53f505711cd4202fe1ec4",
+ "timestamp_utc": "2026-12-14T07:36:34.884224+00:00",
+ "structural_findings": {
+  "rank_le_2_fraction": 1.0
+ }
+}

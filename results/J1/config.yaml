@@ -1,0 +1,51 @@
+test_id: J1
+version: '1.0'
+dtype: float64
+fixed_hyperparameters: true
+dimensions:
+- 1
+- 2
+- 6
+- 10
+corrupted_points:
+- 1
+- 2
+- 3
+- 4
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+n_points: 30
+n_query: 1000
+kernel: rbf
+outputscale: 1.0
+lengthscale_rule: 0.25*sqrt(d) (isotropic)
+noise_regimes:
+  well: 0.01
+  ill: 1.0e-08
+corruption_magnitudes:
+- 10.0
+- 100.0
+identity_tolerance: 1.0e-07
+bound_tolerance: 1.0e-08
+well_conditioned_threshold_condK: 100000000.0
+primary_metric: max identity error over well-conditioned cases
+pass_rule: all well-conditioned cases identity_error<1e-7 and bound_violation<1e-8

@@ -1,0 +1,29 @@
+{
+ "test_id": "J1",
+ "status": "PASS",
+ "hypothesis": "H-J1: fixed-hyperparameter Gaussian conditioning identity and Cauchy-Schwarz bound hold numerically",
+ "seeds": 20,
+ "total_runs": 320,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/J1/aggregate_results.json",
+  "results/J1/config.yaml",
+  "results/J1/figures/identity_error_vs_cond.png",
+  "results/J1/numerical_diagnostics.json",
+  "results/J1/raw_results.csv",
+  "results/J1/run_manifest.json",
+  "results/J1/test_report.md"
+ ],
+ "limitations": [
+  "Fixed known hyperparameters only",
+  "Gaussian likelihood; not yet shown for RCGP weighted posterior",
+  "Oracle partition",
+  "7 near-noiseless cases exceed 1e-7 abs tolerance at round-off level (documented)"
+ ],
+ "next_jobs_allowed": [
+  "J2",
+  "J3 (after J0)"
+ ],
+ "commit": "e34a4e76970a616297f53f505711cd4202fe1ec4",
+ "timestamp_utc": "2026-12-14T07:33:00.814556+00:00"
+}

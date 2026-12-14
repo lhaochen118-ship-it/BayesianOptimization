@@ -1,0 +1,35 @@
+test_id: M1
+version: '1.0'
+dimensions:
+- 1
+- 2
+- 4
+smoothness:
+- 1
+- 2
+T:
+- 64
+- 128
+- 256
+h0: 0.125
+kappa: 1.0
+sigma: 1.0
+policies:
+- random
+- gp_ucb
+- gp_ts
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+max_functions_per_config: 6
+policy_hyperparameters: Matern52, lengthscale=h, outputscale=Delta^2, noise=sigma^2,
+  sqrt_beta=2 (assumed-class expert)
+decoder: matched filter over bump family (harness only)
+kl_estimators:
+- chain-rule quadratic E_j[sum (f_j-f_0)^2]/(2 s^2)
+- MC log-likelihood ratio
+primary_metric: 'Fano consistency: empirical identification error >= Fano bound; smoothness/separation
+  checks'
