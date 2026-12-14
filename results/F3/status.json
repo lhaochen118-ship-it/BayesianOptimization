@@ -1,0 +1,27 @@
+{
+ "test_id": "F3",
+ "status": "FAIL",
+ "hypothesis": "H-F3: corruption distorts GP Fisher geometry more than RCGP Fisher geometry",
+ "seeds": 10,
+ "total_runs": 180,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/F3/aggregate_results.json",
+  "results/F3/config.yaml",
+  "results/F3/raw_results.csv",
+  "results/F3/run_manifest.json",
+  "results/F3/test_report.md"
+ ],
+ "limitations": [
+  "upstream RCGP config only",
+  "Fisher metric collapses (variance inflation) for both models",
+  "random corruption only",
+  "10 seeds"
+ ],
+ "next_jobs_allowed": [
+  "F3-R (redesign test)"
+ ],
+ "commit": "d9002c0ecb0dd43c9cd72cab409db2e904bf8ee6",
+ "timestamp_utc": "2026-12-14T09:57:53.192541+00:00",
+ "decision": "reject H-F3; F4 blocked unless F3-R passes"
+}
