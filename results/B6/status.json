@@ -1,0 +1,32 @@
+{
+ "test_id": "B6",
+ "status": "PASS",
+ "hypothesis": "With the true kernel outside the bank, compare to the best fixed prior in hindsight.",
+ "seeds": 20,
+ "total_runs": 600,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/B6/aggregate_results.json",
+  "results/B6/config.yaml",
+  "results/B6/figures/cum_regret.png",
+  "results/B6/raw_results.csv",
+  "results/B6/run_manifest.json",
+  "results/B6/status.json",
+  "results/B6/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening (20 seeds); B Wave-0 INCONCLUSIVE, so nothing here supports a paper claim.",
+  "1-D finite arms (K = 32/64), T = 128, synthetic f ~ GP(0, k_{p*}) with p* drawn uniformly from the bank.",
+  "eta = 1 for every hyperprior method (not tuned); the theoretical eta of PE-GP-TS is used as published.",
+  "'best fixed prior in hindsight' is a per-seed oracle (minimum over the bank after the fact): ORACLE."
+ ],
+ "next_jobs_allowed": [
+  "B9"
+ ],
+ "commit": "0214fff6e2ab21d8c2b196967948c535dec55175",
+ "timestamp_utc": "2026-12-14T15:35:24.830861+00:00",
+ "model": "CLEAN/FREQ",
+ "primary_metric": "cumulative regret (clean f), paired",
+ "pass_rule": "PASS iff results complete; comparator = best fixed prior in hindsight (descriptive).",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

@@ -12,6 +12,10 @@
 
 **Runs.** 480 total, 0 failed; seeds: 20.
 
+## Interpretation
+
+Clean reproduction: HP-GP-TS and PE-GP-TS stay between the true-prior oracle and the worst fixed prior in every bank/K cell; neither receives p*.
+
 ## Pass-rule components
 
 | component | ok |

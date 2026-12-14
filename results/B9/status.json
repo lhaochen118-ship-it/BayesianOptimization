@@ -1,0 +1,29 @@
+{
+ "test_id": "B9",
+ "status": "PASS",
+ "hypothesis": "Per-step cost grows linearly in M.",
+ "seeds": 10,
+ "total_runs": 270,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/B9/aggregate_results.json",
+  "results/B9/config.yaml",
+  "results/B9/figures/ms_per_step_vs_M.png",
+  "results/B9/raw_results.csv",
+  "results/B9/run_manifest.json",
+  "results/B9/status.json",
+  "results/B9/test_report.md"
+ ],
+ "limitations": [
+  "Container CPU, single process per run."
+ ],
+ "next_jobs_allowed": [
+  "-"
+ ],
+ "commit": "0214fff6e2ab21d8c2b196967948c535dec55175",
+ "timestamp_utc": "2026-12-14T15:35:26.406411+00:00",
+ "model": "FREQ",
+ "primary_metric": "ms/step",
+ "pass_rule": "PASS iff no failure and ms/step ratio M=8 vs M=2 <= 4.5 for HP-type methods",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

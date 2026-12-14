@@ -12,6 +12,13 @@
 
 **Runs.** 7560 total, 0 failed; seeds: 30.
 
+## Interpretation
+
+(1) Trajectory shift is policy-specific.  Under REP on the finite bump, GP-UCB's shift is small and not significant (shift_N/used 0.48, shift_I CI includes 0), while GP-TS shows a large positive shift (2.91 support visits lost per corruption beyond the 1 erased, dR about +20).  So the M2 'amplification' is not a generic GP-UCB property in this finite setting; it appears for the randomised GP-TS.  Under FREQ (A = 100 sigma) every non-robust policy loses the bump region after one corruption (dR about 80-104), every RCGP policy is unaffected.
+(2) Gibbs-RCGP with the spec grid eta in {0.1, 0.5, 1} is close to uniform sampling: clean regret 108-173 vs 23-43 for the UCB/TS baselines.  Larger eta (32) approaches RCGP-UCB: clean 43-50 (bump), 27-30 (gp), and the lowest sensitivity among competitive policies under rep_value on the GP objective (dR 16 vs 22-26 for FC[0] / FC{u}[0]), but no Gibbs variant beats the best robust baseline with Holm-significance in any cell and none meets the clean-cost bound (ratio vs GP-UCB{u} <= 1.25).
+(3) The coupling proxy B_hat covers mean dR in every cell but is vacuous (B_hat / (G T) about 0.93-0.96 except for near-uniform Gibbs policies), confirming the Wave-0 analysis.
+Verdict INCONCLUSIVE by the frozen rule (the FAIL clause 'strictly worse than FC[0] in every corrupted cell' is not met).  Substantively negative for the Gibbs method: randomisation lowers sensitivity only by paying clean regret.
+
 ## Pass-rule components
 
 | component | ok |

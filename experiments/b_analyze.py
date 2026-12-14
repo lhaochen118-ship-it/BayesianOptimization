@@ -135,7 +135,33 @@ def main_rule(t, d, cell, lemma_res):
     return conds, cr, dd.to_dict(), bound, sig
 
 
-NOTE = {}
+NOTE = {
+ "B0": "Clean reproduction: HP-GP-TS and PE-GP-TS stay between the true-prior oracle and the worst fixed prior in every "
+       "bank/K cell; neither receives p*.",
+ "B1": "Two kernels, FREQ query-adaptive A = 100 sigma.  DPD-HP-RCGP-TS(0.1) has 0.11-0.21x the regret of HP-GP-TS and "
+       "0.69-0.76x that of HP-RCGP-TS[log] (CIs exclude 1), but 1.11-1.34x the best fixed RCGP-TS in hindsight (ORACLE), so "
+       "the spec's main-branch signal ('beats both') is NOT met.  Most of the gain over HP-GP-TS comes from the robust "
+       "per-prior surrogate (see B8), a smaller part from the bounded score (B7).",
+ "B2": "",
+ "B3": "Magnitude: at A/sigma = 1 and 10 (corruptions inside the RCGP plateau) the robust variants give no or little gain "
+       "(ratio vs HP-GP-TS 1.02 / 0.94); at 1e2 and 1e4 the ratio is 0.26 / 0.19.  The DPD one-step log-odds change stays "
+       "<= eta*D_alpha = 10.48 at every magnitude, while the log score under the same RCGP surrogate jumps by up to 3.9e3 (A = 1e2) and 3.8e7 nats (A = 1e4).",
+ "B4": "Hyperprior-targeted attacks (adversary knows weights and predictive laws, picks y to maximise the wrong prior's "
+       "score gain): DPD-HP-RCGP-TS still beats HP-GP-TS in most cells but is WORSE than HP-RCGP-TS[log] in several "
+       "(e.g. M4, C = 3/5, query attack: ratio 1.53 / 1.44, CI > 1) and 1.3-3.7x the best fixed RCGP-TS.  A bounded score "
+       "bounds the per-corruption push (<= 10.5 nats at alpha = 0.1) but does not make it small: the attacker spends "
+       "every corruption at the bound.  Negative result for the 'bounded score => robust selection' intuition.",
+ "B5": "Indistinguishable priors: final true-prior weights 0.35-0.67 (no identification).  Clean regret is the same for "
+       "all selectors (16.8-19.2); under C = 3 the RCGP-surrogate selectors stay at 21.5-23.6 vs about 100-109 for GP ones.",
+ "B6": "True kernel (Matern-1/2) outside the bank, C = 3: best fixed RCGP-TS in hindsight (ORACLE) 47.1; among the "
+       "selectors HP-RCGP-TS[log] 58.6 < DPD(0.3) 62.4 < DPD(0.1) 73.9 << HP-GP-TS 171.  DPD is not the best selector here.",
+ "B7": "Score ablation (RCGP surrogate fixed): DPD (alpha 0.1 or 0.3) / log = 0.77 (CI [0.65, 0.89]) at A = 1e4 sigma "
+       "(PASS of the frozen rule), BUT the simple clipped log score (k = 3) is better still (25.4 vs DPD 27.1-27.2 vs log "
+       "35.2; best fixed RCGP-TS in hindsight 19.2).  The gain comes from bounding the score, not from DPD specifically.",
+ "B8": "Posterior ablation: the RCGP surrogate cuts regret to 0.18-0.33x of the GP surrogate with the same score "
+       "(all CIs exclude 1) - the dominant effect.  Robust weights on a non-robust posterior (HP-GP-TS[DPD]) do not help.",
+ "B9": "Per-step cost about 0.25-0.8 ms at K = 64; M = 8 / M = 2 ratio 1.3-2.2 for HP-type methods (sub-linear in M "
+       "because the O(K^3) TS sample of the selected prior dominates)."}
 
 
 def run_main(t):
@@ -196,11 +222,10 @@ def b0():
 def desc(t, cell, extra_rule):
     c = CFG[t]; d = load(t); n_runs = len(d)
     d = add_oracles(d, cell)
-    rows = cell_table(d[d.policy.isin(PANEL + ["HP-RCGP-TS[clipped_log,eta=1]", "HP-RCGP-TS[clipped-log,eta=1]",
-                                                "GP-TS[best fixed in hindsight, ORACLE]"])], cell, [LOGR, LOGG, "RCGP-TS[best fixed in hindsight, ORACLE]"])
+    rows = cell_table(d[d.policy.isin(PANEL) | d.policy.str.contains("clip")], cell, [LOGR, LOGG, "RCGP-TS[best fixed in hindsight, ORACLE]"])
     conds, txt = extra_rule(d)
     st = "PASS" if all(conds.values()) else ("FAIL" if t in ("B7", "B8") else "INCONCLUSIVE")
-    fig(t, d, cell, [p for p in PANEL if p in set(d.policy)] + sorted(p for p in set(d.policy) if "clipped" in p), t)
+    fig(t, d, cell, [p for p in PANEL if p in set(d.policy)] + sorted(p for p in set(d.policy) if "clip" in p), t)
     body = "\n".join(["## Pass-rule components", "", md_table([{"component": k, "ok": v} for k, v in conds.items()], ["component", "ok"]),
                       "", txt, "", "## Regret table", "", md_table(rows, list(rows[0]))])
     finalize(t, st, c["hypothesis"], c["model"], len(set(d.seed)), n_runs, 0, "cumulative regret (clean f), paired",

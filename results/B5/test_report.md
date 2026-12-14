@@ -10,7 +10,11 @@
 
 **Pass rule (frozen before the run).** PASS iff results complete and no method's final true-prior weight is reported as an identification claim when the priors agree on >= 90% of queries (descriptive).
 
-**Runs.** 520 total, 0 failed; seeds: 20.
+**Runs.** 440 total, 0 failed; seeds: 20.
+
+## Interpretation
+
+Indistinguishable priors: final true-prior weights 0.35-0.67 (no identification).  Clean regret is the same for all selectors (16.8-19.2); under C = 3 the RCGP-surrogate selectors stay at 21.5-23.6 vs about 100-109 for GP ones.
 
 ## Pass-rule components
 

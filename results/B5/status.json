@@ -3,7 +3,7 @@
  "status": "PASS",
  "hypothesis": "When priors agree on the queried region, no method identifies the true prior; regret is unaffected.",
  "seeds": 20,
- "total_runs": 520,
+ "total_runs": 440,
  "failed_runs": 0,
  "artifacts": [
   "results/B5/aggregate_results.json",
@@ -11,6 +11,7 @@
   "results/B5/figures/cum_regret.png",
   "results/B5/raw_results.csv",
   "results/B5/run_manifest.json",
+  "results/B5/status.json",
   "results/B5/test_report.md"
  ],
  "limitations": [
@@ -22,8 +23,8 @@
  "next_jobs_allowed": [
   "B9"
  ],
- "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
- "timestamp_utc": "2026-12-14T15:26:52.248779+00:00",
+ "commit": "0214fff6e2ab21d8c2b196967948c535dec55175",
+ "timestamp_utc": "2026-12-14T15:35:24.224842+00:00",
  "model": "CLEAN/FREQ",
  "primary_metric": "cumulative regret (clean f), paired",
  "pass_rule": "PASS iff results complete and no method's final true-prior weight is reported as an identification claim when the priors agree on >= 90% of queries (descriptive).",

@@ -6,24 +6,24 @@
   "ii_clean_ratio_DPD_vs_HP-GP-TS_ci_upper_le_1.10": true
  },
  "clean_ratio": {
-  "n": 20,
-  "mean_a": 22.044928492633105,
-  "mean_b": 21.23702462203239,
-  "median_a": 17.260049993883726,
-  "median_b": 16.283335231750222,
-  "mean_diff": 0.8079038706007138,
+  "n": 40,
+  "mean_a": 23.405483606545744,
+  "mean_b": 22.734331137496316,
+  "median_a": 18.409805337516612,
+  "median_b": 17.16083779545501,
+  "mean_diff": 0.6711524690494252,
   "diff_ci": [
-   -0.08632582803927961,
-   1.7967206069306942
+   -0.04654804755176281,
+   1.4181567481810244
   ],
-  "median_diff": 0.23128185276557467,
-  "ratio_of_means": 1.0380422344927995,
+  "median_diff": 0.3243935528582318,
+  "ratio_of_means": 1.0295215401319848,
   "ratio_ci": [
-   0.9961999448567387,
-   1.0947796967839194
+   0.9979699699416845,
+   1.0674738045318397
   ],
-  "win_rate": 0.275,
-  "wilcoxon_p": 0.04153149119305514
+  "win_rate": 0.2875,
+  "wilcoxon_p": 0.009570780775892698
  },
  "max_dlogodds_by_A": {
   "100.0": 10.26971366688672
@@ -77,6 +77,7 @@
  ],
  "signal": [
   {
+   "T": 128,
    "budget": 1,
    "vs_HP-GP-TS": 0.20686556512752174,
    "ci1": [
@@ -96,6 +97,7 @@
    "beats_both": false
   },
   {
+   "T": 128,
    "budget": 3,
    "vs_HP-GP-TS": 0.18233111842632402,
    "ci1": [
@@ -113,10 +115,51 @@
     0.828658884759013
    ],
    "beats_both": false
+  },
+  {
+   "T": 256,
+   "budget": 1,
+   "vs_HP-GP-TS": 0.12834842020811335,
+   "ci1": [
+    0.09238501878429586,
+    0.18863763007596743
+   ],
+   "vs_best_fixed_RCGP": 1.3380164837030217,
+   "ci2": [
+    1.147000963806816,
+    1.5914798278128623
+   ],
+   "vs_HP-RCGP-TS[log]": 0.7341639196547662,
+   "ci3": [
+    0.6127052518895989,
+    0.8522179594558204
+   ],
+   "beats_both": false
+  },
+  {
+   "T": 256,
+   "budget": 3,
+   "vs_HP-GP-TS": 0.1066721165665784,
+   "ci1": [
+    0.08285589008527681,
+    0.1372781391072759
+   ],
+   "vs_best_fixed_RCGP": 1.127910848736825,
+   "ci2": [
+    0.9869684009034084,
+    1.3024525533920637
+   ],
+   "vs_HP-RCGP-TS[log]": 0.6879412870096714,
+   "ci3": [
+    0.5837736476224601,
+    0.7876922433926873
+   ],
+   "beats_both": false
   }
  ],
  "cells": [
   {
+   "T": 128,
    "budget": 0,
    "adversary": "clean",
    "policy": "GP-TS[best fixed in hindsight, ORACLE]",
@@ -138,6 +181,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 0,
    "adversary": "clean",
    "policy": "GP-TS[true prior, ORACLE]",
@@ -159,6 +203,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 0,
    "adversary": "clean",
    "policy": "GP-TS[worst fixed]",
@@ -180,6 +225,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 0,
    "adversary": "clean",
    "policy": "HP-GP-TS[DPD(a=0.1),eta=1]",
@@ -202,6 +248,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 0,
    "adversary": "clean",
    "policy": "HP-GP-TS[log,eta=1]",
@@ -219,6 +266,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 0,
    "adversary": "clean",
    "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
@@ -241,6 +289,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 0,
    "adversary": "clean",
    "policy": "HP-RCGP-TS[DPD(a=0.3),eta=1]",
@@ -263,6 +312,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 0,
    "adversary": "clean",
    "policy": "HP-RCGP-TS[log,eta=1]",
@@ -285,6 +335,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 0,
    "adversary": "clean",
    "policy": "MAP-prior-GP-TS[log]",
@@ -307,6 +358,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 0,
    "adversary": "clean",
    "policy": "PE-GP-TS",
@@ -328,6 +380,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 0,
    "adversary": "clean",
    "policy": "RCGP-TS[best fixed in hindsight, ORACLE]",
@@ -344,6 +397,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 0,
    "adversary": "clean",
    "policy": "RCGP-TS[true prior, ORACLE]",
@@ -365,6 +419,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 0,
    "adversary": "clean",
    "policy": "RCGP-TS[worst fixed]",
@@ -386,6 +441,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 1,
    "adversary": "query_adaptive",
    "policy": "GP-TS[best fixed in hindsight, ORACLE]",
@@ -407,6 +463,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 1,
    "adversary": "query_adaptive",
    "policy": "GP-TS[true prior, ORACLE]",
@@ -428,6 +485,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 1,
    "adversary": "query_adaptive",
    "policy": "GP-TS[worst fixed]",
@@ -449,6 +507,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 1,
    "adversary": "query_adaptive",
    "policy": "HP-GP-TS[DPD(a=0.1),eta=1]",
@@ -471,6 +530,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 1,
    "adversary": "query_adaptive",
    "policy": "HP-GP-TS[log,eta=1]",
@@ -488,6 +548,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 1,
    "adversary": "query_adaptive",
    "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
@@ -510,6 +571,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 1,
    "adversary": "query_adaptive",
    "policy": "HP-RCGP-TS[DPD(a=0.3),eta=1]",
@@ -532,6 +594,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 1,
    "adversary": "query_adaptive",
    "policy": "HP-RCGP-TS[log,eta=1]",
@@ -554,6 +617,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 1,
    "adversary": "query_adaptive",
    "policy": "MAP-prior-GP-TS[log]",
@@ -576,6 +640,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 1,
    "adversary": "query_adaptive",
    "policy": "PE-GP-TS",
@@ -597,6 +662,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 1,
    "adversary": "query_adaptive",
    "policy": "RCGP-TS[best fixed in hindsight, ORACLE]",
@@ -613,6 +679,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 1,
    "adversary": "query_adaptive",
    "policy": "RCGP-TS[true prior, ORACLE]",
@@ -634,6 +701,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 1,
    "adversary": "query_adaptive",
    "policy": "RCGP-TS[worst fixed]",
@@ -655,6 +723,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 3,
    "adversary": "query_adaptive",
    "policy": "GP-TS[best fixed in hindsight, ORACLE]",
@@ -676,6 +745,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 3,
    "adversary": "query_adaptive",
    "policy": "GP-TS[true prior, ORACLE]",
@@ -697,6 +767,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 3,
    "adversary": "query_adaptive",
    "policy": "GP-TS[worst fixed]",
@@ -718,6 +789,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 3,
    "adversary": "query_adaptive",
    "policy": "HP-GP-TS[DPD(a=0.1),eta=1]",
@@ -740,6 +812,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 3,
    "adversary": "query_adaptive",
    "policy": "HP-GP-TS[log,eta=1]",
@@ -757,6 +830,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 3,
    "adversary": "query_adaptive",
    "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
@@ -779,6 +853,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 3,
    "adversary": "query_adaptive",
    "policy": "HP-RCGP-TS[DPD(a=0.3),eta=1]",
@@ -801,6 +876,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 3,
    "adversary": "query_adaptive",
    "policy": "HP-RCGP-TS[log,eta=1]",
@@ -823,6 +899,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 3,
    "adversary": "query_adaptive",
    "policy": "MAP-prior-GP-TS[log]",
@@ -845,6 +922,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 3,
    "adversary": "query_adaptive",
    "policy": "PE-GP-TS",
@@ -866,6 +944,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 3,
    "adversary": "query_adaptive",
    "policy": "RCGP-TS[best fixed in hindsight, ORACLE]",
@@ -882,6 +961,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 3,
    "adversary": "query_adaptive",
    "policy": "RCGP-TS[true prior, ORACLE]",
@@ -903,6 +983,7 @@
    ]
   },
   {
+   "T": 128,
    "budget": 3,
    "adversary": "query_adaptive",
    "policy": "RCGP-TS[worst fixed]",
@@ -921,6 +1002,852 @@
    "ci/RCGP-TS": [
     1.5401938569806142,
     2.6338326793652413
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 0,
+   "adversary": "clean",
+   "policy": "GP-TS[best fixed in hindsight, ORACLE]",
+   "n": 20,
+   "mean": 14.645751664549163,
+   "ci": [
+    12.499713424045453,
+    16.941833460473678
+   ],
+   "ratio/HP-GP-TS": 0.6044061847697682,
+   "ci/HP-GP-TS": [
+    0.5111713122908929,
+    0.7198590965654448
+   ],
+   "ratio/RCGP-TS": 1.0,
+   "ci/RCGP-TS": [
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 0,
+   "adversary": "clean",
+   "policy": "GP-TS[true prior, ORACLE]",
+   "n": 20,
+   "mean": 18.76128497476079,
+   "ci": [
+    14.562640506370137,
+    23.351573792476334
+   ],
+   "ratio/HP-GP-TS": 0.7742475041701866,
+   "ci/HP-GP-TS": [
+    0.6394295625073037,
+    0.9045075774553325
+   ],
+   "ratio/RCGP-TS": 1.2810052638113139,
+   "ci/RCGP-TS": [
+    1.0904053451650693,
+    1.5070137100114545
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 0,
+   "adversary": "clean",
+   "policy": "GP-TS[worst fixed]",
+   "n": 20,
+   "mean": 54.30535545705366,
+   "ci": [
+    32.135909556180174,
+    96.32104058939741
+   ],
+   "ratio/HP-GP-TS": 2.2410930798323268,
+   "ci/HP-GP-TS": [
+    1.307943006540118,
+    3.595919589055609
+   ],
+   "ratio/RCGP-TS": 3.707925458582144,
+   "ci/RCGP-TS": [
+    2.149570003794853,
+    6.529673795980721
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 0,
+   "adversary": "clean",
+   "policy": "HP-GP-TS[DPD(a=0.1),eta=1]",
+   "n": 20,
+   "mean": 24.766038720458383,
+   "ci": [
+    19.499708816950413,
+    30.979486510332404
+   ],
+   "w_true": 0.9856438196390854,
+   "ratio/HP-GP-TS": 1.0220538568276605,
+   "ci/HP-GP-TS": [
+    0.9769834119229447,
+    1.0763716257895823
+   ],
+   "ratio/RCGP-TS": 1.6910049608724367,
+   "ci/RCGP-TS": [
+    1.4358419707126133,
+    1.9798918845737847
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 0,
+   "adversary": "clean",
+   "policy": "HP-GP-TS[log,eta=1]",
+   "n": 20,
+   "mean": 24.23163765296025,
+   "ci": [
+    18.795160853774384,
+    30.671734618560922
+   ],
+   "w_true": 0.9901473813528501,
+   "ratio/RCGP-TS": 1.6545164910596049,
+   "ci/RCGP-TS": [
+    1.38916075088744,
+    1.9562913179210681
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 0,
+   "adversary": "clean",
+   "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
+   "n": 20,
+   "mean": 24.766038720458383,
+   "ci": [
+    19.499708816950413,
+    30.979486510332404
+   ],
+   "w_true": 0.9856438196390854,
+   "ratio/HP-GP-TS": 1.0220538568276605,
+   "ci/HP-GP-TS": [
+    0.9769834119229447,
+    1.0763716257895823
+   ],
+   "ratio/RCGP-TS": 1.6910049608724367,
+   "ci/RCGP-TS": [
+    1.4358419707126133,
+    1.9798918845737847
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 0,
+   "adversary": "clean",
+   "policy": "HP-RCGP-TS[DPD(a=0.3),eta=1]",
+   "n": 20,
+   "mean": 25.447708709690236,
+   "ci": [
+    20.355889296984948,
+    31.497919725970167
+   ],
+   "w_true": 0.9802828331913254,
+   "ratio/HP-GP-TS": 1.050185260862112,
+   "ci/HP-GP-TS": [
+    0.9968258924065672,
+    1.1197287012499815
+   ],
+   "ratio/RCGP-TS": 1.7375488327640976,
+   "ci/RCGP-TS": [
+    1.4810354383011184,
+    2.0327133463920934
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 0,
+   "adversary": "clean",
+   "policy": "HP-RCGP-TS[log,eta=1]",
+   "n": 20,
+   "mean": 24.23163765296025,
+   "ci": [
+    18.795160853774384,
+    30.671734618560922
+   ],
+   "w_true": 0.9901473813528501,
+   "ratio/HP-GP-TS": 1.0,
+   "ci/HP-GP-TS": [
+    1.0,
+    1.0
+   ],
+   "ratio/RCGP-TS": 1.6545164910596049,
+   "ci/RCGP-TS": [
+    1.38916075088744,
+    1.9562913179210681
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 0,
+   "adversary": "clean",
+   "policy": "MAP-prior-GP-TS[log]",
+   "n": 20,
+   "mean": 18.23103305187407,
+   "ci": [
+    14.636666028951224,
+    22.170069391993106
+   ],
+   "w_true": 0.9308804926696134,
+   "ratio/HP-GP-TS": 0.7523648757452794,
+   "ci/HP-GP-TS": [
+    0.6664906929460673,
+    0.8491315174930305
+   ],
+   "ratio/RCGP-TS": 1.2448000942145754,
+   "ci/RCGP-TS": [
+    1.06471226693064,
+    1.4415023285079662
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 0,
+   "adversary": "clean",
+   "policy": "PE-GP-TS",
+   "n": 20,
+   "mean": 32.199673310883554,
+   "ci": [
+    29.642201576671287,
+    35.19441516093333
+   ],
+   "ratio/HP-GP-TS": 1.3288277817636438,
+   "ci/HP-GP-TS": [
+    1.0298431300697974,
+    1.7115609337983688
+   ],
+   "ratio/RCGP-TS": 2.1985674787061025,
+   "ci/RCGP-TS": [
+    1.8661257802522868,
+    2.5946043942964154
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 0,
+   "adversary": "clean",
+   "policy": "RCGP-TS[best fixed in hindsight, ORACLE]",
+   "n": 20,
+   "mean": 14.645751664549163,
+   "ci": [
+    12.499713424045453,
+    16.941833460473678
+   ],
+   "ratio/HP-GP-TS": 0.6044061847697682,
+   "ci/HP-GP-TS": [
+    0.5111713122908929,
+    0.7198590965654448
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 0,
+   "adversary": "clean",
+   "policy": "RCGP-TS[true prior, ORACLE]",
+   "n": 20,
+   "mean": 18.76128497476079,
+   "ci": [
+    14.562640506370137,
+    23.351573792476334
+   ],
+   "ratio/HP-GP-TS": 0.7742475041701866,
+   "ci/HP-GP-TS": [
+    0.6394295625073037,
+    0.9045075774553325
+   ],
+   "ratio/RCGP-TS": 1.2810052638113139,
+   "ci/RCGP-TS": [
+    1.0904053451650693,
+    1.5070137100114545
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 0,
+   "adversary": "clean",
+   "policy": "RCGP-TS[worst fixed]",
+   "n": 20,
+   "mean": 54.30535545705366,
+   "ci": [
+    32.135909556180174,
+    96.32104058939741
+   ],
+   "ratio/HP-GP-TS": 2.2410930798323268,
+   "ci/HP-GP-TS": [
+    1.307943006540118,
+    3.595919589055609
+   ],
+   "ratio/RCGP-TS": 3.707925458582144,
+   "ci/RCGP-TS": [
+    2.149570003794853,
+    6.529673795980721
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 1,
+   "adversary": "query_adaptive",
+   "policy": "GP-TS[best fixed in hindsight, ORACLE]",
+   "n": 20,
+   "mean": 179.41058799070424,
+   "ci": [
+    133.83044869774506,
+    226.9527944725156
+   ],
+   "ratio/HP-GP-TS": 0.9931851078801986,
+   "ci/HP-GP-TS": [
+    0.8456649276652531,
+    1.1758873068384765
+   ],
+   "ratio/RCGP-TS": 10.353832509642885,
+   "ci/RCGP-TS": [
+    6.974039423382666,
+    14.655450396686877
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 1,
+   "adversary": "query_adaptive",
+   "policy": "GP-TS[true prior, ORACLE]",
+   "n": 20,
+   "mean": 202.21739342627228,
+   "ci": [
+    154.77581344377688,
+    251.75846173940477
+   ],
+   "ratio/HP-GP-TS": 1.119439526700235,
+   "ci/HP-GP-TS": [
+    0.9830759465114668,
+    1.335578455337644
+   ],
+   "ratio/RCGP-TS": 11.670019286602333,
+   "ci/RCGP-TS": [
+    7.965852327670002,
+    16.41268362308221
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 1,
+   "adversary": "query_adaptive",
+   "policy": "GP-TS[worst fixed]",
+   "n": 20,
+   "mean": 217.56066708163243,
+   "ci": [
+    170.6345441194734,
+    266.5860958273129
+   ],
+   "ratio/HP-GP-TS": 1.204377160935199,
+   "ci/HP-GP-TS": [
+    1.05926907310294,
+    1.4383975251777144
+   ],
+   "ratio/RCGP-TS": 12.55548366948171,
+   "ci/RCGP-TS": [
+    8.704506116026868,
+    17.420767312466904
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 1,
+   "adversary": "query_adaptive",
+   "policy": "HP-GP-TS[DPD(a=0.1),eta=1]",
+   "n": 20,
+   "mean": 179.07305647194602,
+   "ci": [
+    127.39624483995287,
+    234.11570014495825
+   ],
+   "w_true": 0.4311137700209432,
+   "ratio/HP-GP-TS": 0.9913165934205714,
+   "ci/HP-GP-TS": [
+    0.965985296805795,
+    1.0109489403973597
+   ],
+   "ratio/RCGP-TS": 10.334353476375744,
+   "ci/RCGP-TS": [
+    6.407422104954873,
+    15.425499917590349
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 1,
+   "adversary": "query_adaptive",
+   "policy": "HP-GP-TS[log,eta=1]",
+   "n": 20,
+   "mean": 180.64164128842873,
+   "ci": [
+    129.78066068326658,
+    234.79563420015273
+   ],
+   "w_true": 0.39917054865353574,
+   "ratio/RCGP-TS": 10.424876921223227,
+   "ci/RCGP-TS": [
+    6.522760652532988,
+    15.527928736780028
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 1,
+   "adversary": "query_adaptive",
+   "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
+   "n": 20,
+   "mean": 23.185069283170527,
+   "ci": [
+    18.78504172990268,
+    28.227040815912382
+   ],
+   "w_true": 0.9823900140160623,
+   "ratio/HP-GP-TS": 0.12834842020811335,
+   "ci/HP-GP-TS": [
+    0.09238501878429586,
+    0.18863763007596743
+   ],
+   "ratio/RCGP-TS": 1.3380164837030217,
+   "ci/RCGP-TS": [
+    1.147000963806816,
+    1.5914798278128623
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 1,
+   "adversary": "query_adaptive",
+   "policy": "HP-RCGP-TS[DPD(a=0.3),eta=1]",
+   "n": 20,
+   "mean": 25.642619000412672,
+   "ci": [
+    21.192597194370627,
+    30.667403186941076
+   ],
+   "w_true": 0.9719216727092099,
+   "ratio/HP-GP-TS": 0.14195297838037993,
+   "ci/HP-GP-TS": [
+    0.10071035054137299,
+    0.21123825719608172
+   ],
+   "ratio/RCGP-TS": 1.4798423282165225,
+   "ci/RCGP-TS": [
+    1.2721343435505845,
+    1.7570357161490557
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 1,
+   "adversary": "query_adaptive",
+   "policy": "HP-RCGP-TS[log,eta=1]",
+   "n": 20,
+   "mean": 31.580235234214577,
+   "ci": [
+    28.002522520644746,
+    35.380323619419656
+   ],
+   "w_true": 0.3974743436826366,
+   "ratio/HP-GP-TS": 0.17482256587666145,
+   "ci/HP-GP-TS": [
+    0.13546353846867615,
+    0.24311854304661273
+   ],
+   "ratio/RCGP-TS": 1.822503732316635,
+   "ci/RCGP-TS": [
+    1.4955568519948335,
+    2.2609234301762324
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 1,
+   "adversary": "query_adaptive",
+   "policy": "MAP-prior-GP-TS[log]",
+   "n": 20,
+   "mean": 202.22541659757988,
+   "ci": [
+    148.8080590810817,
+    256.7246402304682
+   ],
+   "w_true": 0.48752855811584067,
+   "ratio/HP-GP-TS": 1.1194839415497146,
+   "ci/HP-GP-TS": [
+    1.0164546117883544,
+    1.263112421053967
+   ],
+   "ratio/RCGP-TS": 11.670482305941633,
+   "ci/RCGP-TS": [
+    7.640630842523448,
+    16.853880245943174
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 1,
+   "adversary": "query_adaptive",
+   "policy": "PE-GP-TS",
+   "n": 20,
+   "mean": 189.5782570183137,
+   "ci": [
+    139.75429697340508,
+    242.07924167802005
+   ],
+   "ratio/HP-GP-TS": 1.0494715153501952,
+   "ci/HP-GP-TS": [
+    0.8865252953423366,
+    1.2747611815874562
+   ],
+   "ratio/RCGP-TS": 10.940611379855419,
+   "ci/RCGP-TS": [
+    7.409392252794227,
+    15.467692006260235
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 1,
+   "adversary": "query_adaptive",
+   "policy": "RCGP-TS[best fixed in hindsight, ORACLE]",
+   "n": 20,
+   "mean": 17.327939951086993,
+   "ci": [
+    13.593120564576456,
+    21.790577050481172
+   ],
+   "ratio/HP-GP-TS": 0.0959243938855695,
+   "ci/HP-GP-TS": [
+    0.0644000894743687,
+    0.1533093199764408
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 1,
+   "adversary": "query_adaptive",
+   "policy": "RCGP-TS[true prior, ORACLE]",
+   "n": 20,
+   "mean": 19.999111010685503,
+   "ci": [
+    15.25406923379074,
+    25.30239404822313
+   ],
+   "ratio/HP-GP-TS": 0.11071152181768057,
+   "ci/HP-GP-TS": [
+    0.07254424256689693,
+    0.17648893164410262
+   ],
+   "ratio/RCGP-TS": 1.1541539887106398,
+   "ci/RCGP-TS": [
+    1.0,
+    1.3679157032813478
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 1,
+   "adversary": "query_adaptive",
+   "policy": "RCGP-TS[worst fixed]",
+   "n": 20,
+   "mean": 61.737769165385046,
+   "ci": [
+    34.957886323586216,
+    107.43119981771076
+   ],
+   "ratio/HP-GP-TS": 0.3417693103596693,
+   "ci/HP-GP-TS": [
+    0.18362504653582204,
+    0.5676674932999644
+   ],
+   "ratio/RCGP-TS": 3.562902995950895,
+   "ci/RCGP-TS": [
+    2.177398883098221,
+    6.1247663302968745
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 3,
+   "adversary": "query_adaptive",
+   "policy": "GP-TS[best fixed in hindsight, ORACLE]",
+   "n": 20,
+   "mean": 207.67042580856605,
+   "ci": [
+    165.01020707611295,
+    252.87040043739793
+   ],
+   "ratio/HP-GP-TS": 0.8884901720757932,
+   "ci/HP-GP-TS": [
+    0.7311344475939696,
+    1.041044659470453
+   ],
+   "ratio/RCGP-TS": 9.394560981218188,
+   "ci/RCGP-TS": [
+    7.208961654449892,
+    12.309886253604683
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 3,
+   "adversary": "query_adaptive",
+   "policy": "GP-TS[true prior, ORACLE]",
+   "n": 20,
+   "mean": 239.1670507882608,
+   "ci": [
+    193.1380011772324,
+    284.00927544552053
+   ],
+   "ratio/HP-GP-TS": 1.0232442741057675,
+   "ci/HP-GP-TS": [
+    0.9334657410495446,
+    1.1356301286514556
+   ],
+   "ratio/RCGP-TS": 10.819400184596452,
+   "ci/RCGP-TS": [
+    8.130451822703606,
+    14.738163209372589
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 3,
+   "adversary": "query_adaptive",
+   "policy": "GP-TS[worst fixed]",
+   "n": 20,
+   "mean": 257.836708275163,
+   "ci": [
+    206.9989197749958,
+    307.7969413075178
+   ],
+   "ratio/HP-GP-TS": 1.1031199093992818,
+   "ci/HP-GP-TS": [
+    0.9962433374436657,
+    1.2376013315524408
+   ],
+   "ratio/RCGP-TS": 11.663975116613203,
+   "ci/RCGP-TS": [
+    8.925642882828086,
+    15.585744340598412
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 3,
+   "adversary": "query_adaptive",
+   "policy": "HP-GP-TS[DPD(a=0.1),eta=1]",
+   "n": 20,
+   "mean": 231.49410416049395,
+   "ci": [
+    180.16740483882688,
+    282.85959021054407
+   ],
+   "w_true": 0.4148581383969841,
+   "ratio/HP-GP-TS": 0.9904165970636966,
+   "ci/HP-GP-TS": [
+    0.9721087189819065,
+    1.0028470903733697
+   ],
+   "ratio/RCGP-TS": 10.472292671721044,
+   "ci/RCGP-TS": [
+    7.797099645370213,
+    14.490936155548297
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 3,
+   "adversary": "query_adaptive",
+   "policy": "HP-GP-TS[log,eta=1]",
+   "n": 20,
+   "mean": 233.73407195195244,
+   "ci": [
+    183.20954289320179,
+    283.94374302500864
+   ],
+   "w_true": 0.3499998954847196,
+   "ratio/RCGP-TS": 10.573623970729502,
+   "ci/RCGP-TS": [
+    7.885341516646354,
+    14.639444058083306
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 3,
+   "adversary": "query_adaptive",
+   "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
+   "n": 20,
+   "mean": 24.932908168839695,
+   "ci": [
+    19.595339641597427,
+    31.270643300974715
+   ],
+   "w_true": 0.9404664281001269,
+   "ratio/HP-GP-TS": 0.1066721165665784,
+   "ci/HP-GP-TS": [
+    0.08285589008527681,
+    0.1372781391072759
+   ],
+   "ratio/RCGP-TS": 1.127910848736825,
+   "ci/RCGP-TS": [
+    0.9869684009034084,
+    1.3024525533920637
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 3,
+   "adversary": "query_adaptive",
+   "policy": "HP-RCGP-TS[DPD(a=0.3),eta=1]",
+   "n": 20,
+   "mean": 26.712731060659024,
+   "ci": [
+    21.716050240823986,
+    32.52161755858372
+   ],
+   "w_true": 0.9636493995271321,
+   "ratio/HP-GP-TS": 0.11428685102508387,
+   "ci/HP-GP-TS": [
+    0.09018501790714374,
+    0.14574885050291947
+   ],
+   "ratio/RCGP-TS": 1.2084261875380184,
+   "ci/RCGP-TS": [
+    1.05063168185023,
+    1.4266505491454202
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 3,
+   "adversary": "query_adaptive",
+   "policy": "HP-RCGP-TS[log,eta=1]",
+   "n": 20,
+   "mean": 36.24278501617127,
+   "ci": [
+    32.579528110367505,
+    41.016182560188916
+   ],
+   "w_true": 0.3,
+   "ratio/HP-GP-TS": 0.1550599136595777,
+   "ci/HP-GP-TS": [
+    0.12951988431563718,
+    0.1915683163216279
+   ],
+   "ratio/RCGP-TS": 1.639545219970158,
+   "ci/RCGP-TS": [
+    1.3688157595616488,
+    2.0624325644570503
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 3,
+   "adversary": "query_adaptive",
+   "policy": "MAP-prior-GP-TS[log]",
+   "n": 20,
+   "mean": 232.82427471637075,
+   "ci": [
+    183.1117623004163,
+    282.32401179493854
+   ],
+   "w_true": 0.4419499059149935,
+   "ratio/HP-GP-TS": 0.9961075540763749,
+   "ci/HP-GP-TS": [
+    0.8715309790936365,
+    1.1032455452840528
+   ],
+   "ratio/RCGP-TS": 10.532466711206691,
+   "ci/RCGP-TS": [
+    8.025042195469622,
+    14.099903001720874
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 3,
+   "adversary": "query_adaptive",
+   "policy": "PE-GP-TS",
+   "n": 20,
+   "mean": 221.64468427591027,
+   "ci": [
+    176.52977163025923,
+    267.96317653591234
+   ],
+   "ratio/HP-GP-TS": 0.9482771699689237,
+   "ci/HP-GP-TS": [
+    0.8417999583380402,
+    1.0600784904444134
+   ],
+   "ratio/RCGP-TS": 10.026726215278947,
+   "ci/RCGP-TS": [
+    7.63681728593704,
+    13.408409989989336
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 3,
+   "adversary": "query_adaptive",
+   "policy": "RCGP-TS[best fixed in hindsight, ORACLE]",
+   "n": 20,
+   "mean": 22.10538908882973,
+   "ci": [
+    16.63191677860636,
+    28.449937756854546
+   ],
+   "ratio/HP-GP-TS": 0.09457495393899537,
+   "ci/HP-GP-TS": [
+    0.06830860489208856,
+    0.1268175890545924
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 3,
+   "adversary": "query_adaptive",
+   "policy": "RCGP-TS[true prior, ORACLE]",
+   "n": 20,
+   "mean": 23.71685831671525,
+   "ci": [
+    17.95918378744723,
+    30.12979635420833
+   ],
+   "ratio/HP-GP-TS": 0.1014694097383911,
+   "ci/HP-GP-TS": [
+    0.0738216636885796,
+    0.13467702179601393
+   ],
+   "ratio/RCGP-TS": 1.0728993831056257,
+   "ci/RCGP-TS": [
+    1.0,
+    1.1992376461278313
+   ]
+  },
+  {
+   "T": 256,
+   "budget": 3,
+   "adversary": "query_adaptive",
+   "policy": "RCGP-TS[worst fixed]",
+   "n": 20,
+   "mean": 59.94239666317475,
+   "ci": [
+    33.388951003161914,
+    105.95814811784184
+   ],
+   "ratio/HP-GP-TS": 0.2564555358257602,
+   "ci/HP-GP-TS": [
+    0.14223849106457243,
+    0.4278833361926901
+   ],
+   "ratio/RCGP-TS": 2.7116644010335365,
+   "ci/RCGP-TS": [
+    1.6711481044188325,
+    4.0719888444241015
    ]
   }
  ]

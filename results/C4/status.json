@@ -25,8 +25,8 @@
   "C6",
   "C7"
  ],
- "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
- "timestamp_utc": "2026-12-14T15:33:12.447266+00:00",
+ "commit": "0214fff6e2ab21d8c2b196967948c535dec55175",
+ "timestamp_utc": "2026-12-14T15:35:50.718757+00:00",
  "model": "REP (bump: rep_in_support; gp: rep_value) and FREQ query-adaptive (A = 100 sigma)",
  "primary_metric": "paired cumulative regret; shift_I/used; coupling proxy",
  "pass_rule": "C main-branch PASS iff ALL of: (i) under REP the paired mean shift_I (bump) has 95% CI > 0 for GP-UCB[d/3] AND for at least one other policy; (ii) some Gibbs-RCGP variant (eta in {0.1,0.5,1,8,32}, theory or {u} schedule; Holm-corrected over the 7 variants) has corrupted cumulative regret below the best of {FC[0], FC{u}[0], RGP-PE[oracle]} with paired ratio CI upper < 1 in at least one corrupted cell and in no cell CI lower > 1; (iii) its clean ratio vs GP-UCB{u} has CI upper <= 1.25; (iv) the path-wise coupling proxy covers the mean |dR| (mean dR <= mean Bhat) in every cell for every policy with defined q.  FAIL iff (ii) fails with Gibbs-RCGP strictly worse (ratio CI lower > 1) than FC[0] in every corrupted cell, or shift_I CI includes 0 for all policies.  Else INCONCLUSIVE.",

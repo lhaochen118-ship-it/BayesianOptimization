@@ -1,0 +1,32 @@
+{
+ "test_id": "B7",
+ "status": "PASS",
+ "hypothesis": "The score (log / clipped log / DPD) matters, holding the robust surrogate fixed.",
+ "seeds": 20,
+ "total_runs": 320,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/B7/aggregate_results.json",
+  "results/B7/config.yaml",
+  "results/B7/figures/cum_regret.png",
+  "results/B7/raw_results.csv",
+  "results/B7/run_manifest.json",
+  "results/B7/status.json",
+  "results/B7/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening (20 seeds); B Wave-0 INCONCLUSIVE, so nothing here supports a paper claim.",
+  "1-D finite arms (K = 32/64), T = 128, synthetic f ~ GP(0, k_{p*}) with p* drawn uniformly from the bank.",
+  "eta = 1 for every hyperprior method (not tuned); the theoretical eta of PE-GP-TS is used as published.",
+  "'best fixed prior in hindsight' is a per-seed oracle (minimum over the bank after the fact): ORACLE."
+ ],
+ "next_jobs_allowed": [
+  "B9"
+ ],
+ "commit": "0214fff6e2ab21d8c2b196967948c535dec55175",
+ "timestamp_utc": "2026-12-14T15:35:25.206304+00:00",
+ "model": "FREQ",
+ "primary_metric": "cumulative regret (clean f), paired",
+ "pass_rule": "PASS iff DPD (0.1 or 0.3) beats the log score with paired CI excluding 1 at A/sigma=1e4.",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

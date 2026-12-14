@@ -10,7 +10,11 @@
 
 **Pass rule (frozen before the run).** B1-B4 rule (spec B.8): PASS iff (i) the bounded-score/log-odds lemma passes exact numerical checks in every step of every DPD run (|Delta log-odds| <= eta*D_alpha + 1e-9); (ii) clean regret not materially degraded: clean paired ratio DPD-HP-RCGP-TS(0.1)/HP-GP-TS has 95% CI upper <= 1.10; (iii) max one-step |Delta log-odds| of DPD runs does not grow with A/sigma.  Main-branch signal (reported, needs a theorem for branch PASS): DPD-HP-RCGP-TS beats BOTH HP-GP-TS and the best fixed RCGP-TS in hindsight with paired CIs excluding 1 in the corrupted cells.
 
-**Runs.** 0 total, 0 failed; seeds: 20.
+**Runs.** 1200 total, 0 failed; seeds: 20.
+
+## Interpretation
+
+Magnitude: at A/sigma = 1 and 10 (corruptions inside the RCGP plateau) the robust variants give no or little gain (ratio vs HP-GP-TS 1.02 / 0.94); at 1e2 and 1e4 the ratio is 0.26 / 0.19.  The DPD one-step log-odds change stays <= eta*D_alpha = 10.48 at every magnitude, while the log score under the same RCGP surrogate jumps by up to 3.9e3 (A = 1e2) and 3.8e7 nats (A = 1e4).
 
 ## Pass-rule components (spec B.8)
 

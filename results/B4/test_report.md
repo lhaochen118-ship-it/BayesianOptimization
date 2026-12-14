@@ -10,7 +10,11 @@
 
 **Pass rule (frozen before the run).** B1-B4 rule (spec B.8): PASS iff (i) the bounded-score/log-odds lemma passes exact numerical checks in every step of every DPD run (|Delta log-odds| <= eta*D_alpha + 1e-9); (ii) clean regret not materially degraded: clean paired ratio DPD-HP-RCGP-TS(0.1)/HP-GP-TS has 95% CI upper <= 1.10; (iii) max one-step |Delta log-odds| of DPD runs does not grow with A/sigma.  Main-branch signal (reported, needs a theorem for branch PASS): DPD-HP-RCGP-TS beats BOTH HP-GP-TS and the best fixed RCGP-TS in hindsight with paired CIs excluding 1 in the corrupted cells.
 
-**Runs.** 0 total, 0 failed; seeds: 20.
+**Runs.** 3120 total, 0 failed; seeds: 20.
+
+## Interpretation
+
+Hyperprior-targeted attacks (adversary knows weights and predictive laws, picks y to maximise the wrong prior's score gain): DPD-HP-RCGP-TS still beats HP-GP-TS in most cells but is WORSE than HP-RCGP-TS[log] in several (e.g. M4, C = 3/5, query attack: ratio 1.53 / 1.44, CI > 1) and 1.3-3.7x the best fixed RCGP-TS.  A bounded score bounds the per-corruption push (<= 10.5 nats at alpha = 0.1) but does not make it small: the attacker spends every corruption at the bound.  Negative result for the 'bounded score => robust selection' intuition.
 
 ## Pass-rule components (spec B.8)
 

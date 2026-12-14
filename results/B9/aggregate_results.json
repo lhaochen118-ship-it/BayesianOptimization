@@ -1,0 +1,179 @@
+{
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)",
+ "conditions": {
+  "no_failures": true,
+  "ratio_M8_M2_le_4.5": true
+ },
+ "table": [
+  {
+   "policy": "HP-GP-TS[log,eta=1]",
+   "M": 2,
+   "T": 128,
+   "ms_per_step": 0.29816612187580915
+  },
+  {
+   "policy": "HP-GP-TS[log,eta=1]",
+   "M": 2,
+   "T": 256,
+   "ms_per_step": 0.356814311328435
+  },
+  {
+   "policy": "HP-GP-TS[log,eta=1]",
+   "M": 2,
+   "T": 512,
+   "ms_per_step": 0.316778200000023
+  },
+  {
+   "policy": "HP-GP-TS[log,eta=1]",
+   "M": 4,
+   "T": 128,
+   "ms_per_step": 0.3589624570313532
+  },
+  {
+   "policy": "HP-GP-TS[log,eta=1]",
+   "M": 4,
+   "T": 256,
+   "ms_per_step": 0.39311453789014905
+  },
+  {
+   "policy": "HP-GP-TS[log,eta=1]",
+   "M": 4,
+   "T": 512,
+   "ms_per_step": 0.461098694921791
+  },
+  {
+   "policy": "HP-GP-TS[log,eta=1]",
+   "M": 8,
+   "T": 128,
+   "ms_per_step": 0.47720888828060026
+  },
+  {
+   "policy": "HP-GP-TS[log,eta=1]",
+   "M": 8,
+   "T": 256,
+   "ms_per_step": 0.46587440078109665
+  },
+  {
+   "policy": "HP-GP-TS[log,eta=1]",
+   "M": 8,
+   "T": 512,
+   "ms_per_step": 0.4465284341796938
+  },
+  {
+   "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
+   "M": 2,
+   "T": 128,
+   "ms_per_step": 0.35238145937519505
+  },
+  {
+   "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
+   "M": 2,
+   "T": 256,
+   "ms_per_step": 0.408150830859455
+  },
+  {
+   "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
+   "M": 2,
+   "T": 512,
+   "ms_per_step": 0.3820061207032488
+  },
+  {
+   "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
+   "M": 4,
+   "T": 128,
+   "ms_per_step": 0.5197466453132904
+  },
+  {
+   "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
+   "M": 4,
+   "T": 256,
+   "ms_per_step": 0.6767433175779658
+  },
+  {
+   "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
+   "M": 4,
+   "T": 512,
+   "ms_per_step": 0.6638615572266637
+  },
+  {
+   "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
+   "M": 8,
+   "T": 128,
+   "ms_per_step": 0.7651666429691062
+  },
+  {
+   "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
+   "M": 8,
+   "T": 256,
+   "ms_per_step": 0.7162358710935735
+  },
+  {
+   "policy": "HP-RCGP-TS[DPD(a=0.1),eta=1]",
+   "M": 8,
+   "T": 512,
+   "ms_per_step": 0.6329470449218277
+  },
+  {
+   "policy": "PE-GP-TS",
+   "M": 2,
+   "T": 128,
+   "ms_per_step": 0.248834720311919
+  },
+  {
+   "policy": "PE-GP-TS",
+   "M": 2,
+   "T": 256,
+   "ms_per_step": 0.28168656992182406
+  },
+  {
+   "policy": "PE-GP-TS",
+   "M": 2,
+   "T": 512,
+   "ms_per_step": 0.2709802097655256
+  },
+  {
+   "policy": "PE-GP-TS",
+   "M": 4,
+   "T": 128,
+   "ms_per_step": 0.4543189437502093
+  },
+  {
+   "policy": "PE-GP-TS",
+   "M": 4,
+   "T": 256,
+   "ms_per_step": 0.4923803585933584
+  },
+  {
+   "policy": "PE-GP-TS",
+   "M": 4,
+   "T": 512,
+   "ms_per_step": 0.5349425986327816
+  },
+  {
+   "policy": "PE-GP-TS",
+   "M": 8,
+   "T": 128,
+   "ms_per_step": 0.8143708781251036
+  },
+  {
+   "policy": "PE-GP-TS",
+   "M": 8,
+   "T": 256,
+   "ms_per_step": 0.7819776253910504
+  },
+  {
+   "policy": "PE-GP-TS",
+   "M": 8,
+   "T": 512,
+   "ms_per_step": 0.6400876337891326
+  }
+ ],
+ "ratios": {
+  "HP-GP-TS[log,eta=1]|T=128": 1.6004799112602244,
+  "HP-GP-TS[log,eta=1]|T=256": 1.3056494260183293,
+  "HP-GP-TS[log,eta=1]|T=512": 1.4095933185416842,
+  "HP-RCGP-TS[DPD(a=0.1),eta=1]|T=128": 2.171415727506826,
+  "HP-RCGP-TS[DPD(a=0.1),eta=1]|T=256": 1.7548313440533119,
+  "HP-RCGP-TS[DPD(a=0.1),eta=1]|T=512": 1.6569028887720771
+ }
+}
