@@ -1,0 +1,23 @@
+{
+  "package": "BO_NeurIPS_Research_Execution_Spec_v1",
+  "version": "1.0",
+  "date": "2026-12-14",
+  "repository": "https://github.com/lhaochen118-ship-it/BayesianOptimization",
+  "inspected_branch": "claude/dazzling-hawking-e8usvk",
+  "scope": [
+    "A_BUDGET_FREE_RCGP",
+    "B_ROBUST_PRIOR_SELECTION",
+    "C_TRAJECTORY_STABILITY"
+  ],
+  "status": "specification_only_no_new_experiments_claimed",
+  "documents": [
+    "README_AGENT.md",
+    "00_AGENT_PROTOCOL.md",
+    "A_BUDGET_FREE_RCGP.md",
+    "B_ROBUST_PRIOR_SELECTION.md",
+    "C_TRAJECTORY_STABILITY.md",
+    "REFERENCES_AND_PRIOR_ART.md",
+    "EXPERIMENT_MATRIX.csv",
+    "BO_NeurIPS_Research_Execution_Spec_v1.pdf"
+  ]
+}

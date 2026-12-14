@@ -1,0 +1,63 @@
+K:
+- 32
+- 64
+- 128
+A_over_sigma:
+- 100.0
+test_id: C1
+label: EXPLORATORY (C Wave-0 INCONCLUSIVE; run at owner's request). eta=4 is an added
+  sparse point beyond the spec grid.
+t0: 40
+dts:
+- 0
+- 5
+- 10
+- 20
+- 40
+etas:
+- 0.1
+- 0.5
+- 1.0
+- 4.0
+sigma: 0.25
+objective: f ~ GP(0, RBF ls=0.1) on 1-D grid
+history_policy: RCGP-UCB[T_c=0] clean
+model: CLEAN history + one FREQ corruption
+seeds:
+  smoke:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  screening:
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+  - 126
+  - 127
+  - 128
+  - 129

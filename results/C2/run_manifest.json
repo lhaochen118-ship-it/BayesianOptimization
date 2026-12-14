@@ -1,0 +1,20 @@
+{
+ "test_id": "C2",
+ "run_id": "C2-2026-12-14T15:10:31.675614+00:00",
+ "git_commit": "9acb23e104323ce0f5f363734da91d133a64a6ad",
+ "config_path": "results/C2/config.yaml",
+ "seed": 0,
+ "python_version": "3.12.3",
+ "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "device": "cpu",
+ "cuda_version": null,
+ "notes": [
+  "EXPLORATORY (C Wave-0 INCONCLUSIVE; run at owner's request). eta=4 is an added sparse point beyond the spec grid.",
+  "command: python experiments/c12_single_observation.py 4"
+ ],
+ "torch_version": "2.15.0+cpu",
+ "botorch_version": "0.18.1",
+ "gpytorch_version": "1.15.2",
+ "start_time_utc": "2026-12-14T15:10:31.675614+00:00",
+ "end_time_utc": "2026-12-14T15:10:31.735049+00:00"
+}

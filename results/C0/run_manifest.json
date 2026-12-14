@@ -1,0 +1,19 @@
+{
+ "test_id": "C0",
+ "run_id": "C0-2026-12-14T15:09:55.262771+00:00",
+ "git_commit": "9acb23e104323ce0f5f363734da91d133a64a6ad",
+ "config_path": "results/C0/config.yaml",
+ "seed": 20261214,
+ "python_version": "3.12.3",
+ "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "device": "cpu",
+ "cuda_version": null,
+ "notes": [
+  "command: python experiments/c0_softmax_tv.py"
+ ],
+ "torch_version": "2.15.0+cpu",
+ "botorch_version": "0.18.1",
+ "gpytorch_version": "1.15.2",
+ "start_time_utc": "2026-12-14T15:09:55.262771+00:00",
+ "end_time_utc": "2026-12-14T15:09:55.373802+00:00"
+}

@@ -1,0 +1,43 @@
+model: FREQ
+objective: gp
+d: 1
+K:
+- 64
+- 128
+T:
+- 128
+budgets:
+- 0
+- 1
+- 2
+- 4
+mags:
+- 100.0
+adversaries:
+- query_adaptive
+seeds:
+  smoke:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+policies:
+- MS-FRCGP
+- MS-FRCGP[literal]
+- MS-FRCGP{u}
+hypothesis: 'MS-FRCGP layer invariants hold: nesting, monotone sets, x* retained by
+  robust layers, deterministic replay.'
+primary_metric: invariant pass rates
+pass_rule: PASS iff for intersect-mode runs nesting+monotonicity hold at every round,
+  replay is bit-identical, and x* is never removed from robust layers in clean runs
+  (and in >= 90% of corrupted runs).
+test_id: A4
+label: EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)
+sigma: 0.25
+delta: 0.1
+kernel: rbf
+lengthscale_by_d:
+  '1': 0.1
+  '2': 0.2
+  '4': 0.35

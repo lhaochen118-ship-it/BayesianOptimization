@@ -1,0 +1,28 @@
+test_id,test_name,model,domain,configuration,seeds,compute,primary_question,required_artifacts
+A0,Fast-Slow unknown C_add reproduction,ADD,finite arms,"T=128; C_add in {0,1,3,5}",5 smoke; 20 screening,CPU,Reproduce Algorithm 3 / Theorem 10; no C_add passed to policy,A0 report + status
+A1,FC-RCGP known Tc reproduction,FREQ,finite/1D,"Tc in {0,1,2,4}; exact theory constants",5 smoke; 20 screening,CPU,Reproduce official known-Tc result,A1 report + status
+A2,A2-RCGP known Tc reproduction,FREQ,finite/1D,"Tc in {0,1,2,4}",5 smoke; 20 screening,CPU,Reproduce adaptive-centering baseline,A2 report + status
+A3,P-IMQ plateau count diagnostics,FREQ/CLEAN,finite/2D,"A/sigma in {1,10,100,1e4}; clean false positives",5 smoke; 30 screening,CPU,Quantify false positives and false negatives,A3 report + status
+A4,MS-FRCGP smoke,FREQ,64/128 arms,"T=128; Tc={0,1,2,4}",5 seeds,CPU,"Layer nesting, optimum retention, replay",A4 report + status
+A5,MS-FRCGP magnitude stress,FREQ,64/128 arms,"A/sigma={1,10,100,1e4}; Tc={1,2,4}",20 screening,CPU,Magnitude robustness; numerical stability,A5 report + status
+A6,MS-FRCGP adversary matrix,FREQ,64/128 arms,oblivious/query-adaptive/value-adaptive,20 screening,CPU,Validate theorem adversary information set,A6 report + status
+A7,MS-FRCGP scaling,FREQ,"d={1,2,4}","T={128,256,512}; gated by A4-A6",30 screening,CPU first,Regret scaling and layer overhead,A7 report + status
+A8,Kernel misspecification,FREQ,"d={1,2}",true kernel omitted from model bank,20 screening,CPU,Define scope and robustness boundary,A8 report + status
+B0,Reproduce HP-GP-TS and PE-GP-TS,CLEAN,32/64 arms,2/4 priors,5 smoke; 20 screening,CPU,Validate clean prior-selection baselines,B0 report + status
+B1,Two-prior robust selection,FREQ/CLEAN,32 arms,"C={0,1,3}; alpha={0.1,0.3}",5 smoke; 20 screening,CPU,Check weight stability and clean regret,B1 report + status
+B2,Prior bank scaling,FREQ,64 arms,"M={2,4,8}; C={0,1,3,5}",20 screening,CPU,Measure prior-bank scaling,B2 report + status
+B3,Corruption magnitude,FREQ,64 arms,"A/sigma={1,10,100,1e4}",20 screening,CPU,Magnitude-independent one-step score effect,B3 report + status
+B4,Adaptive prior attack,FREQ,64 arms,query-aware and value-aware,20 screening,CPU,Test adversarial hyperprior manipulation,B4 report + status
+B5,Prior identifiability,CLEAN/FREQ,finite arms,priors agree on observed subset,20 screening,CPU,Avoid impossible prior-recovery claims,B5 report + status
+B6,Misspecified prior bank,CLEAN/FREQ,finite arms,true prior absent,20 screening,CPU,Best-in-class regret comparator,B6 report + status
+B7,Score ablation,FREQ,finite arms,"log, clipped log, DPD alpha={0.1,0.3}",20 screening,CPU,Isolate score contribution,B7 report + status
+B8,Robust posterior ablation,FREQ,finite arms,vanilla GP vs RCGP per prior,20 screening,CPU,Separate robust model from robust weights,B8 report + status
+B9,Runtime scaling,FREQ,finite arms,"M={2,4,8}; T={128,256,512}",10 smoke,CPU,Measure wall time/RAM,B9 report + status
+C0,Softmax TV unit test,CLEAN,finite logits,random + adversarial logit perturbations,1000 deterministic cases,CPU,"Verify TV <= min(1, eta*Delta)",C0 report + status
+C1,Single-observation sensitivity,CLEAN/FREQ,32/64/128 arms,"one perturbation; eta={0.1,0.5,1}",5 smoke; 30 screening,CPU,Measure action-distribution shift,C1 report + status
+C2,Magnitude scaling,FREQ,64 arms,"A/sigma={1,10,100,1e4}",30 screening,CPU,Check bounded influence hypothesis,C2 report + status
+C3,Paired trajectory decomposition,REP,"d={1,2} bump","T={128,256,512}; C={1,2,4}",30 paired seeds,CPU,Separate direct erasure from trajectory shift,C3 report + status
+C4,Policy comparison,FREQ/REP,finite + low-D,"GP-UCB, GP-TS, RCGP-UCB, RGP-PE, Gibbs-RCGP",30 paired seeds,CPU,Test policy-specificity and regret trade-off,C4 report + status
+C5,Horizon scaling,REP,"d={1,2} bump","T={128,256,512,1024}",30 paired seeds,CPU,Check whether sensitivity grows with T,C5 report + status
+C6,Exploration floor,FREQ,64/128 arms,"epsilon={0,0.05,0.1}",20 screening,CPU,Robustness vs clean regret cost,C6 report + status
+C7,Continuous bump validation,REP,"d={1,2}",existing M1 bump family,30 paired seeds,CPU,Transfer finite-arm findings to continuous domain,C7 report + status

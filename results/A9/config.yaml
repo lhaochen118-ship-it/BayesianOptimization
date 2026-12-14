@@ -1,0 +1,26 @@
+test_id: A9
+label: EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)
+K: 128
+T:
+- 128
+- 256
+- 512
+- 1024
+seeds:
+- 0
+- 1
+- 2
+policies:
+- GP-UCB
+- FC[0]
+- FC[oracle]
+- A2[0]
+- MS-FRCGP
+- MS-FRCGP{u}
+- RGP-PE[oracle]
+hypothesis: 'All branch-A methods run in O(K^2) per step (A2: O(K^3)) with no numerical
+  failure.'
+pass_rule: PASS iff no failures and ms/step grows at most linearly in history size
+  for every method
+sigma: 0.25
+single_process: true

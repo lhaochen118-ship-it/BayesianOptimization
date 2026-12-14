@@ -1,0 +1,76 @@
+model: FREQ
+objective: gp
+d:
+- 1
+- 2
+- 4
+K:
+  '1': 64
+  '2': 64
+  '4': 128
+T:
+- 128
+- 256
+- 512
+budgets:
+- 0
+- 4
+mags:
+- 100.0
+adversaries:
+- query_adaptive
+seeds:
+  screening:
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+  - 126
+  - 127
+  - 128
+  - 129
+policies:
+- MS-FRCGP
+- MS-FRCGP{u}
+- FC[0]
+- FC{u}[0]
+- FC[oracle]
+- GP-UCB
+- GP-UCB{u}
+- A2[0]
+hypothesis: MS-FRCGP's clean-regime overhead is at most polylogarithmic in T.
+primary_metric: log-log slope of mean cumulative regret in T (clean) per method
+pass_rule: 'PASS iff the clean regret slope of MS-FRCGP is <= GP-UCB slope + 0.1 in
+  every d and the clean ratio MS-FRCGP/GP-UCB at T=512 has CI upper <= 1.5.  (Wave-0
+  prediction: FAIL.)'
+test_id: A7
+label: EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)
+sigma: 0.25
+delta: 0.1
+kernel: rbf
+lengthscale_by_d:
+  '1': 0.1
+  '2': 0.2
+  '4': 0.35

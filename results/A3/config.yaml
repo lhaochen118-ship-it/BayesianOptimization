@@ -1,0 +1,77 @@
+model: FREQ/CLEAN
+objective: gp
+d: 2
+K:
+- 64
+T:
+- 128
+budgets:
+- 0
+- 1
+- 2
+- 4
+mags:
+- 1.0
+- 10.0
+- 100.0
+- 10000.0
+adversaries:
+- query_adaptive
+- value_adaptive
+seeds:
+  smoke:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  screening:
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+  - 126
+  - 127
+  - 128
+  - 129
+policies:
+- FC[count]
+- FC{u}[count]
+hypothesis: The P-IMQ plateau count estimates T_c with few clean false positives but
+  misses in-plateau corruptions (underestimation for small A/sigma).
+primary_metric: false positives (clean flagged), false negatives (corrupted unflagged),
+  T_hat_c - T_c
+pass_rule: PASS iff diagnostics (FP, FN, FPR, FNR, count error) are complete for every
+  cell, for both the theory plateau and the App.-I practical plateau (this test cannot
+  make A PASS).
+test_id: A3
+label: EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)
+sigma: 0.25
+delta: 0.1
+kernel: rbf
+lengthscale_by_d:
+  '1': 0.1
+  '2': 0.2
+  '4': 0.35

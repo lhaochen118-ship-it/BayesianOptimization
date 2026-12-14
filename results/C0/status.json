@@ -1,0 +1,28 @@
+{
+ "test_id": "C0",
+ "status": "PASS",
+ "hypothesis": "TV(softmax(eta a), softmax(eta a')) <= min(1, eta ||a-a'||_inf) (spec form) and the sharper min(1, eta osc(a-a')/4); a common uniform mixture multiplies TV by (1-eps).",
+ "seeds": 1,
+ "total_runs": 1000,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/C0/aggregate_results.json",
+  "results/C0/config.yaml",
+  "results/C0/raw_results.csv",
+  "results/C0/run_manifest.json",
+  "results/C0/status.json"
+ ],
+ "limitations": [
+  "Deterministic unit test; says nothing about policy regret.",
+  "The spec's per-step trajectory bound (C.6) is violated by the Markov counterexample: see aggregate_results.json; the coupling (cumulative) form holds."
+ ],
+ "next_jobs_allowed": [
+  "C1",
+  "C2"
+ ],
+ "commit": "9acb23e104323ce0f5f363734da91d133a64a6ad",
+ "timestamp_utc": "2026-12-14T15:09:56.418323+00:00",
+ "model": "CLEAN",
+ "primary_metric": "max over cases of TV / bound (must be <= 1)",
+ "pass_rule": "PASS iff every one of the 1000 cases satisfies both bounds up to floating-point tolerance (1e-12 + eta*4*eps_mach*max|logit|) and the mixture identity holds to 1e-12."
+}

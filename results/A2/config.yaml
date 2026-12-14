@@ -1,0 +1,66 @@
+model: FREQ
+objective: gp
+d: 1
+K:
+- 64
+T:
+- 128
+budgets:
+- 0
+- 1
+- 2
+- 4
+mags:
+- 100.0
+adversaries:
+- query_adaptive
+seeds:
+  smoke:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  screening:
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+policies:
+- A2[oracle]
+- A2[0]
+- FC[oracle]
+- FC[0]
+- GP-UCB
+- GP-UCB[d/3]
+hypothesis: A2-RCGP-UCB (anchor + lagged adaptive centre) with exact constants is
+  valid and zero-cost.
+primary_metric: band coverage and cumulative regret
+pass_rule: PASS iff (i) A2[0] == GP-UCB[beta'(delta/3)] trajectories in clean all-in-plateau
+  runs; (ii) A2[oracle] band coverage >= 90% of runs per T_c; (iii) clean ratio A2/GP-UCB
+  CI upper <= 1.10.
+test_id: A2
+label: EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)
+sigma: 0.25
+delta: 0.1
+kernel: rbf
+lengthscale_by_d:
+  '1': 0.1
+  '2': 0.2
+  '4': 0.35
