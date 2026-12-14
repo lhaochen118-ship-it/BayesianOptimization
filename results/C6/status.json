@@ -1,0 +1,30 @@
+{
+ "test_id": "C6",
+ "status": "INCONCLUSIVE",
+ "hypothesis": "A uniform exploration floor eps shrinks one-step sensitivity by (1-eps) and buys corrupted-regret robustness at a clean-regret cost.",
+ "seeds": 30,
+ "total_runs": 2880,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/C6/aggregate_results.json",
+  "results/C6/config.yaml",
+  "results/C6/figures/cum_regret_vs_eps.png",
+  "results/C6/raw_results.csv",
+  "results/C6/run_manifest.json",
+  "results/C6/status.json",
+  "results/C6/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening; C Wave-0 INCONCLUSIVE (spec Theorem C1 false as stated; corrected coupling form vacuous for constant eta), so nothing here supports a paper claim.",
+  "Finite-arm exact engine (C1, C2, C4-C6) and the M1 bump family (C3, C7); synthetic objectives only."
+ ],
+ "next_jobs_allowed": [
+  "C7"
+ ],
+ "commit": "861943e0a97a5503f31226775f339b26bb1f4887",
+ "timestamp_utc": "2026-12-14T15:41:16.099977+00:00",
+ "model": "REP, C = 4",
+ "primary_metric": "paired corrupted/clean regret vs eps",
+ "pass_rule": "PASS iff some eps > 0 reduces corrupted regret vs eps=0 (paired CI excluding 0) with a clean regret increase of at most 10% (paired ratio CI upper <= 1.10) for Gibbs-RCGP; FAIL iff every eps > 0 increases both clean and corrupted regret (CI lower > 0); else INCONCLUSIVE.",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

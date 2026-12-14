@@ -142,7 +142,10 @@ NOTE = {
        "0.69-0.76x that of HP-RCGP-TS[log] (CIs exclude 1), but 1.11-1.34x the best fixed RCGP-TS in hindsight (ORACLE), so "
        "the spec's main-branch signal ('beats both') is NOT met.  Most of the gain over HP-GP-TS comes from the robust "
        "per-prior surrogate (see B8), a smaller part from the bounded score (B7).",
- "B2": "",
+ "B2": "Bank size M = 2/4/8, T = 128/256, FREQ A = 100 sigma: DPD-HP-RCGP-TS(0.1) is 0.15-0.36x HP-GP-TS and 0.65-0.94x "
+       "HP-RCGP-TS[log] (CI < 1 in most M4/M8 cells), but 1.1-1.76x the best fixed RCGP-TS in hindsight, and the gap to the "
+       "oracle GROWS with M (about 1.1 at M = 2, 1.5 at M = 4, 1.6-1.75 at M = 8).  Clean ratio vs HP-GP-TS 0.95 "
+       "[0.92, 0.99].  Main-branch signal not met.",
  "B3": "Magnitude: at A/sigma = 1 and 10 (corruptions inside the RCGP plateau) the robust variants give no or little gain "
        "(ratio vs HP-GP-TS 1.02 / 0.94); at 1e2 and 1e4 the ratio is 0.26 / 0.19.  The DPD one-step log-odds change stays "
        "<= eta*D_alpha = 10.48 at every magnitude, while the log score under the same RCGP surrogate jumps by up to 3.9e3 (A = 1e2) and 3.8e7 nats (A = 1e4).",

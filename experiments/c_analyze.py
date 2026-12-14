@@ -350,7 +350,11 @@ def c6():
     body = "\n".join([md_table([{"component": k, "ok": v} for k, v in conds.items()], ["component", "ok"]), "",
                       "corr_diff = corrupted cumulative regret (eps) - (eps = 0), paired; Holm over all cells.", "",
                       md_table(rows, ["cell", "corr_diff", "corr_diff_ci", "clean_ratio", "clean_ratio_ci", "p_holm"])])
-    items = [(r["cell"].replace("|", " "), d[(d.objective == r["cell"].split("|")[0])].cum_regret.values[:0]) for r in rows[:0]]
+    panels = []
+    for (obj, adv), g in d[d.K == 64].groupby(["objective", "adversary"]):
+        panels.append((f"{obj}, K=64, {adv}", [(f"{p} eps={e:g}", g[(g.base == p) & (g.eps == e)].cum_regret.values)
+                                               for p in ("Gibbs-RCGP(8)", "Gibbs-RCGP(32)", "Gibbs-RCGP{u}(32)") for e in (0.0, 0.05, 0.1)]))
+    dot_ci(os.path.join(R, t, "figures", "cum_regret_vs_eps.png"), panels, "cumulative regret (mean, 95% CI)", "C6: exploration floor")
     finalize(t, st, c["hypothesis"], "REP, C = 4", len(set(d.seed)), len(d), 0, "paired corrupted/clean regret vs eps",
              c["pass_rule"], LIM, ["C7"], {"conditions": conds, "rows": rows}, report_body=body,
              interpretation=NOTE_C.get(t, ""))
@@ -393,6 +397,12 @@ def c7():
 
 
 NOTE_C = {
+ "C6": "A uniform exploration floor never helps here: in 31 of 32 (objective, K, policy, eps) cells eps = 0.05 / 0.1 "
+       "INCREASES corrupted regret (paired CI > 0) and always increases clean regret (ratio 1.03-1.83).  The single "
+       "exception (gp, K = 64, Gibbs-RCGP{u}(32), eps = 0.05) has a corrupted-regret CI that includes 0, which is why the "
+       "frozen rule returns INCONCLUSIVE rather than FAIL.  Substantively negative: the (1 - eps) TV contraction does not "
+       "buy robustness because the robust surrogate already neutralises the corrupted values and the extra uniform "
+       "exploration only costs regret.",
  "C4": "(1) Trajectory shift is policy-specific.  Under REP on the finite bump, GP-UCB's shift is small and not "
        "significant (shift_N/used 0.48, shift_I CI includes 0), while GP-TS shows a large positive shift (2.91 support "
        "visits lost per corruption beyond the 1 erased, dR about +20).  So the M2 'amplification' is not a generic "

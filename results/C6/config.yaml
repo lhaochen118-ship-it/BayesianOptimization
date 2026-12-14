@@ -1,0 +1,71 @@
+objectives:
+- bump
+- gp
+d:
+- 1
+K:
+- 64
+- 128
+T:
+- 256
+budgets:
+- 4
+eps:
+- 0.0
+- 0.05
+- 0.1
+advs:
+  bump:
+  - rep_in_support
+  gp:
+  - rep_value
+seeds:
+  screening:
+  - 200
+  - 201
+  - 202
+  - 203
+  - 204
+  - 205
+  - 206
+  - 207
+  - 208
+  - 209
+  - 210
+  - 211
+  - 212
+  - 213
+  - 214
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  - 220
+  - 221
+  - 222
+  - 223
+  - 224
+  - 225
+  - 226
+  - 227
+  - 228
+  - 229
+pols:
+- Gibbs-RCGP(8)
+- Gibbs-RCGP(32)
+- Gibbs-GP(32)
+- Gibbs-RCGP{u}(32)
+hypothesis: A uniform exploration floor eps shrinks one-step sensitivity by (1-eps)
+  and buys corrupted-regret robustness at a clean-regret cost.
+pass_rule: PASS iff some eps > 0 reduces corrupted regret vs eps=0 (paired CI excluding
+  0) with a clean regret increase of at most 10% (paired ratio CI upper <= 1.10) for
+  Gibbs-RCGP; FAIL iff every eps > 0 increases both clean and corrupted regret (CI
+  lower > 0); else INCONCLUSIVE.
+test_id: C6
+label: EXPLORATORY (C Wave-0 INCONCLUSIVE; run at owner's explicit request)
+sigma: 0.25
+delta: 0.1
+FREQ_magnitude: 100 sigma
+NMC_TS: 512
+n_jobs: 360

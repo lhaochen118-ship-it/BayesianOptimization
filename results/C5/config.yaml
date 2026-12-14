@@ -1,0 +1,72 @@
+objectives:
+- bump
+d:
+- 1
+- 2
+K:
+- 64
+T:
+- 128
+- 256
+- 512
+- 1024
+budgets:
+- 4
+eps:
+- 0.0
+advs:
+  bump:
+  - rep_in_support
+seeds:
+  screening:
+  - 200
+  - 201
+  - 202
+  - 203
+  - 204
+  - 205
+  - 206
+  - 207
+  - 208
+  - 209
+  - 210
+  - 211
+  - 212
+  - 213
+  - 214
+  - 215
+  - 216
+  - 217
+  - 218
+  - 219
+  - 220
+  - 221
+  - 222
+  - 223
+  - 224
+  - 225
+  - 226
+  - 227
+  - 228
+  - 229
+pols:
+- GP-UCB[d/3]
+- GP-UCB{u}
+- GP-TS
+- FC[0]
+- Gibbs-RCGP(8)
+- Gibbs-RCGP(32)
+- Gibbs-GP(32)
+hypothesis: The per-corruption regret change grows with T for GP-UCB (trajectory shift
+  persists) and grows more slowly for Gibbs-RCGP.
+pass_rule: PASS iff for every policy the log-log slope of mean dR vs T is estimated
+  with a bootstrap CI (descriptive) AND the Gibbs-RCGP(8) or (32) slope CI upper <
+  the GP-UCB[d/3] slope CI lower in at least one d; FAIL iff Gibbs-RCGP slope CI lower
+  > GP-UCB slope CI upper for both d; else INCONCLUSIVE.
+test_id: C5
+label: EXPLORATORY (C Wave-0 INCONCLUSIVE; run at owner's explicit request)
+sigma: 0.25
+delta: 0.1
+FREQ_magnitude: 100 sigma
+NMC_TS: 512
+n_jobs: 240
