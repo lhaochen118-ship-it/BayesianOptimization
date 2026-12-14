@@ -397,6 +397,13 @@ def c7():
 
 
 NOTE_C = {
+ "C5": "REP on the finite bump, C = 4, T = 128...1024.  Only GP-TS shows a sizeable and persistent corruption effect "
+       "(mean dR +23 -> +45 from T = 128 to 1024 in d = 1, slope 0.32 [0.13, 0.46]; +15 to +18 in d = 2).  GP-UCB / "
+       "FC[0] have |dR| of a few units with no T-trend (slope CI includes 0): the deterministic UCB rule re-finds the "
+       "bump after the replacement rounds.  The Gibbs slopes are not below GP-UCB's in either d (rule component false), "
+       "and Gibbs policies pay near-linear CLEAN regret growth (Gibbs-RCGP(8): 72 -> 312 in d = 1, 111 -> 624 in d = 2) "
+       "versus 43 -> 78 / 100 -> 181 for GP-UCB.  INCONCLUSIVE by the frozen rule (the FAIL clause is not met), "
+       "substantively negative for the Gibbs policy.",
  "C6": "A uniform exploration floor never helps here: in 31 of 32 (objective, K, policy, eps) cells eps = 0.05 / 0.1 "
        "INCREASES corrupted regret (paired CI > 0) and always increases clean regret (ratio 1.03-1.83).  The single "
        "exception (gp, K = 64, Gibbs-RCGP{u}(32), eps = 0.05) has a corrupted-regret CI that includes 0, which is why the "

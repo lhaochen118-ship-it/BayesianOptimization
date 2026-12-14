@@ -12,6 +12,10 @@
 
 **Runs.** 1500 total, 0 failed; seeds: 30.
 
+## Interpretation
+
+T_c = 4, query-adaptive: the theory plateau has zero false positives but misses every corruption with A <= 10 sigma (count error -4); the App.-I practical plateau also misses small corruptions and produces up to 124 false positives per run at A = 1e4 sigma (corrupted values drag its data-dependent centre).  The plateau count is not an estimator of T_c.
+
 ## Detection diagnostics (means over seeds)
 
 | policy | adversary | A_over_sigma | T_c | n | FP | FN | FPR | FNR | count_err | prac_FP | prac_FN | prac_count_err |

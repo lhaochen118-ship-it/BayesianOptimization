@@ -1,0 +1,31 @@
+{
+ "test_id": "C5",
+ "status": "INCONCLUSIVE",
+ "hypothesis": "The per-corruption regret change grows with T for GP-UCB (trajectory shift persists) and grows more slowly for Gibbs-RCGP.",
+ "seeds": 30,
+ "total_runs": 3360,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/C5/aggregate_results.json",
+  "results/C5/config.yaml",
+  "results/C5/figures/abs_dR_vs_T.png",
+  "results/C5/raw_results.csv",
+  "results/C5/run_manifest.json",
+  "results/C5/status.json",
+  "results/C5/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening; C Wave-0 INCONCLUSIVE (spec Theorem C1 false as stated; corrected coupling form vacuous for constant eta), so nothing here supports a paper claim.",
+  "Finite-arm exact engine (C1, C2, C4-C6) and the M1 bump family (C3, C7); synthetic objectives only."
+ ],
+ "next_jobs_allowed": [
+  "C6",
+  "C7"
+ ],
+ "commit": "39499720dec26b24f698d25f4b51ef05cd69e7a0",
+ "timestamp_utc": "2026-12-14T15:42:14.502588+00:00",
+ "model": "REP (rep_in_support), C = 4",
+ "primary_metric": "slope of |dR| vs T",
+ "pass_rule": "PASS iff for every policy the log-log slope of mean dR vs T is estimated with a bootstrap CI (descriptive) AND the Gibbs-RCGP(8) or (32) slope CI upper < the GP-UCB[d/3] slope CI lower in at least one d; FAIL iff Gibbs-RCGP slope CI lower > GP-UCB slope CI upper for both d; else INCONCLUSIVE.",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

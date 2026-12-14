@@ -94,7 +94,10 @@ NOTES = {
        "(36 / 93 / 185 at T = 512 for d = 1, 2, 4) while GP-UCB is 536-618.",
  "A8": "Under kernel misspecification (true Matern-1/2 or 3/2, model RBF) FC[0] / FC{u}[0] remain the best robust "
        "methods; MS-FRCGP is near-linear and MS-FRCGP{u} 2-4x worse than FC[0].",
- "A3": "", "A4": "", "A9": ""}
+ "A3": "T_c = 4, query-adaptive: the theory plateau has zero false positives but misses every corruption with "
+       "A <= 10 sigma (count error -4); the App.-I practical plateau also misses small corruptions and produces up to 124 "
+       "false positives per run at A = 1e4 sigma (corrupted values drag its data-dependent centre).  The plateau count is "
+       "not an estimator of T_c.", "A4": "", "A9": ""}
 
 
 def verdict(conds):

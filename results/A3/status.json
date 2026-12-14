@@ -23,8 +23,8 @@
  "next_jobs_allowed": [
   "A4-A9"
  ],
- "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
- "timestamp_utc": "2026-12-14T15:24:39.264940+00:00",
+ "commit": "39499720dec26b24f698d25f4b51ef05cd69e7a0",
+ "timestamp_utc": "2026-12-14T15:43:35.595488+00:00",
  "model": "FREQ/CLEAN",
  "primary_metric": "false positives (clean flagged), false negatives (corrupted unflagged), T_hat_c - T_c",
  "pass_rule": "PASS iff diagnostics (FP, FN, FPR, FNR, count error) are complete for every cell, for both the theory plateau and the App.-I practical plateau (this test cannot make A PASS).",
