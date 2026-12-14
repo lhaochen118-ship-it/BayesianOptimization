@@ -1,0 +1,33 @@
+{
+ "test_id": "J0",
+ "status": "INCONCLUSIVE",
+ "hypothesis": "H-J0: official RCGP baseline can be reproduced unmodified",
+ "seeds": 10,
+ "total_runs": 100,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/J0/aggregate_results.json",
+  "results/J0/config.yaml",
+  "results/J0/environment.txt",
+  "results/J0/figures/regret_comparison_multiseed.png",
+  "results/J0/figures/regret_simple_multiseed.png",
+  "results/J0/individual_runs.csv",
+  "results/J0/original_config.json",
+  "results/J0/run_manifest.json",
+  "results/J0/summary.json",
+  "results/J0/test_report.md",
+  "results/J0/upstream_pytest.log"
+ ],
+ "limitations": [
+  "Upstream unit tests fail at pinned commit (stale tests)",
+  "Published numbers not yet compared",
+  "swig system tool needed for uv sync"
+ ],
+ "next_jobs_allowed": [
+  "J3",
+  "J5"
+ ],
+ "commit": "b9ce32ba32159cafa9ab67a61a0a154a2fbfc093",
+ "timestamp_utc": "2026-12-14T08:58:21.442973+00:00",
+ "decision": "baseline usable with caveat"
+}

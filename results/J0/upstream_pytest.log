@@ -1,0 +1,22 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting tests/test_evaluators.py ___________________
+ImportError while importing test module '/kaggle/temp/RCGP/tests/test_evaluators.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_evaluators.py:6: in <module>
+    from bo_framework.evaluators.synthetic import ForresterEvaluator
+E   ModuleNotFoundError: No module named 'bo_framework.evaluators'
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/pyro/ops/stats.py:514
+  /kaggle/temp/RCGP/.venv/lib/python3.12/site-packages/pyro/ops/stats.py:514: SyntaxWarning: invalid escape sequence '\g'
+    """
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR tests/test_evaluators.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 warning, 1 error in 13.20s

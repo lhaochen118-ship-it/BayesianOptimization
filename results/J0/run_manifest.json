@@ -1,0 +1,20 @@
+{
+ "test_id": "J0",
+ "run_id": "J0-2026-12-14T08:58:20.396253+00:00",
+ "git_commit": "b9ce32ba32159cafa9ab67a61a0a154a2fbfc093",
+ "config_path": "results/J0/config.yaml",
+ "seed": 0,
+ "python_version": "3.12.3",
+ "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "device": "kaggle-cpu",
+ "cuda_version": null,
+ "notes": [
+  "Kaggle CPU x2 sessions",
+  "uv.lock: torch 2.8.0, botorch 0.15.1, gpytorch 1.14"
+ ],
+ "torch_version": "2.15.0+cpu",
+ "botorch_version": "0.18.1",
+ "gpytorch_version": "1.15.2",
+ "start_time_utc": "2026-12-14T08:58:20.396253+00:00",
+ "end_time_utc": "2026-12-14T08:58:20.396731+00:00"
+}

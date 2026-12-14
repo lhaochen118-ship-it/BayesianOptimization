@@ -1,0 +1,111 @@
+{
+  "experiment_info": {
+    "name": "Forrester Adversarial Experiment",
+    "timestamp": "2026-12-14T07:37:08.305734",
+    "script": "forrester_adversarial.py"
+  },
+  "experiment_parameters": {
+    "N_ITERATIONS": 100,
+    "N_INITIAL": 5,
+    "N_SEEDS": 10,
+    "HIGH_CORRUPTION_VALUE": 20.0,
+    "LOW_CORRUPTION_VALUE": -20.0,
+    "ADVERSARIAL_BUDGET": 2,
+    "STANDARDIZE": true,
+    "FIT_STANDARD_GP": true,
+    "CUSTOM_GP_MODEL": false,
+    "NOISE_STD": 1.0
+  },
+  "corruption_config": {
+    "CORRUPTION_TYPE": "time_budget",
+    "TIME_BUDGET_ALPHA": 0.3333333333333333,
+    "PERIODIC_INTERVAL": 10,
+    "CORRUPTION_STRATEGY": "adversarial"
+  },
+  "scheduler_config": {
+    "RCGP_SCHEDULER_TYPE": "theory",
+    "GP_SCHEDULER_TYPE": "theory",
+    "A2RCGP_SCHEDULER_TYPE": "theory",
+    "CONSTANT_BETA": 2.0,
+    "RCGP_SCALE": 1.0,
+    "THEORY_SCALE": 1.7,
+    "THEORY_OFFSET": 2,
+    "STUDENT_THEORY_SCALE": 1.0,
+    "STUDENT_THEORY_OFFSET": 1,
+    "STUDENT_MIN_BETA": 0.1
+  },
+  "model_configs": {
+    "rcgp_kwargs": {
+      "param_handling_dict": {
+        "plateau_width": {
+          "method": "manual",
+          "value": 0.75
+        },
+        "c": {
+          "method": "empirical_std"
+        },
+        "sigma": {
+          "method": "fit"
+        },
+        "mean": {
+          "method": "fit"
+        }
+      },
+      "fitting_objective_type": "wloo-cv",
+      "optimizer_type": "lbfgs",
+      "standardize": true,
+      "verbose": false
+    },
+    "a2rcgp_kwargs": {
+      "inner_param_handling_dict": {
+        "plateau_width": {
+          "method": "manual",
+          "value": 1.5
+        },
+        "c": {
+          "method": "empirical_std"
+        },
+        "sigma": {
+          "method": "fit"
+        },
+        "mean": {
+          "method": "fit"
+        }
+      },
+      "outer_param_handling_dict": {
+        "plateau_width": {
+          "method": "manual",
+          "value": 1.5
+        },
+        "c": {
+          "method": "empirical_std"
+        },
+        "sigma": {
+          "method": "fit"
+        },
+        "mean": {
+          "method": "fit"
+        }
+      },
+      "fitting_objective_type": "wloo-cv",
+      "optimizer_type": "lbfgs",
+      "standardize": true,
+      "verbose": false
+    },
+    "diagnostic_kwargs": {
+      "n_init": 5,
+      "n_schedule": 1,
+      "nu": 4.0,
+      "alpha": 0.05,
+      "fitting_kwargs": {
+        "num_iterations": 200,
+        "verbose": false
+      },
+      "model_kwargs": {
+        "standardize": true,
+        "fit_hyperparameters": true,
+        "use_botorch_model": true
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+test_id: J0
+upstream: https://github.com/EZZERG/RCGP
+pinned_commit: 68bd978dfe4de28aed02184efc64ea343cfa9afc
+script: experiments/synthetic/forrester_adversarial.py
+runs:
+- kaggle anderson1202 (A)
+- kaggle loinguyentran (B)
