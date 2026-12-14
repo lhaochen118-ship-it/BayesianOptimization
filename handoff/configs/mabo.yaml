@@ -1,0 +1,34 @@
+direction: MABO
+
+tests:
+  M1:
+    enabled: true
+    dimensions: [1, 2, 4]
+    smoothness: [1.0, 2.0]
+    query_budgets: [64, 128, 256]
+    verify_support_separation: true
+    verify_smoothness: true
+    adaptive_trajectory_kl: true
+  M2:
+    enabled: true
+    query_budgets: [64, 128, 256]
+    corruption_budget_exponents: [0.0, 0.1428571429, 0.25, 0.3333333333]
+    adversary_modes: [query_adaptive, query_and_clean_value_adaptive]
+    corruption_type: replacement
+  M3:
+    enabled: true
+    smoothness_experts: [1, 2]
+    corruption_experts: [0, "floor(T^(1/7))", "floor(T^(1/4))"]
+    score: clipped_predictive_log_reward
+    confirmation_after_M4: true
+  M4:
+    enabled: true
+    dimensions: [1, 2, 4]
+    smoothness: [1, 2]
+    query_budgets: [64, 128, 256]
+    fit_log_log_slopes: true
+
+important:
+  - "Empirical slopes are not minimax proofs."
+  - "Adaptive KL must account for the full sequential observation process."
+  - "Oracle experts are diagnostic comparators."

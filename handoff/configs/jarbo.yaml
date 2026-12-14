@@ -1,0 +1,43 @@
+direction: JARBO
+
+tests:
+  J0:
+    enabled: true
+    external_repo: https://github.com/EZZERG/RCGP
+    pinned_commit: 68bd978dfe4de28aed02184efc64ea343cfa9afc
+  J1:
+    enabled: true
+    dimensions: [1, 2, 6, 10]
+    corrupted_points: [1, 2, 3, 4]
+    seeds: 20
+    fixed_hyperparameters: true
+    identity_tolerance: 1.0e-7
+    bound_tolerance: 1.0e-8
+  J2:
+    enabled: true
+    corruption_sets: [high_leverage, low_leverage, correlated_cluster]
+    equal_corruption_count: true
+    corruption_magnitude: 100.0
+  J3:
+    enabled: true
+    estimators: [loo, robust_weights, threshold]
+    hide_corruption_labels_from_estimator: true
+  J4:
+    enabled: true
+    nominal_coverage: 0.95
+    estimators: [oracle, loo, robust_weights, rcgp, gp_ucb]
+  J5:
+    enabled: true
+    variants: [no_influence, oracle_clean, oracle_rcgp, loo_proxy, robust_weight_proxy, corruption_count]
+    benchmarks: [forrester, branin, hartmann6, ackley10]
+    screening_seeds: 20
+    screening_improvement_target: 0.10
+  J6:
+    enabled: true
+    ablations: [remove_influence, corruption_count, euclidean_norm, rcgp_variance, remove_adaptive_weighting, oracle, loo]
+    confirmation_seeds: 30
+
+candidate_acquisition:
+  form: "mu_R + (sqrt(beta) + lambda_I * influence_proxy) * sigma_hat"
+  lambda_I: 1.0
+  note: "Heuristic only until certificate theorem is proved."

@@ -1,0 +1,31 @@
+direction: FRG-BO
+
+tests:
+  F1:
+    enabled: true
+    dtype: float64
+    symmetry_tolerance: 1.0e-8
+    psd_tolerance: 1.0e-8
+    finite_difference_check: true
+  F2:
+    enabled: true
+    methods: [euclidean_trust_region, lengthscale_scaled_tr, fitr]
+    prior_art_audit_required: true
+  F3:
+    enabled: true
+    methods: [clean_gp, corrupted_gp, rcgp]
+    metrics: [frobenius_distortion, eigenvalue_distortion, principal_angle, condition_number]
+  F4:
+    enabled: true
+    methods: [gp_ucb, rcgp_ucb, fitr, rcgp_euclidean_tr, robust_fisher_candidate]
+    damping: 0.0001
+    initial_radius: 0.2
+    min_radius: 0.01
+    max_radius: 1.0
+    expansion_factor: 1.5
+    contraction_factor: 0.5
+    matched_optimizer_budget: true
+
+important:
+  - "A local quadratic ellipsoid is not automatically an exact geodesic ball."
+  - "Fisher geometry and FITR are prior art; novelty must be distinct."

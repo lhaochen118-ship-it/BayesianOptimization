@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Experiment Status",
+  "type": "object",
+  "required": [
+    "test_id",
+    "status",
+    "hypothesis",
+    "seeds",
+    "total_runs",
+    "failed_runs",
+    "artifacts",
+    "limitations"
+  ],
+  "properties": {
+    "test_id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "NOT_STARTED",
+        "RUNNING",
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE",
+        "BLOCKED"
+      ]
+    },
+    "hypothesis": {
+      "type": "string"
+    },
+    "seeds": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total_runs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed_runs": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "next_jobs_allowed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "commit": {
+      "type": "string"
+    },
+    "timestamp_utc": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

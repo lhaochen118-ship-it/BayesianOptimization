@@ -1,0 +1,59 @@
+project:
+  name: bayesian_optimization_research
+  version: "1.0"
+  output_root: results
+  dtype_math: float64
+  dtype_experiments: float64
+
+search:
+  normalize_inputs: true
+  lower_bound: 0.0
+  upper_bound: 1.0
+  dimensions_pilot: [1, 2, 6, 10]
+  dimensions_stress: [20, 50]
+
+benchmarks:
+  pilot: [forrester, branin, hartmann6]
+  stress: [ackley, synthetic_gp, anisotropic_quadratic]
+
+budget:
+  pilot: 100
+  confirmation: 200
+  minimax_scaling: [64, 128, 256]
+
+initial_design:
+  method: sobol
+  n_initial_formula: "min(20, max(5, 2*d + 1))"
+
+seeds:
+  pilot: 5
+  screening: 20
+  confirmation: 30
+
+noise:
+  distribution: gaussian
+  std: 1.0
+
+corruption:
+  regimes: [clean, random_sparse, periodic, adaptive, leverage_targeted]
+  magnitudes: [10.0, 100.0, 1000.0]
+  stress_magnitude: 1000000.0
+  budget_exponents: [0.0, 0.1428571429, 0.25, 0.3333333333, 0.5]
+
+optimizer:
+  acquisition_restarts: 10
+  acquisition_raw_samples: 512
+
+numerics:
+  math_dtype: float64
+  use_cholesky: true
+  explicit_matrix_inverse: false
+  log_condition_numbers: true
+  log_failed_runs: true
+
+statistics:
+  confidence_level: 0.95
+  paired_seeds: true
+  paired_bootstrap: true
+  report_mean_median_std: true
+  report_all_failed_runs: true

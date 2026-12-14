@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Experiment Run Manifest",
+  "type": "object",
+  "required": [
+    "test_id",
+    "run_id",
+    "git_commit",
+    "config_path",
+    "seed",
+    "python_version",
+    "platform"
+  ],
+  "properties": {
+    "test_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "git_commit": {
+      "type": "string"
+    },
+    "config_path": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "python_version": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "torch_version": {
+      "type": "string"
+    },
+    "botorch_version": {
+      "type": "string"
+    },
+    "gpytorch_version": {
+      "type": "string"
+    },
+    "cuda_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "device": {
+      "type": "string"
+    },
+    "start_time_utc": {
+      "type": "string"
+    },
+    "end_time_utc": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}
