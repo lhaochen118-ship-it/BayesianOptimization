@@ -1,0 +1,29 @@
+{
+ "test_id": "J2R",
+ "status": "FAIL",
+ "hypothesis": "Pre-registered: rho(I*geo, distortion)>=0.7 pooled and >=0.5 within each d (fresh seeds)",
+ "seeds": 20,
+ "total_runs": 240,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/J2R/aggregate_results.json",
+  "results/J2R/config.yaml",
+  "results/J2R/numerical_diagnostics.json",
+  "results/J2R/raw_results.csv",
+  "results/J2R/run_manifest.json",
+  "results/J2R/test_report.md"
+ ],
+ "limitations": [
+  "Fixed hyperparameters",
+  "Gaussian likelihood only",
+  "Single magnitude 100",
+  "Scalar influence anti-correlated with distortion in d=1,2",
+  "d=1 within-dim rho 0.48 < 0.5"
+ ],
+ "next_jobs_allowed": [
+  "J3 (needs J0)"
+ ],
+ "commit": "88502d62754916ab8ead5669794d122480e7bd86",
+ "timestamp_utc": "2026-12-14T07:47:20.640495+00:00",
+ "decision": "redesign: pointwise certificate"
+}

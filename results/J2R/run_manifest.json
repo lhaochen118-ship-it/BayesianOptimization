@@ -1,0 +1,19 @@
+{
+ "test_id": "J2R",
+ "run_id": "J2R-2026-12-14T07:45:58.027201+00:00",
+ "git_commit": "88502d62754916ab8ead5669794d122480e7bd86",
+ "config_path": "results/J2R/config.yaml",
+ "seed": 0,
+ "python_version": "3.12.3",
+ "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "device": "cpu",
+ "cuda_version": null,
+ "notes": [
+  "CPU local container"
+ ],
+ "torch_version": "2.15.0+cpu",
+ "botorch_version": "0.18.1",
+ "gpytorch_version": "1.15.2",
+ "start_time_utc": "2026-12-14T07:45:58.027201+00:00",
+ "end_time_utc": "2026-12-14T07:46:27.069004+00:00"
+}

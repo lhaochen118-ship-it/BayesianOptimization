@@ -1,0 +1,41 @@
+test_id: J2R
+version: '1.0'
+dimensions:
+- 1
+- 2
+- 6
+n_points: 40
+k_corrupt: 3
+magnitude: 100.0
+sign: random +/- per point
+noise_var: 0.01
+seeds:
+- 100
+- 101
+- 102
+- 103
+- 104
+- 105
+- 106
+- 107
+- 108
+- 109
+- 110
+- 111
+- 112
+- 113
+- 114
+- 115
+- 116
+- 117
+- 118
+- 119
+sets:
+- high_leverage
+- low_leverage
+- correlated_cluster
+- random
+n_query: 2000
+primary_metric: Spearman(I * mean geometric factor, RMS mean distortion), pooled
+pass_rule: rho(I*geo, RMS) >= 0.7 pooled AND >= 0.5 within every dimension; rho(I,
+  RMS) reported (J2 found it negative)

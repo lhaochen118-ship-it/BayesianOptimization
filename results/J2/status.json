@@ -1,0 +1,29 @@
+{
+ "test_id": "J2",
+ "status": "FAIL",
+ "hypothesis": "H-J2: equal-count corruption sets differ in distortion and scalar oracle influence explains the differences",
+ "seeds": 20,
+ "total_runs": 240,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/J2/aggregate_results.json",
+  "results/J2/config.yaml",
+  "results/J2/numerical_diagnostics.json",
+  "results/J2/raw_results.csv",
+  "results/J2/run_manifest.json",
+  "results/J2/test_report.md"
+ ],
+ "limitations": [
+  "Fixed hyperparameters",
+  "Gaussian likelihood only",
+  "Single magnitude 100",
+  "Scalar influence anti-correlated with distortion in d=1,2"
+ ],
+ "next_jobs_allowed": [
+  "J3 (needs J0)",
+  "J4-R redesign only"
+ ],
+ "commit": "88502d62754916ab8ead5669794d122480e7bd86",
+ "timestamp_utc": "2026-12-14T07:47:20.636589+00:00",
+ "decision": "redesign"
+}

@@ -1,0 +1,42 @@
+test_id: J2
+version: '1.0'
+dimensions:
+- 1
+- 2
+- 6
+n_points: 40
+k_corrupt: 3
+magnitude: 100.0
+sign: random +/- per point
+noise_var: 0.01
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+sets:
+- high_leverage
+- low_leverage
+- correlated_cluster
+- random
+n_query: 2000
+primary_metric: RMS posterior-mean distortion; Spearman(oracle influence, distortion)
+  within equal-count sets
+pass_rule: distortion differs materially between equal-count sets (median ratio high/low
+  >= 2, paired Wilcoxon p<0.01) AND Spearman rho(I, RMS distortion) >= 0.7 pooled

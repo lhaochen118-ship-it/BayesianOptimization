@@ -1,0 +1,44 @@
+{
+ "total_runs": 240,
+ "by_set": {
+  "rms_mean_distortion": {
+   "correlated_cluster": 18.536049093305323,
+   "high_leverage": 22.104757293892426,
+   "low_leverage": 10.264429999446934,
+   "random": 20.956331087232968
+  },
+  "oracle_influence": {
+   "correlated_cluster": 1323.931878331694,
+   "high_leverage": 706.0771141161991,
+   "low_leverage": 1515.3244963210243,
+   "random": 1282.1526144889995
+  },
+  "mean_leverage": {
+   "correlated_cluster": 0.3562403429837389,
+   "high_leverage": 0.8375073512818839,
+   "low_leverage": 0.1914467585880281,
+   "random": 0.36658114731825997
+  }
+ },
+ "median_ratio_high_over_low": 2.295353909900723,
+ "ratio_ci95_bootstrap": [
+  1.435465352383419,
+  3.1183164860497103
+ ],
+ "wilcoxon_p_high_vs_low": 0.010861774473090141,
+ "cluster_over_random_median_ratio": 0.8180954891577672,
+ "spearman_influence_vs_rms": -0.7568948739516952,
+ "spearman_I_times_geo_vs_rms": 0.8514078815672855,
+ "within_dim_spearman_influence": {
+  "1": -0.9684478252206423,
+  "2": -0.8847150107244575,
+  "6": 0.8566338490389124
+ },
+ "within_dim_spearman_I_times_geo": {
+  "1": 0.658176959411151,
+  "2": 0.7173431474818034,
+  "6": 0.936615096108767
+ },
+ "max_var_distortion": 0.0,
+ "distortion_cv_equal_count": 0.5664362757620852
+}
