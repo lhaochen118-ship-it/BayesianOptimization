@@ -1,0 +1,27 @@
+{
+ "test_id": "M4",
+ "status": "INCONCLUSIVE",
+ "hypothesis": "Regret slope in T matches -beta/(2beta+d) at a=0 (diagnostic)",
+ "seeds": 20,
+ "total_runs": 10240,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/M4/aggregate_results.json",
+  "results/M4/config.yaml",
+  "results/M4/raw_results.csv",
+  "results/M4/run_manifest.json",
+  "results/M4/test_report.md"
+ ],
+ "limitations": [
+  "slope partly tautological: Delta_T set to the critical rate by construction",
+  "only 3 T values",
+  "a=0 CI contains ref in 2/8 cells",
+  "d<=2 only"
+ ],
+ "next_jobs_allowed": [
+  "M3 confirmation"
+ ],
+ "commit": "1a604ba2b8a196ddeeb610d4cc1505dff4ae155e",
+ "timestamp_utc": "2026-12-14T10:44:28.785733+00:00",
+ "decision": "diagnostic; construction stays critical at a=0 (flat identification error); no rate claim"
+}
