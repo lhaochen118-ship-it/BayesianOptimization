@@ -1,0 +1,25 @@
+{
+ "test_id": "J5",
+ "status": "FAIL",
+ "hypothesis": "H-J5: a deployable influence-aware BO policy improves regret over strong robust baselines in multiple settings",
+ "seeds": 5,
+ "total_runs": 330,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/J5/aggregate_results.json",
+  "results/J5/config.yaml",
+  "results/J5/raw_results.csv",
+  "results/J5/run_manifest.json",
+  "results/J5/test_report.md"
+ ],
+ "limitations": [
+  "pilot 5 seeds",
+  "lambda_I fixed at 1",
+  "upstream RCGP config only",
+  "one magnitude"
+ ],
+ "next_jobs_allowed": [],
+ "commit": "685c2b48ddea4bbf8f553f8b2acde8a1e3e7bd7e",
+ "timestamp_utc": "2026-12-14T10:04:20.560378+00:00",
+ "decision": "JARBO stop; J6 blocked"
+}
