@@ -3,21 +3,21 @@
  "conditions": {
   "i_random_shift_zero_every_run": true,
   "ii_direct_N_equals_used_every_run": true,
-  "iii_gpucb_d2_shift_ci_excludes_0_both_modes": true
+  "iii_gpucb_d2_shift_ci_excludes_0_both_modes": false
  },
  "gpucb_d2": {
   "query_adaptive": {
-   "mean": 1.8308308308308308,
+   "mean": 0.39852941176470597,
    "ci": [
-    0.7229667167167166,
-    2.942498748748748
+    -1.2227573529411764,
+    1.9428267973856206
    ]
   },
   "query_value_adaptive": {
-   "mean": 5.287908496732025,
+   "mean": 3.752450980392157,
    "ci": [
-    3.6607516339869277,
-    7.012745098039216
+    1.4507250816993462,
+    5.95594362745098
    ]
   }
  },
@@ -361,6 +361,48 @@
   {
    "policy": "gp_ucb",
    "d": 2,
+   "beta": 1,
+   "T": 512,
+   "mode": "query_adaptive",
+   "n": 87,
+   "shift_N/used": -0.832375478927203,
+   "ci_shift": [
+    -4.856561302681992,
+    2.8861590038314153
+   ],
+   "direct_N/used": 1.0,
+   "total_N/used": 0.16762452107279696,
+   "shift_I/used": -0.15602738625482399,
+   "ci_shiftI": [
+    -0.5933661926029145,
+    0.2390158391184087
+   ],
+   "direct_I/used": 0.04751965188111341
+  },
+  {
+   "policy": "gp_ucb",
+   "d": 2,
+   "beta": 1,
+   "T": 512,
+   "mode": "query_value_adaptive",
+   "n": 72,
+   "shift_N/used": 1.5914351851851851,
+   "ci_shift": [
+    -4.64933449074074,
+    7.104195601851852
+   ],
+   "direct_N/used": 1.0,
+   "total_N/used": 2.591435185185185,
+   "shift_I/used": 0.056567438510602516,
+   "ci_shiftI": [
+    -0.7366352339076291,
+    0.7084161949698314
+   ],
+   "direct_I/used": 0.10279226034152843
+  },
+  {
+   "policy": "gp_ucb",
+   "d": 2,
    "beta": 2,
    "T": 128,
    "mode": "query_adaptive",
@@ -441,6 +483,48 @@
     0.906391701178332
    ],
    "direct_I/used": 0.11448237083571128
+  },
+  {
+   "policy": "gp_ucb",
+   "d": 2,
+   "beta": 2,
+   "T": 512,
+   "mode": "query_adaptive",
+   "n": 90,
+   "shift_N/used": -3.7111111111111112,
+   "ci_shift": [
+    -10.908402777777777,
+    3.091666666666667
+   ],
+   "direct_N/used": 1.0,
+   "total_N/used": -2.7111111111111112,
+   "shift_I/used": -0.29833213165771866,
+   "ci_shiftI": [
+    -0.8663120729826286,
+    0.2154347068989393
+   ],
+   "direct_I/used": 0.036167772619639875
+  },
+  {
+   "policy": "gp_ucb",
+   "d": 2,
+   "beta": 2,
+   "T": 512,
+   "mode": "query_value_adaptive",
+   "n": 81,
+   "shift_N/used": 0.8395061728395061,
+   "ci_shift": [
+    -7.882793209876543,
+    9.05563271604938
+   ],
+   "direct_N/used": 1.0,
+   "total_N/used": 1.8395061728395061,
+   "shift_I/used": 0.03637329406511116,
+   "ci_shiftI": [
+    -0.64302950900665,
+    0.6587306340097808
+   ],
+   "direct_I/used": 0.08449964261659476
   },
   {
    "policy": "random",
@@ -781,6 +865,48 @@
   {
    "policy": "random",
    "d": 2,
+   "beta": 1,
+   "T": 512,
+   "mode": "query_adaptive",
+   "n": 90,
+   "shift_N/used": 0.0,
+   "ci_shift": [
+    0.0,
+    0.0
+   ],
+   "direct_N/used": 1.0,
+   "total_N/used": 1.0,
+   "shift_I/used": 0.0,
+   "ci_shiftI": [
+    0.0,
+    0.0
+   ],
+   "direct_I/used": 0.04674686440274026
+  },
+  {
+   "policy": "random",
+   "d": 2,
+   "beta": 1,
+   "T": 512,
+   "mode": "query_value_adaptive",
+   "n": 87,
+   "shift_N/used": 0.0,
+   "ci_shift": [
+    0.0,
+    0.0
+   ],
+   "direct_N/used": 1.0,
+   "total_N/used": 1.0,
+   "shift_I/used": 0.0,
+   "ci_shiftI": [
+    0.0,
+    0.0
+   ],
+   "direct_I/used": 0.10918980928579533
+  },
+  {
+   "policy": "random",
+   "d": 2,
    "beta": 2,
    "T": 128,
    "mode": "query_adaptive",
@@ -861,6 +987,48 @@
     0.0
    ],
    "direct_I/used": 0.12670342813418436
+  },
+  {
+   "policy": "random",
+   "d": 2,
+   "beta": 2,
+   "T": 512,
+   "mode": "query_adaptive",
+   "n": 90,
+   "shift_N/used": 0.0,
+   "ci_shift": [
+    0.0,
+    0.0
+   ],
+   "direct_N/used": 1.0,
+   "total_N/used": 1.0,
+   "shift_I/used": 0.0,
+   "ci_shiftI": [
+    0.0,
+    0.0
+   ],
+   "direct_I/used": 0.04725596099733377
+  },
+  {
+   "policy": "random",
+   "d": 2,
+   "beta": 2,
+   "T": 512,
+   "mode": "query_value_adaptive",
+   "n": 90,
+   "shift_N/used": 0.0,
+   "ci_shift": [
+    0.0,
+    0.0
+   ],
+   "direct_N/used": 1.0,
+   "total_N/used": 1.0,
+   "shift_I/used": 0.0,
+   "ci_shiftI": [
+    0.0,
+    0.0
+   ],
+   "direct_I/used": 0.0803277028981007
   }
  ]
 }

@@ -15,7 +15,7 @@ frozen in each test's config before it ran, with three disclosed exceptions (C1/
 |---|---|---|---|---|
 | A: budget-free RCGP-BO | INCONCLUSIVE: the theorem closes only with a Θ̃(T^{3/4}) clean penalty (Ψ(m_ℓ) ≍ m_ℓ); theory constants are vacuous at practical T | A0–A6, A8, A9 PASS; A7 FAIL (as predicted) | MS-FRCGP competitive with known-T_c methods **and** sublinear clean regret | **STOP** (negative): the trivial budget-free FC[0] (T_c := 0) dominates every layered variant in every cell |
 | B: robust prior selection | INCONCLUSIVE: Lemmas B-S / B-L proved (constant D_α = c_min/α ≤ 2S_α); the regret theorem fails at the properness step after a corruption | B0–B9 PASS (test-level) | regret theorem **and** beats both robust fixed-prior and clean prior-selection baselines | **STOP as stated**: never beats the best fixed RCGP-TS in hindsight (1.1–1.76×); the gain over HP-GP-TS comes from the RCGP surrogate (B8), and clipped-log ≥ DPD (B7) |
-| C: trajectory-stable BO | INCONCLUSIVE: TV lemma proved (sharp osc/4); **spec Theorem C1 false** (counterexample); corrected coupling bound vacuous for constant η | C0–C2 PASS; C3 (see §4); C4–C6 INCONCLUSIVE; C7 (see §4) | derived bound predicts sensitivity **and** Gibbs policy improves the trade-off without a large clean penalty | **STOP for the Gibbs method**: randomisation lowers sensitivity only by paying clean regret (C4–C6) |
+| C: trajectory-stable BO | INCONCLUSIVE: TV lemma proved (sharp osc/4); **spec Theorem C1 false** (counterexample); corrected coupling bound vacuous for constant η | C0–C2 PASS; **C3 FAIL** (shift sign not reproducible at T = 512); C4–C7 INCONCLUSIVE | derived bound predicts sensitivity **and** Gibbs policy improves the trade-off without a large clean penalty | **STOP for the Gibbs method**: randomisation lowers sensitivity only by paying clean regret (C4–C6) |
 
 ## 2. Branch A — findings
 
@@ -137,8 +137,20 @@ Reports: `reports/C_wave0/C_WAVE0_REPORT.md` and `results/C*/test_report.md`.
 
 ### C3
 
-C3 is the M2 revalidation with explicit CRN on the M1 bump family. Pending on Kaggle — see the C3 section appended
-below.
+C3 is the M2 revalidation with explicit CRN on the M1 bump family: 3600 runs, T = 128/256/512, d = 1/2, 30 seeds.
+T = 128/256 ran in shard p3 (4144 s) and T = 512 in shards p1/p2 (6473 s, 9604 s) on Kaggle. **FAIL** under the frozen
+rule.
+
+- Pairing checks hold in every run: (i) the random policy has zero shift; (ii) direct_N == used.
+- (iii) fails. GP-UCB, d = 2, shift_N/used pooled over T:
+  - query-adaptive: 0.40, CI [−1.22, 1.94];
+  - value-adaptive: 3.75, CI [1.45, 5.96].
+- On T ≤ 256 alone the result was a PASS (1.83 / 5.29). It does not survive T = 512, where the cell means are
+  −3.71 / 0.84 and both CIs include 0.
+- Mechanism: only about 2 corruptions are used per run, but the SD of shift_N grows with T (d = 2: 7.1 → 20.5 → 42.8
+  support visits). A single corruption can delay **or advance** discovery of the bump. The shift is large in
+  magnitude but its sign is not reproducible, which contradicts the hypothesis.
+- The M2 "positive shift" (1.62 / 3.54) is reproduced only for the value-adaptive attack.
 
 ### C4 (finite policies, 30 paired seeds)
 
@@ -208,8 +220,9 @@ variant whose influence does not scale with m — otherwise layering cannot beat
 **C.**
 
 - Decaying sensitivity, or η_t = o(1/t). The latter conflicts with sublinear regret.
-- The empirical finding that is worth keeping: corruption-driven trajectory shift is a property of the *randomised*
-  GP-TS, not of deterministic GP-UCB, on finite arms. Check this against C3 / C7.
+- The empirical finding that is worth keeping: a persistent, growing corruption effect appears for the *randomised*
+  GP-TS (C4/C5), not for deterministic GP-UCB. On the continuous bump (C3), GP-UCB's shift is high-variance with no
+  stable sign. In C7 the reduction comes from the RCGP surrogate, not from Gibbs.
 
 ## 7. Reproduction
 

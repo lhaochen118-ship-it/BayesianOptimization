@@ -413,6 +413,15 @@ def c7():
 
 
 NOTE_C = {
+ "C3": "Full grid (T = 128/256/512, d = 1/2, beta 1/2, 2 modes, 30 CRN seeds, 3600 runs).  Pairing checks hold in "
+       "every run: the random policy has zero shift and direct_N == used.  The frozen condition (iii) fails: pooled over "
+       "T, GP-UCB d = 2 shift_N/used is 0.40, CI [-1.22, 1.94] (query-adaptive) and 3.75, CI [1.45, 5.96] "
+       "(value-adaptive) -> FAIL.  The preliminary PASS on T <= 256 alone (1.83 / 5.29) does not survive T = 512, where "
+       "the per-cell means are -3.71 / 0.84 with CIs spanning 0.  Mechanism: only ~2 corruptions are used per run, but "
+       "the SD of shift_N grows with T (d = 2: 7.1 -> 20.5 -> 42.8 support visits), because one corruption can delay or "
+       "advance discovery of the bump.  The shift term is therefore large in magnitude but not of a reproducible sign, "
+       "which contradicts the 'reproducible positive term' in the hypothesis.  The value-adaptive attack does produce a "
+       "significant positive shift when pooled.",
  "C7": "Continuous M1 bump, REP, T = 128/256, 30 CRN seeds; streams verified identical to C3 (recomputed GP-UCB I_clean / "
        "N_clean equal C3's in every run).  In d = 2 Gibbs-RCGP(32) lowers the trajectory-shift term vs GP-UCB under the "
        "value-adaptive attack (-3.5 support visits per corruption, CI [-6.1, -0.95]) but not significantly under the "

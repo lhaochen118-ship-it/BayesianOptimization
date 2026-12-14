@@ -61,4 +61,5 @@ pass_rule: 'PASS iff (i) random policy: shift_N == 0 and shift_I == 0 in every r
   shift term is reported, not assumed.'
 merged_from:
 - C3_p1/raw_results.csv
+- C3_p2/raw_results.csv
 - C3_p3/raw_results.csv

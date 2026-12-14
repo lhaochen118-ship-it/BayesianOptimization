@@ -1,0 +1,20 @@
+{
+ "test_id": "C3_p2",
+ "run_id": "C3_p2-2026-12-14T15:12:32.578054+00:00",
+ "git_commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
+ "config_path": "results/C3_p2/config.yaml",
+ "seed": 1000,
+ "python_version": "3.13.18",
+ "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+ "device": "cpu",
+ "cuda_version": null,
+ "notes": [
+  "command: python experiments/c3_paired_trajectory.py 4 C3_p2 512",
+  "elapsed_s=9588"
+ ],
+ "torch_version": "2.11.0+cpu",
+ "botorch_version": "0.18.1",
+ "gpytorch_version": "1.15.2",
+ "start_time_utc": "2026-12-14T15:12:32.578054+00:00",
+ "end_time_utc": "2026-12-14T17:52:20.478711+00:00"
+}
