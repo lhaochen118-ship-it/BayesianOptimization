@@ -169,7 +169,14 @@ The exploration floor ε > 0 increases corrupted regret in 31/32 cells and clean
 
 ### C7
 
-C7 is the continuous bump with Gibbs-RCGP. Pending on Kaggle — see the C7 section appended below.
+C7 is the continuous bump with Gibbs-RCGP: 4320 runs, 30 CRN seeds, T = 128/256, on the same streams as C3. The
+recomputed GP-UCB I_clean / N_clean equal C3's in every run. **INCONCLUSIVE.**
+
+- d = 2, value-adaptive: Gibbs-RCGP(32) lowers shift_N/used vs GP-UCB by −3.46, CI [−6.07, −0.95].
+- d = 2, query-adaptive: −1.36, CI [−2.89, 0.10]. The CI includes 0, so the frozen rule ("both modes") is not met.
+- The **deterministic** RCGP-UCB gives the same reduction (−3.49, CI [−6.49, −0.83]). The effect comes from the
+  RCGP surrogate, not from Gibbs randomisation.
+- Clean cumulative regret vs GP-UCB: ratio 1.00–1.09. Over 2112 candidates, softmax(η·acq/Δ) is nearly greedy.
 
 ## 5. Deviations and disclosures
 
