@@ -37,8 +37,17 @@ def one(args):
     idx = torch.randperm(n, generator=g)[:C]
     yc = y.clone(); yc[idx] += A * sd * torch.where(torch.rand(C, generator=g) < 0.5, -1.0, 1.0)
     t0 = time.time()
-    models = {"gp_clean": fit_standard_gp(X, y), "gp_corrupt": fit_standard_gp(X, yc),
-              "rcgp_clean": fit_rcgp(X, y), "rcgp_corrupt": fit_rcgp(X, yc)}
+    if os.environ.get("F3_ROBUST_SCALE") == "1":
+        # F3-R redesign: robust outcome scaling (median / 1.4826*MAD) computed from the OBSERVED data only,
+        # then upstream RCGP with standardize=False (adapter-level change; upstream code untouched).
+        def rs(v):
+            med = v.median(); mad = 1.4826 * (v - med).abs().median()
+            return (v - med) / mad
+        models = {"gp_clean": fit_standard_gp(X, y), "gp_corrupt": fit_standard_gp(X, yc),
+                  "rcgp_clean": fit_rcgp(X, rs(y), standardize=False), "rcgp_corrupt": fit_rcgp(X, rs(yc), standardize=False)}
+    else:
+        models = {"gp_clean": fit_standard_gp(X, y), "gp_corrupt": fit_standard_gp(X, yc),
+                  "rcgp_clean": fit_rcgp(X, y), "rcgp_corrupt": fit_rcgp(X, yc)}
     Q = torch.cat([SobolEngine(d, scramble=True, seed=1000 + seed).draw(CFG["n_query"]).double(), X[torch.argmax(y)][None]])
     acc = {k: [] for k in ["gp", "rcgp", "rcgp_vs_gpclean", "gp_l", "rcgp_l", "gp_ang", "rcgp_ang", "gp_w", "rcgp_w", "rank_rcgp", "trace_ratio_rcgp_gp_clean", "tr_ratio_gp", "tr_ratio_rcgp"]}
     def wlog(G):
@@ -59,7 +68,11 @@ def one(args):
     rmse = {}
     for k, m in models.items():
         with torch.no_grad():
-            rmse[f"rmse_rel_{k}"] = float((m.posterior(Q).mean.reshape(-1) - fq).pow(2).mean().sqrt() / sd)
+            mq = m.posterior(Q).mean.reshape(-1)
+            if os.environ.get("F3_ROBUST_SCALE") == "1" and k.startswith("rcgp"):
+                v = y if k == "rcgp_clean" else yc
+                med = v.median(); mad = 1.4826 * (v - med).abs().median(); mq = mq * mad + med
+            rmse[f"rmse_rel_{k}"] = float((mq - fq).pow(2).mean().sqrt() / sd)
     med = lambda v: float(torch.tensor(v, dtype=torch.float64).median())
     return {"bench": bench, "C": C, "A": A, "seed": seed, "d": d, "seconds": time.time() - t0,
             **rmse, **{f"med_{k}": med(v) for k, v in acc.items()}}
@@ -82,4 +95,6 @@ if __name__ == "__main__":
     os.makedirs(outdir, exist_ok=True)
     with Pool(nproc) as p:
         res = p.map(safe_one, all_jobs()[shard::nsh], chunksize=1)
+    if os.environ.get("F3_ROBUST_SCALE") == "1":
+        CFG.update({"test_id": "F3R", "redesign": "robust outcome scaling (median/MAD) before RCGP, standardize=False"})
     json.dump({"config": CFG, "results": res}, open(os.path.join(outdir, f"F3_shard{shard}.json"), "w"), default=float)
