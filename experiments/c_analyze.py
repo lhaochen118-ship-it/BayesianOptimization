@@ -386,6 +386,15 @@ def c7():
             res.append({"policy": v, "d": dim, "mode": mode, "n": s["n"], "shift_per_used": float(a.mean()), "gpucb_shift_per_used": float(b.mean()),
                         "diff": s["mean_diff"], "diff_ci": s["diff_ci"], "clean_ratio_vs_gpucb": cr.get("ratio_of_means"),
                         "clean_ratio_ci": cr.get("ratio_ci")})
+    panels = []
+    for dim in (1, 2):
+        for mode in ("query_adaptive", "query_value_adaptive"):
+            items = [("gp_ucb (C3)", (lambda g: (g.shift_N / g.used).values)(g3[(g3.d == dim) & (g3["mode"] == mode) & (g3.used > 0)]))]
+            items += [(v, (lambda g: (g.shift_N / g.used).values)(d[(d.policy == v) & (d.d == dim) & (d["mode"] == mode) & (d.used > 0)]))
+                      for v in ("rcgp_ucb", "gibbs_rcgp8", "gibbs_rcgp32")]
+            panels.append((f"d = {dim}, {mode}", items))
+    dot_ci(os.path.join(R, t, "figures", "shift_per_corruption.png"), panels, "shift_N / used (mean, 95% CI)",
+           "C7: continuous bump, trajectory-shift term")
     for mode in ("query_adaptive", "query_value_adaptive"):
         conds_d2.append(any(r["d"] == 2 and r["mode"] == mode and "gibbs" in r["policy"] and r["diff_ci"][1] < 0
                             and r["clean_ratio_ci"][1] <= 1.25 for r in res))
