@@ -1,0 +1,19 @@
+{
+ "test_id": "J3",
+ "run_id": "J3-2026-12-14T09:01:39.315925+00:00",
+ "git_commit": "74f6f42b21257c829243b7d50ab81c3ad2a87f58",
+ "config_path": "results/J3/config.yaml",
+ "seed": 0,
+ "python_version": "3.12.3",
+ "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "device": "cpu",
+ "cuda_version": null,
+ "notes": [
+  "local CPU, upstream RCGP uv env (torch 2.8, botorch 0.15.1)"
+ ],
+ "torch_version": "2.15.0+cpu",
+ "botorch_version": "0.18.1",
+ "gpytorch_version": "1.15.2",
+ "start_time_utc": "2026-12-14T09:01:39.315925+00:00",
+ "end_time_utc": "2026-12-14T09:01:39.374476+00:00"
+}

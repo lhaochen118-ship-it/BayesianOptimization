@@ -1,0 +1,57 @@
+test_id: J3
+version: '1.0'
+dimensions:
+- 1
+- 2
+- 6
+n_points: 40
+noise_std: 0.1
+objective: synthetic GP prior sample (RBF, l=0.25 sqrt(d), outputscale 1), values
+  on design only
+budgets:
+- 0
+- 2
+- 4
+magnitudes:
+- 10.0
+- 100.0
+regimes:
+- random_sparse
+- leverage_targeted
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+estimators:
+- loo
+- threshold
+- robust_weights
+delta: 0.05
+n_query: 1000
+primary_metric: Spearman over corrupted runs between estimated pointwise bound summary
+  (I_hat * mean geo_hat) and oracle RMS distortion, vs count-only proxy
+secondary:
+- Spearman(I_hat, I_oracle)
+- underestimation frequency I_hat < I
+- precision/recall/F1/AUPRC
+- false-positive rate on clean (C=0) runs
+- "pointwise coverage of |\u0394\u03BC(x)| by I_hat*geo_hat(x)"
+pass_rule: some estimator beats count-only proxy on the primary metric in >= 4 of
+  6 (d x regime) cells, with underestimation frequency reported

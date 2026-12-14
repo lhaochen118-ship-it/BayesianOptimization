@@ -1,0 +1,29 @@
+{
+ "test_id": "J3",
+ "status": "PASS",
+ "hypothesis": "H-J3: an observable (pointwise) influence proxy tracks oracle distortion better than count-only proxies",
+ "seeds": 20,
+ "total_runs": 540,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/J3/aggregate_results.json",
+  "results/J3/config.yaml",
+  "results/J3/numerical_diagnostics.json",
+  "results/J3/raw_results.csv",
+  "results/J3/run_manifest.json",
+  "results/J3/test_report.md"
+ ],
+ "limitations": [
+  "RCGP upstream config: 46% false-positive rate on clean data",
+  "large magnitudes only (10,100); adaptive corruption untested",
+  "underestimation 3-15%: not an upper certificate",
+  "fixed design, not sequential",
+  "fixed-A sensitivity: 10/12 cells"
+ ],
+ "next_jobs_allowed": [
+  "J4-R",
+  "J5"
+ ],
+ "commit": "74f6f42b21257c829243b7d50ab81c3ad2a87f58",
+ "timestamp_utc": "2026-12-14T09:02:26.685525+00:00"
+}
