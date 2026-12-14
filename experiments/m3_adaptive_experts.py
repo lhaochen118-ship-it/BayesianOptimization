@@ -26,6 +26,15 @@ CFG = {"test_id": "M3", "version": "1.0", "d": 2, "T": 100, "nus": [1.5, 2.5], "
        "score_convention": "reward = log predictive density (larger is better)",
        "primary_metric": "G_T = R_T(adaptive)/R_T(oracle), cumulative clean regret, paired seeds",
        "pass_rule": "median G_T(adapt_both) <= 1.25 across environments AND adapt_both beats fixed in median R_T in >= 4/6 environments"}
+if os.environ.get("M3_CONFIRM") == "1":
+    # W3-B confirmation: fresh seeds, adaptive (value-aware) corruption, best-fixed-expert-in-hindsight comparator.
+    CFG.update({"test_id": "M3C", "seeds": list(range(200, 230)),
+                "strategies": ["adapt_both"] + [f"single_{i}" for i in range(6)],
+                "adversary": "adaptive_hide: sees x and f(x); while budget lasts, subtracts corr_magnitude from any "
+                             "query whose clean value is >= the 0.9 quantile of f on a 301^2 grid (initial design not corrupted)",
+                "single_order": "(1.5,0),(1.5,1),(1.5,3),(2.5,0),(2.5,1),(2.5,3); oracle = single with true (nu,C); fixed = single_3",
+                "primary_metric": "G_T = R_T(adapt_both)/R_T(oracle) and H_T = R_T(adapt_both)/min_i R_T(single_i) (hindsight, per seed)",
+                "pass_rule": "median over cells of median G_T(adapt_both) <= 1.25 AND adapt_both beats fixed (single_3) in median R_T in >= 4/6 cells; H_T reported"})
 
 
 def rff_function(nu, ls, d, seed, m=4096):
@@ -48,6 +57,7 @@ def ref_optimum(f, d):
     v = f(G)
     best = G[torch.topk(v, 20).indices]
     from scipy.optimize import minimize
+    ref_optimum.q90 = float(torch.quantile(v, 0.9))
     vals = [float(v.max())]
     for x0 in best:
         r = minimize(lambda x: -float(f(torch.tensor(x)[None])[0]), x0.numpy(), bounds=[(0, 1)] * d, method="L-BFGS-B")
@@ -115,7 +125,10 @@ def run(args):
     fstar = ref_optimum(f, d)
     gen = torch.Generator().manual_seed(seed)
     gpol = torch.Generator().manual_seed(seed + 99)
-    corr_t = set(torch.randperm(T, generator=gen)[:C_true].tolist())
+    adaptive = CFG.get("adversary", "").startswith("adaptive_hide")
+    q90 = ref_optimum.q90
+    corr_t = set() if adaptive else set(torch.randperm(T, generator=gen)[:C_true].tolist())
+    used = 0
     Cs = sorted({0, int(math.floor(T ** (1 / 7))), int(math.floor(T ** (1 / 4)))})
     nus = {1: 1.5, 2: 2.5}
     beta_true = 1 if nu_true == 1.5 else 2
@@ -125,6 +138,8 @@ def run(args):
         spec = [(nus[b], C_true) for b in (1, 2)]
     elif strat == "adapt_C":
         spec = [(nus[beta_true], c) for c in Cs]
+    elif strat.startswith("single_"):
+        spec = [[(nus[b], c) for b in (1, 2) for c in Cs][int(strat.split("_")[1])]]
     elif strat == "adapt_both":
         spec = [(nus[b], c) for b in (1, 2) for c in Cs]
     else:
@@ -152,13 +167,15 @@ def run(args):
         y = fx + CFG["noise_std"] * torch.randn((), generator=gen)
         if t in corr_t:
             y = y + CFG["corr_magnitude"] * (1 if torch.rand((), generator=gen) < 0.5 else -1)
+        if adaptive and used < C_true and float(fx) >= q90:
+            y = y - CFG["corr_magnitude"]; used += 1
         for i, e in enumerate(experts):
             logw[i] += CFG["eta"] * max(-CFG["B"], min(CFG["B"], e.logpred(x, float(y))))
         X, Y, clean = torch.cat([X, x[None]]), torch.cat([Y, y[None]]), torch.cat([clean, fx[None]])
         wl.append(w.tolist())
     inst = fstar - clean
     return {"strategy": strat, "nu_true": nu_true, "a": a, "C_true": C_true, "seed": seed, "fstar": fstar,
-            "cum_regret": float(inst.sum()), "simple_regret": float(fstar - clean.max()),
+            "cum_regret": float(inst.sum()), "simple_regret": float(fstar - clean.max()), "corruptions_used": used if adaptive else len(corr_t),
             "final_weights": torch.softmax(logw, 0).tolist(), "experts": spec, "seconds": time.time() - t0}
 
 
@@ -179,4 +196,4 @@ if __name__ == "__main__":
     os.makedirs(out, exist_ok=True)
     with Pool(nproc) as p:
         res = p.map(safe, all_jobs()[shard::nsh], chunksize=1)
-    json.dump({"config": CFG, "results": res}, open(os.path.join(out, f"M3_shard{shard}.json"), "w"), default=float)
+    json.dump({"config": CFG, "results": res}, open(os.path.join(out, f"{CFG['test_id']}_shard{shard}.json"), "w"), default=float)
