@@ -1,0 +1,29 @@
+{
+ "test_id": "F2",
+ "status": "INCONCLUSIVE",
+ "hypothesis": "H-F2: FITR can be reproduced sufficiently to form a fair baseline",
+ "seeds": 10,
+ "total_runs": 90,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/F2/aggregate_results.json",
+  "results/F2/config.yaml",
+  "results/F2/figures/simple_regret.png",
+  "results/F2/numerical_diagnostics.json",
+  "results/F2/raw_results.csv",
+  "results/F2/run_manifest.json",
+  "results/F2/test_report.md"
+ ],
+ "limitations": [
+  "no official FITR code; re-implemented from paper text",
+  "paper benchmarks not run (synthetic only)",
+  "no detectable difference between TR geometries",
+  "FITR shard ran on a separate Kaggle session (timing only roughly comparable)"
+ ],
+ "next_jobs_allowed": [
+  "F3"
+ ],
+ "commit": "a85183c631cfaf4f6d1f6b620b2db4accf50b410",
+ "timestamp_utc": "2026-12-14T09:51:09.664389+00:00",
+ "decision": "FITR = baseline re-implementation; FRG novelty only via corruption robustness"
+}

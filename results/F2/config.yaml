@@ -1,0 +1,36 @@
+test_id: F2
+version: '1.0'
+benchmarks:
+- hartmann6
+- ackley20
+- anisoquad20
+methods:
+- euclidean
+- lengthscale
+- fitr
+T: 200
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+noise_std: 0.0
+acquisition: LogEI
+optimizer:
+  restarts: 5
+  raw_samples: 256
+init: scrambled Sobol, n_init=min(20,max(5,2d+1))
+primary_metric: simple regret at T (clean)
+deviations_from_paper:
+- paper benchmarks (Mujoco, MOPTA, Rover, SVM, LassoDNA ...) replaced by synthetic
+  ones
+- exact autodiff Fisher diagonal instead of MC score estimate (same expectation)
+- protocol n_init instead of paper's 30
+- TR re-init at incumbent instead of full restart
+- no official FITR code available; re-implemented from arXiv:2609.31107v3 text

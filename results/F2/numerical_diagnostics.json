@@ -1,0 +1,9 @@
+{
+ "fit_failures": 0,
+ "acq_failures": 0,
+ "restarts_median": {
+  "euclidean": 0.0,
+  "fitr": 0.0,
+  "lengthscale": 0.0
+ }
+}
