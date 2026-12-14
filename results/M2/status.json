@@ -1,0 +1,28 @@
+{
+ "test_id": "M2",
+ "status": "INCONCLUSIVE",
+ "hypothesis": "H-M2: limited adaptive corruption reduces information to identify the maximiser",
+ "seeds": 5,
+ "total_runs": 7000,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/M2/aggregate_results.json",
+  "results/M2/config.yaml",
+  "results/M2/monotonicity_checks.csv",
+  "results/M2/raw_results.csv",
+  "results/M2/run_manifest.json",
+  "results/M2/test_report.md"
+ ],
+ "limitations": [
+  "strict monotonicity fails in 11-15/72 cells (MC noise)",
+  "d=4 uninformative",
+  "two policies only",
+  "amplification is policy-specific, not a lower bound"
+ ],
+ "next_jobs_allowed": [
+  "M4 (d in {1,2}, more seeds)"
+ ],
+ "commit": "2debaad13f39a52feecbe98ef53a6afd89c73823",
+ "timestamp_utc": "2026-12-14T08:59:18.088333+00:00",
+ "decision": "H-M2 supported in d<=2"
+}

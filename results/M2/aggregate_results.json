@@ -1,0 +1,24 @@
+{
+ "kl_monotone_cells_mean": 61,
+ "kl_monotone_cells_median": 64,
+ "err_monotone_cells": 57,
+ "cells": 72,
+ "pooled_spearman_err_vs_C": {
+  "1": [
+   0.085,
+   0.0002
+  ],
+  "2": [
+   0.114,
+   8e-09
+  ],
+  "4": [
+   0.058,
+   0.004
+  ]
+ },
+ "d2_informative_lost_per_corruption": {
+  "gp_ucb": 3.27,
+  "random": 1.0
+ }
+}
