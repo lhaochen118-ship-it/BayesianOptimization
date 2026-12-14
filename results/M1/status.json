@@ -1,0 +1,31 @@
+{
+ "test_id": "M1",
+ "status": "PASS",
+ "hypothesis": "H-M1: separated bump family satisfies smoothness/packing; adaptive trajectory KL computed correctly",
+ "seeds": 5,
+ "total_runs": 1500,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/M1/aggregate_results.json",
+  "results/M1/aggregate_table.csv",
+  "results/M1/config.yaml",
+  "results/M1/figures/kl_vs_logM_and_fano.png",
+  "results/M1/numerical_diagnostics.json",
+  "results/M1/raw_results.csv",
+  "results/M1/run_manifest.json",
+  "results/M1/smoothness_support_checks.json",
+  "results/M1/test_report.md"
+ ],
+ "limitations": [
+  "d=4 rare-event Monte-Carlo resolution insufficient",
+  "assumed-class policy hyperparameters",
+  "Fano over <=6-bump subset",
+  "diagnostic, not a proof"
+ ],
+ "next_jobs_allowed": [
+  "M2",
+  "M3"
+ ],
+ "commit": "bd2a3922ef490a52faec09a8628ef36211a47c22",
+ "timestamp_utc": "2026-12-14T08:21:33.741582+00:00"
+}

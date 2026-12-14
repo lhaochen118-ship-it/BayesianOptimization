@@ -1,0 +1,16 @@
+{
+ "total_runs": 1500,
+ "failed_runs": 0,
+ "smoothness_ok_all": true,
+ "separation_ok_all": true,
+ "inside_cube_all": true,
+ "max_abs_llr_minus_quad_in_se": 6.229893883293252,
+ "random_quad_over_analytic_range": [
+  2.080027214599684e-06,
+  2.4551110009151427
+ ],
+ "fano_consistent_cells": 54,
+ "cells": 54,
+ "cells_with_nontrivial_fano_bound": 47,
+ "adaptive_over_random_kl_median": 1.533933463281528
+}
