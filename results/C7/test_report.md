@@ -12,26 +12,30 @@
 
 **Runs.** 4320 total, 0 failed; seeds: 30.
 
+## Interpretation
+
+Continuous M1 bump, REP, T = 128/256, 30 CRN seeds; streams verified identical to C3 (recomputed GP-UCB I_clean / N_clean equal C3's in every run).  In d = 2 Gibbs-RCGP(32) lowers the trajectory-shift term vs GP-UCB under the value-adaptive attack (-3.5 support visits per corruption, CI [-6.1, -0.95]) but not significantly under the query-adaptive one (CI [-2.9, 0.10]), so the frozen rule (both modes) is not met -> INCONCLUSIVE.  Crucially the DETERMINISTIC rcgp_ucb shows the same reduction (-3.5, CI [-6.5, -0.83]): the effect comes from the RCGP surrogate (practical plateau), not from Gibbs randomisation.  Clean cost is small here (ratio 1.00-1.09) because eta * acq / Delta over 2112 candidates is nearly greedy.
+
 | component | ok |
 |---|---|
 | d2_both_modes_gibbs_lower_shift_and_clean_ok | False |
 
-GP-UCB rows are taken from C3 (identical streams and seeds).
+GP-UCB rows are taken from C3 (identical streams and seeds); GP-UCB clean cumulative regret was recomputed on the same streams (experiments/c7_gpucb_clean.py) and the recomputed I_clean / N_clean equal C3's in every run: True.  Pairing of shift terms uses runs with used > 0 in both.
 
-| policy | d | mode | shift_per_used | gpucb_shift_per_used | diff | diff_ci | clean_ratio_vs_gpucb | clean_ratio_ci |
-|---|---|---|---|---|---|---|---|---|
-| gibbs_rcgp32 | 1 | query_adaptive | 2.94 | 3.94 | -0.997 | [-6.8, 5.1] | None | [nan, nan] |
-| gibbs_rcgp32 | 1 | query_value_adaptive | 1.06 | 7.02 | -5.96 | [-12.1, -0.0845] | None | [nan, nan] |
-| gibbs_rcgp32 | 2 | query_adaptive | 0.42 | 1.78 | -1.36 | [-2.89, 0.104] | None | [nan, nan] |
-| gibbs_rcgp32 | 2 | query_value_adaptive | 2.33 | 5.78 | -3.46 | [-6.07, -0.953] | None | [nan, nan] |
-| gibbs_rcgp8 | 1 | query_adaptive | 1.17 | 3.94 | -2.78 | [-8.51, 2.82] | None | [nan, nan] |
-| gibbs_rcgp8 | 1 | query_value_adaptive | 1.38 | 7.02 | -5.64 | [-11.5, 0.0134] | None | [nan, nan] |
-| gibbs_rcgp8 | 2 | query_adaptive | 1.12 | 1.67 | -0.55 | [-1.89, 0.759] | None | [nan, nan] |
-| gibbs_rcgp8 | 2 | query_value_adaptive | 3.15 | 5.04 | -1.89 | [-4.19, 0.35] | None | [nan, nan] |
-| rcgp_ucb | 1 | query_adaptive | 4.03 | 3.94 | 0.087 | [-4.15, 4.44] | None | [nan, nan] |
-| rcgp_ucb | 1 | query_value_adaptive | 5.92 | 7.02 | -1.1 | [-5.24, 2.96] | None | [nan, nan] |
-| rcgp_ucb | 2 | query_adaptive | 0.737 | 1.91 | -1.18 | [-2.76, 0.276] | None | [nan, nan] |
-| rcgp_ucb | 2 | query_value_adaptive | 1.8 | 5.3 | -3.49 | [-6.49, -0.828] | None | [nan, nan] |
+| policy | d | mode | n | shift_per_used | gpucb_shift_per_used | diff | diff_ci | clean_ratio_vs_gpucb | clean_ratio_ci |
+|---|---|---|---|---|---|---|---|---|---|
+| gibbs_rcgp32 | 1 | query_adaptive | 360 | 2.94 | 3.94 | -0.997 | [-6.8, 5.1] | 1.05 | [0.975, 1.13] |
+| gibbs_rcgp32 | 1 | query_value_adaptive | 357 | 1.06 | 7.02 | -5.96 | [-12.1, -0.0845] | 1.05 | [0.975, 1.13] |
+| gibbs_rcgp32 | 2 | query_adaptive | 327 | 0.42 | 1.78 | -1.36 | [-2.89, 0.104] | 1 | [0.99, 1.02] |
+| gibbs_rcgp32 | 2 | query_value_adaptive | 219 | 2.33 | 5.78 | -3.46 | [-6.07, -0.953] | 1 | [0.99, 1.02] |
+| gibbs_rcgp8 | 1 | query_adaptive | 360 | 1.17 | 3.94 | -2.78 | [-8.51, 2.82] | 1.09 | [1.02, 1.16] |
+| gibbs_rcgp8 | 1 | query_value_adaptive | 357 | 1.38 | 7.02 | -5.64 | [-11.5, 0.0134] | 1.09 | [1.02, 1.16] |
+| gibbs_rcgp8 | 2 | query_adaptive | 321 | 1.12 | 1.67 | -0.55 | [-1.89, 0.759] | 1.01 | [0.998, 1.03] |
+| gibbs_rcgp8 | 2 | query_value_adaptive | 204 | 3.15 | 5.04 | -1.89 | [-4.19, 0.35] | 1.01 | [0.998, 1.03] |
+| rcgp_ucb | 1 | query_adaptive | 360 | 4.03 | 3.94 | 0.087 | [-4.15, 4.44] | 1.01 | [0.971, 1.06] |
+| rcgp_ucb | 1 | query_value_adaptive | 357 | 5.92 | 7.02 | -1.1 | [-5.24, 2.96] | 1.01 | [0.971, 1.06] |
+| rcgp_ucb | 2 | query_adaptive | 315 | 0.737 | 1.91 | -1.18 | [-2.76, 0.276] | 1.01 | [0.99, 1.02] |
+| rcgp_ucb | 2 | query_value_adaptive | 198 | 1.8 | 5.3 | -3.49 | [-6.49, -0.828] | 1.01 | [0.99, 1.02] |
 
 ## Limitations
 

@@ -404,6 +404,13 @@ def c7():
 
 
 NOTE_C = {
+ "C7": "Continuous M1 bump, REP, T = 128/256, 30 CRN seeds; streams verified identical to C3 (recomputed GP-UCB I_clean / "
+       "N_clean equal C3's in every run).  In d = 2 Gibbs-RCGP(32) lowers the trajectory-shift term vs GP-UCB under the "
+       "value-adaptive attack (-3.5 support visits per corruption, CI [-6.1, -0.95]) but not significantly under the "
+       "query-adaptive one (CI [-2.9, 0.10]), so the frozen rule (both modes) is not met -> INCONCLUSIVE.  Crucially the "
+       "DETERMINISTIC rcgp_ucb shows the same reduction (-3.5, CI [-6.5, -0.83]): the effect comes from the RCGP "
+       "surrogate (practical plateau), not from Gibbs randomisation.  Clean cost is small here (ratio 1.00-1.09) because "
+       "eta * acq / Delta over 2112 candidates is nearly greedy.",
  "C5": "REP on the finite bump, C = 4, T = 128...1024.  Only GP-TS shows a sizeable and persistent corruption effect "
        "(mean dR +23 -> +45 from T = 128 to 1024 in d = 1, slope 0.32 [0.13, 0.46]; +15 to +18 in d = 2).  GP-UCB / "
        "FC[0] have |dR| of a few units with no T-trend (slope CI includes 0): the deterministic UCB rule re-finds the "
