@@ -1,0 +1,52 @@
+test_id: J4R
+version: '1.0'
+dimensions:
+- 1
+- 2
+- 6
+n_points: 40
+noise_std: 0.1
+budgets:
+- 0
+- 2
+- 4
+magnitudes:
+- 10.0
+- 100.0
+regimes:
+- random_sparse
+- leverage_targeted
+seeds:
+- 200
+- 201
+- 202
+- 203
+- 204
+- 205
+- 206
+- 207
+- 208
+- 209
+- 210
+- 211
+- 212
+- 213
+- 214
+- 215
+- 216
+- 217
+- 218
+- 219
+sqrt_beta: 2.0
+n_eval: 1000
+methods:
+- gp_ucb
+- rcgp
+- count_infl
+- scalar_jarbo
+- pointwise
+- trimmed
+- oracle_pw
+primary_metric: coverage of f on eval grid (per run) and mean width
+pass_rule: 'pointwise: median coverage >= 0.93 in every (d, corrupted) cell AND median
+  width <= count_infl width AND <= 1.5x oracle_pw width; comparison to trimmed reported'

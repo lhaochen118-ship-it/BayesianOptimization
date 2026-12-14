@@ -1,0 +1,319 @@
+{
+ "total_runs": 540,
+ "failed_runs": 0,
+ "by_cell": {
+  "d1_clean": {
+   "gp_ucb": {
+    "median_cov": 1.0,
+    "mean_cov": 0.9643499999999999,
+    "p_undercover": 0.2,
+    "median_width": 0.2742922923804006
+   },
+   "rcgp": {
+    "median_cov": 0.927,
+    "mean_cov": 0.8961500000000001,
+    "p_undercover": 0.6,
+    "median_width": 0.1598092897258287
+   },
+   "count_infl": {
+    "median_cov": 1.0,
+    "mean_cov": 1.0,
+    "p_undercover": 0.0,
+    "median_width": 2.8460364607334325
+   },
+   "scalar_jarbo": {
+    "median_cov": 1.0,
+    "mean_cov": 1.0,
+    "p_undercover": 0.0,
+    "median_width": 0.5627838903929757
+   },
+   "pointwise": {
+    "median_cov": 1.0,
+    "mean_cov": 0.9996500000000001,
+    "p_undercover": 0.0,
+    "median_width": 2.56643065776946
+   },
+   "trimmed": {
+    "median_cov": 1.0,
+    "mean_cov": 0.9787000000000001,
+    "p_undercover": 0.2,
+    "median_width": 1.7892692799213115
+   },
+   "oracle_pw": {
+    "median_cov": 1.0,
+    "mean_cov": 0.9643499999999999,
+    "p_undercover": 0.2,
+    "median_width": 0.2742922923804006
+   }
+  },
+  "d1_corrupted": {
+   "gp_ucb": {
+    "median_cov": 0.415,
+    "mean_cov": 0.41682500000000006,
+    "p_undercover": 0.98125,
+    "median_width": 0.8933055509852342
+   },
+   "rcgp": {
+    "median_cov": 1.0,
+    "mean_cov": 0.9497625,
+    "p_undercover": 0.35,
+    "median_width": 5.505888781218234
+   },
+   "count_infl": {
+    "median_cov": 0.7495,
+    "mean_cov": 0.6273375,
+    "p_undercover": 0.8125,
+    "median_width": 2.3488048659609246
+   },
+   "scalar_jarbo": {
+    "median_cov": 1.0,
+    "mean_cov": 0.9951875000000001,
+    "p_undercover": 0.04375,
+    "median_width": 120.2147162256
+   },
+   "pointwise": {
+    "median_cov": 1.0,
+    "mean_cov": 0.9995,
+    "p_undercover": 0.0,
+    "median_width": 15.696050822727178
+   },
+   "trimmed": {
+    "median_cov": 1.0,
+    "mean_cov": 0.97378125,
+    "p_undercover": 0.2,
+    "median_width": 0.31274203609980566
+   },
+   "oracle_pw": {
+    "median_cov": 1.0,
+    "mean_cov": 0.999075,
+    "p_undercover": 0.0,
+    "median_width": 10.809735758757125
+   }
+  },
+  "d2_clean": {
+   "gp_ucb": {
+    "median_cov": 1.0,
+    "mean_cov": 0.9745999999999999,
+    "p_undercover": 0.25,
+    "median_width": 0.5025881271285525
+   },
+   "rcgp": {
+    "median_cov": 0.891,
+    "mean_cov": 0.8859,
+    "p_undercover": 0.75,
+    "median_width": 0.35148273354083825
+   },
+   "count_infl": {
+    "median_cov": 1.0,
+    "mean_cov": 1.0,
+    "p_undercover": 0.0,
+    "median_width": 4.722984465989871
+   },
+   "scalar_jarbo": {
+    "median_cov": 1.0,
+    "mean_cov": 1.0,
+    "p_undercover": 0.0,
+    "median_width": 1.2470031159927197
+   },
+   "pointwise": {
+    "median_cov": 1.0,
+    "mean_cov": 0.99985,
+    "p_undercover": 0.0,
+    "median_width": 5.073182523182559
+   },
+   "trimmed": {
+    "median_cov": 0.99,
+    "mean_cov": 0.97325,
+    "p_undercover": 0.15,
+    "median_width": 2.659797131512745
+   },
+   "oracle_pw": {
+    "median_cov": 1.0,
+    "mean_cov": 0.9745999999999999,
+    "p_undercover": 0.25,
+    "median_width": 0.5025881271285525
+   }
+  },
+  "d2_corrupted": {
+   "gp_ucb": {
+    "median_cov": 0.5945,
+    "mean_cov": 0.5408875,
+    "p_undercover": 0.99375,
+    "median_width": 1.6974332074380416
+   },
+   "rcgp": {
+    "median_cov": 0.903,
+    "mean_cov": 0.8827562500000001,
+    "p_undercover": 0.625,
+    "median_width": 7.179358485611426
+   },
+   "count_infl": {
+    "median_cov": 0.779,
+    "mean_cov": 0.68896875,
+    "p_undercover": 0.93125,
+    "median_width": 4.541150576708585
+   },
+   "scalar_jarbo": {
+    "median_cov": 0.999,
+    "mean_cov": 0.9935937499999999,
+    "p_undercover": 0.025,
+    "median_width": 169.3990524021272
+   },
+   "pointwise": {
+    "median_cov": 1.0,
+    "mean_cov": 0.9991562500000001,
+    "p_undercover": 0.0,
+    "median_width": 16.561808939418906
+   },
+   "trimmed": {
+    "median_cov": 0.996,
+    "mean_cov": 0.9744250000000001,
+    "p_undercover": 0.175,
+    "median_width": 0.5531098191772056
+   },
+   "oracle_pw": {
+    "median_cov": 1.0,
+    "mean_cov": 0.999,
+    "p_undercover": 0.0,
+    "median_width": 16.561808939418906
+   }
+  },
+  "d6_clean": {
+   "gp_ucb": {
+    "median_cov": 0.9410000000000001,
+    "mean_cov": 0.9317,
+    "p_undercover": 0.55,
+    "median_width": 1.7548804438699097
+   },
+   "rcgp": {
+    "median_cov": 0.739,
+    "mean_cov": 0.7289,
+    "p_undercover": 1.0,
+    "median_width": 1.1486205370464309
+   },
+   "count_infl": {
+    "median_cov": 1.0,
+    "mean_cov": 1.0,
+    "p_undercover": 0.0,
+    "median_width": 18.31615633509412
+   },
+   "scalar_jarbo": {
+    "median_cov": 1.0,
+    "mean_cov": 1.0,
+    "p_undercover": 0.0,
+    "median_width": 6.5449332399730515
+   },
+   "pointwise": {
+    "median_cov": 0.999,
+    "mean_cov": 0.9971500000000001,
+    "p_undercover": 0.0,
+    "median_width": 6.633413310153201
+   },
+   "trimmed": {
+    "median_cov": 0.9544999999999999,
+    "mean_cov": 0.94015,
+    "p_undercover": 0.45,
+    "median_width": 3.207958237645345
+   },
+   "oracle_pw": {
+    "median_cov": 0.9410000000000001,
+    "mean_cov": 0.9317,
+    "p_undercover": 0.55,
+    "median_width": 1.7548804438699097
+   }
+  },
+  "d6_corrupted": {
+   "gp_ucb": {
+    "median_cov": 0.4915,
+    "mean_cov": 0.46226874999999995,
+    "p_undercover": 1.0,
+    "median_width": 2.2487202367199233
+   },
+   "rcgp": {
+    "median_cov": 0.808,
+    "mean_cov": 0.8012750000000001,
+    "p_undercover": 0.83125,
+    "median_width": 7.597776282178172
+   },
+   "count_infl": {
+    "median_cov": 0.7635000000000001,
+    "mean_cov": 0.66955625,
+    "p_undercover": 0.9,
+    "median_width": 5.688787032122768
+   },
+   "scalar_jarbo": {
+    "median_cov": 0.999,
+    "mean_cov": 0.9955624999999999,
+    "p_undercover": 0.00625,
+    "median_width": 111.14061027872688
+   },
+   "pointwise": {
+    "median_cov": 0.999,
+    "mean_cov": 0.9946874999999998,
+    "p_undercover": 0.00625,
+    "median_width": 17.781709760245278
+   },
+   "trimmed": {
+    "median_cov": 0.9265000000000001,
+    "mean_cov": 0.9228937499999998,
+    "p_undercover": 0.6375,
+    "median_width": 1.8667564312918212
+   },
+   "oracle_pw": {
+    "median_cov": 0.998,
+    "mean_cov": 0.9927875,
+    "p_undercover": 0.025,
+    "median_width": 17.781709760245278
+   }
+  }
+ },
+ "corrupted_overall": {
+  "gp_ucb": {
+   "mean_cov": 0.47332708333333334,
+   "p_undercover": 0.9916666666666667,
+   "median_width": 1.574290582553942
+  },
+  "rcgp": {
+   "mean_cov": 0.8779312499999999,
+   "p_undercover": 0.6020833333333333,
+   "median_width": 7.132577545158902,
+   "mean_cov_ci95": [
+    0.8659640625,
+    0.8887773437500001
+   ]
+  },
+  "count_infl": {
+   "mean_cov": 0.6619541666666667,
+   "p_undercover": 0.88125,
+   "median_width": 3.7869579622727843
+  },
+  "scalar_jarbo": {
+   "mean_cov": 0.9947812500000001,
+   "p_undercover": 0.025,
+   "median_width": 136.4079151078949
+  },
+  "pointwise": {
+   "mean_cov": 0.9977812499999998,
+   "p_undercover": 0.0020833333333333333,
+   "median_width": 16.130274181045806,
+   "mean_cov_ci95": [
+    0.9971520833333334,
+    0.9983104687500001
+   ]
+  },
+  "trimmed": {
+   "mean_cov": 0.9570333333333333,
+   "p_undercover": 0.3375,
+   "median_width": 0.6036699905984076,
+   "mean_cov_ci95": [
+    0.9516933854166667,
+    0.96233375
+   ]
+  },
+  "oracle_pw": {
+   "mean_cov": 0.9969541666666667,
+   "p_undercover": 0.008333333333333333,
+   "median_width": 14.269029293806748
+  }
+ }
+}

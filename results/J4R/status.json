@@ -1,0 +1,27 @@
+{
+ "test_id": "J4R",
+ "status": "FAIL",
+ "hypothesis": "J4-R: observable pointwise influence certificate is calibrated and sharp",
+ "seeds": 20,
+ "total_runs": 540,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/J4R/aggregate_results.json",
+  "results/J4R/config.yaml",
+  "results/J4R/raw_results.csv",
+  "results/J4R/run_manifest.json",
+  "results/J4R/test_report.md"
+ ],
+ "limitations": [
+  "large magnitudes only",
+  "fixed design",
+  "coverage driven by width (stop condition)",
+  "trimmed GP band is ~27x sharper with 0.957 coverage"
+ ],
+ "next_jobs_allowed": [
+  "J5 (pilot already running)"
+ ],
+ "commit": "d224775b78e49ff997a39b593850bd5e771d61b4",
+ "timestamp_utc": "2026-12-14T09:06:48.732498+00:00",
+ "decision": "JARBO certificate: stop/redesign"
+}
