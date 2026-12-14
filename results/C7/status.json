@@ -1,0 +1,28 @@
+{
+ "test_id": "C7",
+ "status": "INCONCLUSIVE",
+ "hypothesis": "Gibbs randomisation over the same robust acquisition reduces the trajectory-shift term (shift_N/used) relative to argmax GP-UCB / RCGP-UCB on the continuous bump family, transferring the finite-arm C4 result.",
+ "seeds": 30,
+ "total_runs": 4320,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/C7/aggregate_results.json",
+  "results/C7/config.yaml",
+  "results/C7/raw_results.csv",
+  "results/C7/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening; C Wave-0 INCONCLUSIVE (spec Theorem C1 false as stated; corrected coupling form vacuous for constant eta), so nothing here supports a paper claim.",
+  "Finite-arm exact engine (C1, C2, C4-C6) and the M1 bump family (C3, C7); synthetic objectives only.",
+  "Practical RCGP plateau/c for the continuous family (not the theory configuration)."
+ ],
+ "next_jobs_allowed": [
+  "-"
+ ],
+ "commit": "f4dac1f9b5f3c332419b66d39a60545d7ac7f997",
+ "timestamp_utc": "2026-12-14T16:22:36.586976+00:00",
+ "model": "REP (replacement by f_0 + eps)",
+ "primary_metric": "paired mean shift_N/used and dR/used vs C3 GP-UCB on identical streams",
+ "pass_rule": "PASS iff for d=2 (both modes) gibbs_rcgp8 or gibbs_rcgp32 has paired mean shift_N/used below GP-UCB's (C3) with bootstrap CI of the difference excluding 0 AND clean cumulative regret ratio vs GP-UCB CI upper <= 1.25; FAIL iff both Gibbs variants have larger shift_N/used (CI excluding 0) in both modes; else INCONCLUSIVE.",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

@@ -1,0 +1,29 @@
+{
+ "test_id": "C3",
+ "status": "PASS",
+ "hypothesis": "Under paired counterfactuals, GP-UCB's loss of informative observations per corruption exceeds the direct erasure (1 per corruption) by a reproducible, positive trajectory-shift term; the random policy has zero shift.",
+ "seeds": 30,
+ "total_runs": 2880,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/C3/aggregate_results.json",
+  "results/C3/config.yaml",
+  "results/C3/figures/shift_per_corruption.png",
+  "results/C3/raw_results.csv",
+  "results/C3/test_report.md"
+ ],
+ "limitations": [
+  "Exploratory screening; C Wave-0 INCONCLUSIVE (spec Theorem C1 false as stated; corrected coupling form vacuous for constant eta), so nothing here supports a paper claim.",
+  "Finite-arm exact engine (C1, C2, C4-C6) and the M1 bump family (C3, C7); synthetic objectives only.",
+  "d = 4 excluded (spec: rare-hit resolution problems)."
+ ],
+ "next_jobs_allowed": [
+  "C4-C7"
+ ],
+ "commit": "f4dac1f9b5f3c332419b66d39a60545d7ac7f997",
+ "timestamp_utc": "2026-12-14T16:22:36.049384+00:00",
+ "model": "REP (replacement by f_0 + eps)",
+ "primary_metric": "shift_N/used and direct_N/used (paired), and the I-decomposition",
+ "pass_rule": "PASS iff (i) random policy: shift_N == 0 and shift_I == 0 in every run (pairing check); (ii) direct_N == used in every run; (iii) GP-UCB d=2: paired mean shift_N/used has a 95% bootstrap CI excluding 0 for both modes; the sign of the shift term is reported, not assumed.",
+ "label": "EXPLORATORY (Wave-0 gate not passed; run at owner's explicit request)"
+}

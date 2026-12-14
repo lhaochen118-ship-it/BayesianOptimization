@@ -370,15 +370,20 @@ def c7():
     g3 = pd.read_csv(os.path.join(R, "C3", "raw_results.csv"))
     g3 = g3[(g3.policy == "gp_ucb") & g3['T'].isin(set(d['T']))]
     k = ["d", "beta", "T", "seed", "mode", "C"]
+    gc = pd.read_csv(os.path.join(R, t, "gpucb_clean.csv"))
+    chk = gc.merge(g3[g3.C == 1].drop_duplicates(["d", "beta", "T", "seed"])[["d", "beta", "T", "seed", "I_clean", "N_clean"]],
+                   on=["d", "beta", "T", "seed"])
+    stream_ok = bool(np.allclose(chk.I_clean_recomputed, chk.I_clean, rtol=0, atol=1e-9) and (chk.N_clean_recomputed == chk.N_clean).all())
     res, conds_d2 = [], []
     for v in sorted(set(d.policy)):
         m = d[d.policy == v].merge(g3, on=k, suffixes=("", "_g"))
+        cl = d[(d.policy == v) & (d.C == 1) & (d["mode"] == "query_adaptive")].merge(gc, on=["d", "beta", "T", "seed"], suffixes=("", "_g"))
         for (dim, mode), g in m[(m.used > 0) & (m.used_g > 0)].groupby(["d", "mode"]):
             a = (g.shift_N / g.used).values; b = (g.shift_N_g / g.used_g).values
             s = paired_summary(a, b)
-            cl = m[(m.d == dim) & (m["mode"] == mode) & (m.C == 1)]
-            cr = paired_summary(cl.cum_regret_clean.values, cl.cum_regret_clean_g.values) if "cum_regret_clean_g" in cl else {"ratio_ci": [np.nan] * 2}
-            res.append({"policy": v, "d": dim, "mode": mode, "shift_per_used": float(a.mean()), "gpucb_shift_per_used": float(b.mean()),
+            c2 = cl[cl.d == dim]
+            cr = paired_summary(c2.cum_regret_clean.values, c2.cum_regret_clean_g.values)
+            res.append({"policy": v, "d": dim, "mode": mode, "n": s["n"], "shift_per_used": float(a.mean()), "gpucb_shift_per_used": float(b.mean()),
                         "diff": s["mean_diff"], "diff_ci": s["diff_ci"], "clean_ratio_vs_gpucb": cr.get("ratio_of_means"),
                         "clean_ratio_ci": cr.get("ratio_ci")})
     for mode in ("query_adaptive", "query_value_adaptive"):
@@ -388,11 +393,13 @@ def c7():
     conds = {"d2_both_modes_gibbs_lower_shift_and_clean_ok": all(conds_d2)}
     st = "PASS" if all(conds.values()) else ("FAIL" if worse else "INCONCLUSIVE")
     body = "\n".join([md_table([{"component": k, "ok": v} for k, v in conds.items()], ["component", "ok"]), "",
-                      "GP-UCB rows are taken from C3 (identical streams and seeds).", "",
+                      "GP-UCB rows are taken from C3 (identical streams and seeds); GP-UCB clean cumulative regret was "
+                      "recomputed on the same streams (experiments/c7_gpucb_clean.py) and the recomputed I_clean / N_clean "
+                      f"equal C3's in every run: {stream_ok}.  Pairing of shift terms uses runs with used > 0 in both.", "",
                       md_table(res, list(res[0]) if res else [])])
     finalize(t, st, c["hypothesis"], c["model"], len(set(d.seed)), len(d), 0, c["primary_metric"], c["pass_rule"],
              LIM + ["Practical RCGP plateau/c for the continuous family (not the theory configuration)."], ["-"],
-             {"conditions": conds, "rows": res}, report_body=body, interpretation=NOTE_C.get(t, ""))
+             {"conditions": conds, "rows": res, "stream_identity_ok": stream_ok}, report_body=body, interpretation=NOTE_C.get(t, ""))
     return t, st
 
 

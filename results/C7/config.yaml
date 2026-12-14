@@ -1,0 +1,69 @@
+test_id: C7
+model: REP (replacement by f_0 + eps)
+dims:
+- 1
+- 2
+smoothness:
+- 1
+- 2
+T:
+- 128
+- 256
+budgets:
+- 1
+- 2
+- 4
+modes:
+- query_adaptive
+- query_value_adaptive
+policies:
+- rcgp_ucb
+- gibbs_rcgp8
+- gibbs_rcgp32
+seeds:
+- 1000
+- 1001
+- 1002
+- 1003
+- 1004
+- 1005
+- 1006
+- 1007
+- 1008
+- 1009
+- 1010
+- 1011
+- 1012
+- 1013
+- 1014
+- 1015
+- 1016
+- 1017
+- 1018
+- 1019
+- 1020
+- 1021
+- 1022
+- 1023
+- 1024
+- 1025
+- 1026
+- 1027
+- 1028
+- 1029
+shard: 0/3
+construction: M1 bump family (identical to C3)
+gp_ucb_rows: from C3 (same streams)
+label: EXPLORATORY (C Wave-0 INCONCLUSIVE; run at owner's request)
+hypothesis: Gibbs randomisation over the same robust acquisition reduces the trajectory-shift
+  term (shift_N/used) relative to argmax GP-UCB / RCGP-UCB on the continuous bump
+  family, transferring the finite-arm C4 result.
+primary_metric: paired mean shift_N/used and dR/used vs C3 GP-UCB on identical streams
+pass_rule: PASS iff for d=2 (both modes) gibbs_rcgp8 or gibbs_rcgp32 has paired mean
+  shift_N/used below GP-UCB's (C3) with bootstrap CI of the difference excluding 0
+  AND clean cumulative regret ratio vs GP-UCB CI upper <= 1.25; FAIL iff both Gibbs
+  variants have larger shift_N/used (CI excluding 0) in both modes; else INCONCLUSIVE.
+merged_from:
+- C7_p0/raw_results.csv
+- C7_p1/raw_results.csv
+- C7_p2/raw_results.csv
