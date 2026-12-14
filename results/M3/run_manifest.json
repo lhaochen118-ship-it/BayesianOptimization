@@ -1,0 +1,19 @@
+{
+ "test_id": "M3",
+ "run_id": "M3-2026-12-14T09:47:50.952633+00:00",
+ "git_commit": "730356dc6a861549c7641ab8cae77ddd985e8a10",
+ "config_path": "results/M3/config.yaml",
+ "seed": 0,
+ "python_version": "3.12.3",
+ "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "device": "cpu",
+ "cuda_version": null,
+ "notes": [
+  "Kaggle CPU, 3 shards x 4 processes"
+ ],
+ "torch_version": "2.15.0+cpu",
+ "botorch_version": "0.18.1",
+ "gpytorch_version": "1.15.2",
+ "start_time_utc": "2026-12-14T09:47:50.952633+00:00",
+ "end_time_utc": "2026-12-14T09:47:51.649410+00:00"
+}

@@ -1,0 +1,40 @@
+test_id: M3
+version: '1.0'
+d: 2
+T: 100
+nus:
+- 1.5
+- 2.5
+ls_true: 0.2
+noise_std: 0.1
+corr_magnitude: 10.0
+C_exponents:
+- 0.0
+- 0.14285714285714285
+- 0.25
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+eta: 0.5
+B: 5.0
+refit_every: 10
+n_cand: 2048
+sqrt_beta: 2.0
+strategies:
+- oracle
+- adapt_beta
+- adapt_C
+- adapt_both
+- fixed
+score_convention: reward = log predictive density (larger is better)
+primary_metric: G_T = R_T(adaptive)/R_T(oracle), cumulative clean regret, paired seeds
+pass_rule: median G_T(adapt_both) <= 1.25 across environments AND adapt_both beats
+  fixed in median R_T in >= 4/6 environments
