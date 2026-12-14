@@ -134,3 +134,9 @@ def make_repo_job(commit: str, cmd: str, dest: str) -> str:
     tpl = open(os.path.join(os.path.dirname(__file__), "..", "jobs", "kaggle", "repo_job_template.py")).read()
     open(dest, "w").write(tpl.replace("__COMMIT__", commit).replace("__CMD__", cmd))
     return dest
+
+
+def make_rcgp_job(commit: str, cmd: str, dest: str) -> str:
+    tpl = open(os.path.join(os.path.dirname(__file__), "..", "jobs", "kaggle", "rcgp_env_job_template.py")).read()
+    open(dest, "w").write(tpl.replace("__COMMIT__", commit).replace("__CMD__", cmd))
+    return dest
