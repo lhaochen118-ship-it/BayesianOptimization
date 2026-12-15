@@ -40,7 +40,7 @@ All numbers come from `results/FRPE/<test>/`, each with `config.json`, `raw_resu
 | F7 budget-free cap | PASS (**trivially**) | cap = 0 at T ∈ {512, 2048}, so only C = 0 cells are covered; coverage there = 1.0. **Uncovered cells (C_true > cap) lose coverage: 0.43–0.48**, so the in-plateau adversary does break the confidence set once the Δ term is missing (the theory predicts this; it is not a theorem violation) |
 | F8 FREQ lower bound | PASS | count ≤ C always; first-C actions identical across instances; max_j regret ≥ CΔ/2 in every cell (1,440 runs) |
 | F9 runtime | PASS | no failures as K grows |
-| F10 long horizon (extra) | see below | diagnostic only |
+| F10 long horizon (extra) | **FAIL** | FRPE / FC[0] = 5–8.5 at T = 1e4 and 5e4 (see below) |
 
 **Coverage under KNOWN-CAP is 1.0 in every F1 cell.** The theorem's confidence statement is not contradicted
 anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
@@ -68,7 +68,7 @@ anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
 ### Count (all executed tests)
 
 - **PASS: 15**: S0–S8, F0, F3, F7 (trivial), F8, F9; plus theory gates G2, G3, G4 counted separately.
-- **FAIL: 2**: F1, F2, the main empirical gate.
+- **FAIL: 3**: F1, F2 (the main empirical gate), plus the extra F10 long-horizon diagnostic.
 - **INCONCLUSIVE: 3**: F4, F5, F6 (descriptive).
 - **NOT RUN: 3 groups**: Wave 3, Wave 4, M1–M5.
 
@@ -85,8 +85,33 @@ anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
    modest (27.6 → 72.8 at C = 8).
 3. **Negative.** The improved Cγ rate (T1) is an asymptotic statement only; it cannot be observed at
    feasible T with these constants.
-4. Whether FRPE wins at long horizons is the F10 question.
-<!-- F10_SECTION -->
+4. F10: FRPE does not win at long horizons either, up to T = 5·10⁴.
+
+### F10 — long-horizon diagnostic (extra, 360 runs, K = 32 rbf, r = 0.5 plateau-target, 10 seeds) — **FAIL**
+
+Mean cumulative regret:
+
+| policy | T=1e4 C=0 | C=8 | C=64 | T=5e4 C=0 | C=8 | C=64 |
+|---|---|---|---|---|---|---|
+| FC[0] | 93 | 777 | 1146 | 179 | 1911 | 5371 |
+| GP-UCB | 90 | 896 | 1173 | 168 | 3222 | 5490 |
+| FRPE[C,KNOWN-CAP] | 1099 | 6640 | 6751 | 2179 | 15680 | 27333 |
+| FRPE[C,practical] (EXPLORATORY) | 195 | 1490 | 5935 | 347 | **2010** | 11079 |
+| RGP-PE[C,practical] | 2865 | 3372 | 5625 | 12049 | 15413 | 25674 |
+
+- Paired ratio FRPE[KNOWN-CAP] / FC[0] = 5.1–8.5, with 95% CI entirely > 1.
+- KNOWN-CAP coverage = 1.0 everywhere. The confidence statement holds again; efficiency fails.
+- Why it fails even at T = 5e4:
+  - the clean width stays ≈ 8;
+  - with C = 64 the Δ term Z·C/√n_min pushes the width to 190–330, so nothing is eliminated.
+- Z_rep ≈ 24 is the bottleneck: the corruption allowance is Z·C, not C.
+- FRPE[C,practical] nearly ties FC[0] at C = 8, T = 5e4 (2010 vs 1911). Its coverage, however, is only 0.1–0.2
+  in clean cells: the practical width is **not** a valid confidence set.
+- Conclusion: the long-horizon hope (hypothesis H-F10) is **refuted** up to T = 5e4. The asymptotic Cγ advantage
+  does not show at any feasible T with these constants.
+- FC[0] also degrades sharply under in-plateau corruption (179 → 5371 at C = 64). The problem FRPE targets is
+  real; FRPE just does not solve it in practice.
+
 
 
 ## Pseudocode-to-code mapping (spec 03 §5)

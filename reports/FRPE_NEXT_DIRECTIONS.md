@@ -46,7 +46,10 @@ Ordering:
   code) versus FC[0]. Report this as EXPLORATORY: no theorem covers it yet.
 - **PASS.** Clean ratio ≤ 1.15 and in-plateau gain versus FC[0] in ≥ 2 families.
 
-## D4 [RUN] Long-horizon mechanism check (F10, partly run this session — see the handoff)
+## D4 [RUN] Long-horizon mechanism check
+
+F10 has been **run: FAIL** (FRPE / FC[0] = 5–8.5 at T ≤ 5e4). Lower priority now. Only rerun after D3 shrinks
+Z_rep, because Z ≈ 24 makes the width 190–330 at C = 64.
 
 - Grid: T ∈ {1e4, 5e4}, K = 32, C ∈ {0, 8, 64}, r = 0.5 in-plateau, 10 seeds.
 - Command:
@@ -90,9 +93,20 @@ Ordering:
 - Once D4 shows a gain, rerun F5 (ablations: no P-IMQ, equal average, no repeat, no rare switch) at T = 5e4.
 - Goal: attribute the gain.
 
+## D10 [THEORY] Shrink Z_rep (the empirical bottleneck)
+
+- In F10 the corruption allowance Z·C/√n dominates the width; Z_rep ≈ 24 comes from √2·A1 with A1 ≈ (L+B)/σ.
+- Ideas:
+  1. Use the sharp per-arm bound σA2·C/√(n−C) once n ≫ C. Its constant is σA2 ≈ (L+B)/(2σ), smaller by about 2√2.
+  2. A smaller plateau L via a per-epoch centre from the previous epoch's μ. This is the A2-style centre; the
+     proof must handle centre error.
+  3. A median-of-means or trimmed aggregation per arm: each corruption then costs O(σ), not O(L), once n ≥ 4C.
+     **This looks most promising.** It needs a new P1 and makes the corruption cost σ·C/n instead of L·C/√n.
+- PASS (theory): the allowance constant is ≤ 3σ-units. PASS (empirical): F10 FRPE ≤ FC[0] at C = 64.
+
 ## Batch plan for the next session
 
-1. D1 + D2 + D5 theory, in parallel sub-agents.
+1. D1 + D2 + D5 + D10 theory, in parallel sub-agents.
 2. D4 on 3 Kaggle accounts, in parallel shards.
 3. D3 locally.
 4. D9, conditional on D4.
