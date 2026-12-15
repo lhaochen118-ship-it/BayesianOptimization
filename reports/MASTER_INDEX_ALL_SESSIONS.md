@@ -103,7 +103,7 @@ Totals: phase 1 has 33,380 runs and spec v2 has 63,214 runs, with 0 failed runs 
 
 | Item | Reason | What is needed |
 |---|---|---|
-| GPTQ-1% Qwen, fp32 + 2× 4-bit | Not part of this repository or chat. No code, baseline or result to "re-run". Fabricating it is forbidden by the protocol | Project repo or notebook, model id, the definition of "1%", and the baseline numbers |
+| GPTQ-1% Qwen, fp32 + 2× 4-bit | **Dropped by the owner (2026-12-15).** Not part of this repository or chat. No code, baseline or result to "re-run". Fabricating it is forbidden by the protocol | Project repo or notebook, model id, the definition of "1%", and the baseline numbers |
 | Full citation search (both phases) | No citation index available in the session | A literature pass before any novelty claim |
 | Independent proof audit | No second reviewer available | A human or separate-session audit of C0, the C1 counterexample, A1′, and lemmas B-S / B-L |
 | A2-RCGP sensitivity bound (C) | The adaptive centre couples the weights; not derived | Theory work |

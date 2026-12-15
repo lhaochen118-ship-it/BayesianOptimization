@@ -641,7 +641,7 @@ configuration, baseline or result exists in this repository or in this session's
 item seen was a pre-existing Kaggle kernel name on one of the provided accounts. It belongs to another project and,
 per the rules, was not touched.
 
-Nothing was run and no numbers are reported for that request. To run it, a session needs:
+Nothing was run and no numbers are reported for that request. **The owner then dropped it ("Bỏ qua GPTQ", 2026-12-15).** To run it, a session needs:
 
 - the repository or notebook of that quantisation project;
 - the model id;
