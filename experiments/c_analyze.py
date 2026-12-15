@@ -124,6 +124,10 @@ def merge_shards(t):
     d.to_csv(os.path.join(R, t, "raw_results.csv"), index=False)
     c0 = yaml.safe_load(open(os.path.join(os.path.dirname(parts[0]), "config.yaml")))
     c0["test_id"] = t; c0["merged_from"] = [os.path.relpath(p, R) for p in parts]
+    # shard configs record the shard's own argv grid; the merged config reports the grid actually present
+    for key, col in (("T", "T"), ("dims", "d")):
+        if col in d.columns:
+            c0[key] = sorted(int(v) for v in d[col].unique())
     yaml.safe_dump(c0, open(os.path.join(R, t, "config.yaml"), "w"), sort_keys=False)
     return True
 
@@ -413,7 +417,7 @@ def c7():
 
 
 NOTE_C = {
- "C3": "Full grid (T = 128/256/512, d = 1/2, beta 1/2, 2 modes, 30 CRN seeds, 3600 runs).  Pairing checks hold in "
+ "C3": "Full grid (T = 128/256/512, d = 1/2, beta 1/2, 2 modes, 30 CRN seeds, 4320 runs incl. the random policy).  Pairing checks hold in "
        "every run: the random policy has zero shift and direct_N == used.  The frozen condition (iii) fails: pooled over "
        "T, GP-UCB d = 2 shift_N/used is 0.40, CI [-1.22, 1.94] (query-adaptive) and 3.75, CI [1.45, 5.96] "
        "(value-adaptive) -> FAIL.  The preliminary PASS on T <= 256 alone (1.83 / 5.29) does not survive T = 512, where "

@@ -137,7 +137,7 @@ Reports: `reports/C_wave0/C_WAVE0_REPORT.md` and `results/C*/test_report.md`.
 
 ### C3
 
-C3 is the M2 revalidation with explicit CRN on the M1 bump family: 3600 runs, T = 128/256/512, d = 1/2, 30 seeds.
+C3 is the M2 revalidation with explicit CRN on the M1 bump family: 4320 runs (GP-UCB and random), T = 128/256/512, d = 1/2, 30 seeds.
 T = 128/256 ran in shard p3 (4144 s) and T = 512 in shards p1/p2 (6473 s, 9604 s) on Kaggle. **FAIL** under the frozen
 rule.
 

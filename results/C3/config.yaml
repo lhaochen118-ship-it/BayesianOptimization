@@ -7,6 +7,8 @@ smoothness:
 - 1
 - 2
 T:
+- 128
+- 256
 - 512
 budgets:
 - 1

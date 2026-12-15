@@ -21,8 +21,8 @@
  "next_jobs_allowed": [
   "C4-C7"
  ],
- "commit": "efdfd9e94b38340ab162befde2a0de7b22f7e46c",
- "timestamp_utc": "2026-12-14T17:55:09.480960+00:00",
+ "commit": "67cb6bb5ba0509c8be4909c1df315634f49ce84f",
+ "timestamp_utc": "2026-12-15T12:16:02.259180+00:00",
  "model": "REP (replacement by f_0 + eps)",
  "primary_metric": "shift_N/used and direct_N/used (paired), and the I-decomposition",
  "pass_rule": "PASS iff (i) random policy: shift_N == 0 and shift_I == 0 in every run (pairing check); (ii) direct_N == used in every run; (iii) GP-UCB d=2: paired mean shift_N/used has a 95% bootstrap CI excluding 0 for both modes; the sign of the shift term is reported, not assumed.",
