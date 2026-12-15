@@ -1,0 +1,6 @@
+{
+ "label": "EXPLORATORY (smoke)",
+ "runs": 60,
+ "miss_rate": 0.0,
+ "max_ratio_over_beta": 0.49639451926805656
+}

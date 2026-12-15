@@ -1,0 +1,57 @@
+{
+ "label": "EXPLORATORY (screening)",
+ "runs": 600,
+ "failures": 0,
+ "frpe_vs_fc0_corrupted": [
+  {
+   "T": 256,
+   "C": 4,
+   "r": 0.5,
+   "adversary": "plateau_target",
+   "ratio": 2.167420165597195,
+   "lo": 1.6418791035195892,
+   "hi": 2.9316111046082156
+  },
+  {
+   "T": 256,
+   "C": 8,
+   "r": 0.0,
+   "adversary": "add",
+   "ratio": 2.741760981582039,
+   "lo": 2.2439748542468014,
+   "hi": 3.2647178876258103
+  },
+  {
+   "T": 512,
+   "C": 4,
+   "r": 0.5,
+   "adversary": "plateau_target",
+   "ratio": 2.257057427525526,
+   "lo": 1.8197080397203733,
+   "hi": 2.9119231980480778
+  },
+  {
+   "T": 512,
+   "C": 8,
+   "r": 0.0,
+   "adversary": "add",
+   "ratio": 3.5586829812477143,
+   "lo": 3.0132735605195484,
+   "hi": 4.185543953851075
+  }
+ ],
+ "frpe_beats_fc0_cells": 0,
+ "corrupted_cells": 4,
+ "clean_ratio_max": 6.335350801331982,
+ "clean_ratio_min": 6.116472697860029,
+ "frpe_diag": [
+  {
+   "policy": "FRPE[C,KNOWN-CAP]",
+   "coverage": 1.0,
+   "opt_retained": 1.0,
+   "final_active": 56.78333333333333,
+   "last_nmin": 1.7666666666666666,
+   "last_width": 89.75929278931935
+  }
+ ]
+}

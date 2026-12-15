@@ -1,0 +1,26 @@
+{
+ "test_id": "FRPE/S4",
+ "status": "PASS",
+ "hypothesis": "Clean epoch-wise confidence |mu_h - f| <= beta_h sd_h holds simultaneously over all arms and epochs in at least 1 - delta of runs (adaptive-across-epoch design).",
+ "seeds": 30,
+ "total_runs": 60,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/S4/aggregate_results.json",
+  "results/FRPE/S4/config.json",
+  "results/FRPE/S4/raw_results.csv",
+  "results/FRPE/S4/test_report.md"
+ ],
+ "limitations": [
+  "beta_h uses the computable design log det (>= clean log det)."
+ ],
+ "next_jobs_allowed": [
+  "S5-S8"
+ ],
+ "commit": "9c06e020163760c25c30b93340b2d20d56858dc6",
+ "timestamp_utc": "2026-12-15T14:03:23.288849+00:00",
+ "model": "CLEAN",
+ "primary_metric": "fraction of runs with any uncovered (arm, epoch)",
+ "pass_rule": "<= delta = 0.1",
+ "label": "EXPLORATORY (smoke)"
+}

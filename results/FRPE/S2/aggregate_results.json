@@ -1,0 +1,8 @@
+{
+ "label": "EXPLORATORY (smoke)",
+ "cases": 49770,
+ "violations": 0,
+ "sharp_violations": 0,
+ "all_corrupted_cases": 6400,
+ "max_ratio": 0.6958635998088668
+}

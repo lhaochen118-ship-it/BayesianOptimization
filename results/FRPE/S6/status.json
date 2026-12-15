@@ -1,0 +1,27 @@
+{
+ "test_id": "FRPE/S6",
+ "status": "PASS",
+ "hypothesis": "Far outliers (a/L >= 2): no silent numerical failure; influence within the envelope and far below it.",
+ "seeds": 20,
+ "total_runs": 1800,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/S6/aggregate_results.json",
+  "results/FRPE/S6/config.json",
+  "results/FRPE/S6/raw_results.csv",
+  "results/FRPE/S6/slopes.csv",
+  "results/FRPE/S6/test_report.md"
+ ],
+ "limitations": [
+  "Single-arm aggregate (the lemma's object); the bandit-level effect is in F2/F3."
+ ],
+ "next_jobs_allowed": [
+  "F1-F3"
+ ],
+ "commit": "9c06e020163760c25c30b93340b2d20d56858dc6",
+ "timestamp_utc": "2026-12-15T14:03:26.775198+00:00",
+ "model": "FREQ, one arm, C corrupted out of n",
+ "primary_metric": "stat vs Z_rep C/sqrt(n); log-log slope",
+ "pass_rule": "all values finite and zero envelope violations",
+ "label": "EXPLORATORY (smoke)"
+}

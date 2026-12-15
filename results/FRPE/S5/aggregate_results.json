@@ -1,0 +1,51 @@
+{
+ "label": "EXPLORATORY (smoke)",
+ "violations": 0,
+ "slopes": [
+  {
+   "ratio": 0.1,
+   "C": 1,
+   "loglog_slope_vs_n": -0.5000000000000002
+  },
+  {
+   "ratio": 0.1,
+   "C": 2,
+   "loglog_slope_vs_n": -0.5
+  },
+  {
+   "ratio": 0.1,
+   "C": 4,
+   "loglog_slope_vs_n": -0.4999999999999999
+  },
+  {
+   "ratio": 0.5,
+   "C": 1,
+   "loglog_slope_vs_n": -0.5000000000000002
+  },
+  {
+   "ratio": 0.5,
+   "C": 2,
+   "loglog_slope_vs_n": -0.4999999999999999
+  },
+  {
+   "ratio": 0.5,
+   "C": 4,
+   "loglog_slope_vs_n": -0.5000000000000001
+  },
+  {
+   "ratio": 0.9,
+   "C": 1,
+   "loglog_slope_vs_n": -0.5000000000000004
+  },
+  {
+   "ratio": 0.9,
+   "C": 2,
+   "loglog_slope_vs_n": -0.49999999999999967
+  },
+  {
+   "ratio": 0.9,
+   "C": 4,
+   "loglog_slope_vs_n": -0.4999999999999999
+  }
+ ]
+}

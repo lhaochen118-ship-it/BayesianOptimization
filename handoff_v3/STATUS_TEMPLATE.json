@@ -1,0 +1,17 @@
+{
+  "test_id": "S2",
+  "status": "PASS | FAIL | INCONCLUSIVE",
+  "hypothesis": "Replication-Dilution Lemma holds for all n and C_x",
+  "model": "FREQ",
+  "adversary_info_set": "query-adaptive; not fresh-noise-adaptive",
+  "seeds": 5,
+  "total_runs": 10000,
+  "failed_runs": 0,
+  "primary_metric": "max_violation",
+  "pass_rule": "zero inequality violations; all boundary cases included",
+  "limitations": [],
+  "next_jobs_allowed": [],
+  "repository_commit": "",
+  "upstream_rcgp_commit": "68bd978dfe4de28aed02184efc64ea343cfa9afc",
+  "timestamp_utc": ""
+}

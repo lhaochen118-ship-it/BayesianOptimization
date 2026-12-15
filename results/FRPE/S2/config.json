@@ -1,0 +1,12 @@
+{
+ "n": "1..128",
+ "seeds": 10,
+ "T_for_constants": 512,
+ "modes": [
+  "in_plateau",
+  "argmax_A1",
+  "argmax_A2",
+  "mixed",
+  "huge"
+ ]
+}

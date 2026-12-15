@@ -1,0 +1,27 @@
+{
+ "test_id": "FRPE/S1",
+ "status": "PASS",
+ "hypothesis": "A1 = sqrt(a^2+c^2)/sigma and A2 = (a+sqrt(a^2+c^2))/(2 sigma^2), a = L+B+sigma^2/c, are the exact suprema of the P-IMQ influence envelopes; sigma A2 <= A1, so Z_rep = sqrt(2) A1.",
+ "seeds": 0,
+ "total_runs": 30,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/S1/aggregate_results.json",
+  "results/FRPE/S1/certificate.csv",
+  "results/FRPE/S1/config.json",
+  "results/FRPE/S1/raw_results.csv",
+  "results/FRPE/S1/test_report.md"
+ ],
+ "limitations": [
+  "The exact |xi| (with 2 sigma^2 e/(c^2+e^2)) is below the envelope (with sigma^2/c); both reported."
+ ],
+ "next_jobs_allowed": [
+  "S2"
+ ],
+ "commit": "9c06e020163760c25c30b93340b2d20d56858dc6",
+ "timestamp_utc": "2026-12-15T14:03:14.724601+00:00",
+ "model": "single corrupted observation, e in {0, c, 10c, 1e3 c, 1e6 c} + 2e5-point log grid on [1e-12c, 1e12c]",
+ "primary_metric": "max over e of the envelopes vs closed form",
+ "pass_rule": "closed form dominates every e (grid and listed points) and is attained to 1e-6",
+ "label": "EXPLORATORY (smoke)"
+}

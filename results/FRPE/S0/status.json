@@ -1,0 +1,26 @@
+{
+ "test_id": "FRPE/S0",
+ "status": "PASS",
+ "hypothesis": "The FRPE epoch posterior (precision-aggregated P-IMQ pseudo-observations, 1000 repeated observations on 32 arms) equals the pinned upstream RobustConjugateGP posterior.",
+ "seeds": 5,
+ "total_runs": 10,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/S0/aggregate_results.json",
+  "results/FRPE/S0/config.json",
+  "results/FRPE/S0/raw_results.csv",
+  "results/FRPE/S0/test_report.md"
+ ],
+ "limitations": [
+  "Fixed hyperparameters, zero prior mean, no outcome transform (as in results/checks)."
+ ],
+ "next_jobs_allowed": [
+  "S1-S8"
+ ],
+ "commit": "9c06e020163760c25c30b93340b2d20d56858dc6",
+ "timestamp_utc": "2026-12-15T14:03:43.435072+00:00",
+ "model": "CLEAN (inside) and FREQ gross outliers (outside, |c| up to 1e4)",
+ "primary_metric": "max |mean diff|, max |var diff| (upstream 1e-6 predictive jitter removed)",
+ "pass_rule": "mean diff < 1e-6 and var diff < 1e-9 for every seed and regime",
+ "label": "EXPLORATORY (smoke)"
+}

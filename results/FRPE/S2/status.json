@@ -1,0 +1,26 @@
+{
+ "test_id": "FRPE/S2",
+ "status": "PASS",
+ "hypothesis": "Replication-Dilution: |cbar_x|/sqrt(vbar_x) <= Z_rep C_x/sqrt(n_x) for all n_x, C_x (incl. C_x = 0, C_x = n_x, n_x = 1), heterogeneous corruption values, on the clean event |eps| <= N.",
+ "seeds": 10,
+ "total_runs": 49770,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/S2/aggregate_results.json",
+  "results/FRPE/S2/config.json",
+  "results/FRPE/S2/raw_results.csv",
+  "results/FRPE/S2/test_report.md"
+ ],
+ "limitations": [
+  "Clean noise drawn uniformly inside the clean event (|eps| <= N), plus plateau-edge values; the lemma is deterministic given the clean event, so the noise law is irrelevant."
+ ],
+ "next_jobs_allowed": [
+  "S3-S8"
+ ],
+ "commit": "9c06e020163760c25c30b93340b2d20d56858dc6",
+ "timestamp_utc": "2026-12-15T14:03:17.134735+00:00",
+ "model": "FREQ, one arm; corrupted values in-plateau, at the two envelope maximisers, mixed, huge (1e2..1e8)",
+ "primary_metric": "max stat/bound",
+ "pass_rule": "zero violations over >= 10,000 cases including all-corrupted",
+ "label": "EXPLORATORY (smoke)"
+}

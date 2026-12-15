@@ -1,0 +1,27 @@
+{
+ "test_id": "FRPE/S5",
+ "status": "PASS",
+ "hypothesis": "In-plateau corruption: the normalised aggregate bias |cbar|/sqrt(vbar) follows the C/sqrt(n) envelope (log-log slope in n between -0.75 and -0.25 for fixed C, n >= 2C).",
+ "seeds": 20,
+ "total_runs": 1080,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/S5/aggregate_results.json",
+  "results/FRPE/S5/config.json",
+  "results/FRPE/S5/raw_results.csv",
+  "results/FRPE/S5/slopes.csv",
+  "results/FRPE/S5/test_report.md"
+ ],
+ "limitations": [
+  "Single-arm aggregate (the lemma's object); the bandit-level effect is in F2/F3."
+ ],
+ "next_jobs_allowed": [
+  "F1-F3"
+ ],
+ "commit": "9c06e020163760c25c30b93340b2d20d56858dc6",
+ "timestamp_utc": "2026-12-15T14:03:24.940360+00:00",
+ "model": "FREQ, one arm, C corrupted out of n",
+ "primary_metric": "stat vs Z_rep C/sqrt(n); log-log slope",
+ "pass_rule": "zero envelope violations and slope in [-0.75, -0.25] for every (a/L, C)",
+ "label": "EXPLORATORY (smoke)"
+}

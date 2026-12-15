@@ -1,0 +1,24 @@
+{
+ "test_id": "FRPE/S8",
+ "status": "PASS",
+ "hypothesis": "FRPE trajectories are bit-identical when logger metadata (clean value, noise, mask, c) is scrambled, and no Logger/FiniteEnv is reachable from the policy object graph.",
+ "seeds": 5,
+ "total_runs": 5,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/S8/aggregate_results.json",
+  "results/FRPE/S8/config.json",
+  "results/FRPE/S8/raw_results.csv",
+  "results/FRPE/S8/test_report.md"
+ ],
+ "limitations": [],
+ "next_jobs_allowed": [
+  "F1"
+ ],
+ "commit": "9c06e020163760c25c30b93340b2d20d56858dc6",
+ "timestamp_utc": "2026-12-15T14:03:33.068783+00:00",
+ "model": "FREQ query-adaptive C=2",
+ "primary_metric": "trajectory identity, reachability",
+ "pass_rule": "identical and unreachable for every seed",
+ "label": "EXPLORATORY (smoke)"
+}

@@ -1,0 +1,26 @@
+{
+ "test_id": "FRPE/S7",
+ "status": "PASS",
+ "hypothesis": "Rare-switching invariants: n_min >= ceil(l psi); switches <= 2 gamma_l/ln eta; distinct <= switches+1; epoch length <= l(1+|S|psi)+|S|; nested active sets; epoch plan fixed before its rewards.",
+ "seeds": 5,
+ "total_runs": 40,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/S7/aggregate_results.json",
+  "results/FRPE/S7/config.json",
+  "results/FRPE/S7/raw_results.csv",
+  "results/FRPE/S7/test_report.md"
+ ],
+ "limitations": [
+  "Plan independence is enforced by construction (plan computed at epoch start, observe() asserts the planned arm); the scramble run perturbs current-epoch rewards."
+ ],
+ "next_jobs_allowed": [
+  "F1"
+ ],
+ "commit": "9c06e020163760c25c30b93340b2d20d56858dc6",
+ "timestamp_utc": "2026-12-15T14:03:30.272108+00:00",
+ "model": "CLEAN/FREQ (query-adaptive, C=2)",
+ "primary_metric": "invariant checks",
+ "pass_rule": "all hold",
+ "label": "EXPLORATORY (smoke)"
+}

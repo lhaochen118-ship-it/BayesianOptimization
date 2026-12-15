@@ -1,0 +1,25 @@
+test_id,test_name,model,domain,configuration,seeds,compute,primary_question,required_artifacts
+S0,P-IMQ upstream equivalence,CLEAN/FREQ,fixed centre,inside/outside plateau,5 seeds; 1000 points,CPU,mean/variance match pinned upstream,S0 report/status
+S1,A1/A2 influence envelopes,FREQ,one observation,"e={0,c,10c,1e3c,1e6c}",10k evals + analytic,CPU,constants dominate all values; limits correct,S1 report/status
+S2,Replication-Dilution property tests,FREQ,one arm,n=1..128; Cx=0..n; heterogeneous e_i,">=10,000 cases",CPU,zero inequality violations incl. all-corrupted,S2 report/status
+S3,Precision aggregation identity,CLEAN/FREQ,finite arms,individual vs grouped pseudo-observations,1000 batches,CPU,posterior error <=1e-9,S3 report/status
+S4,Clean confidence coverage,CLEAN,K=32/64,adaptive-across-epoch design,30 seeds,CPU,coverage consistent with declared delta,S4 report/status
+S5,In-plateau replication dilution,FREQ,K=32/64,"a/L={0.1,0.5,0.9}; repeats 1..64",5 smoke; 20 screening,CPU,normalized bias follows Cx/sqrt(nx),S5 report/status
+S6,Far-outlier robustness,FREQ,K=32/64,"a/L={2,10,1e2,1e4,1e8}",5 smoke; 20 screening,CPU,no silent failures; influence within envelope,S6 report/status
+S7,Rare-switching invariants,CLEAN/FREQ,K=32/64,"eta={1.5,2}; psi=ln(eta)/(2gamma)",5 seeds,CPU,"n_min, determinant and active set invariants",S7 report/status
+S8,Logger leakage/replay,FREQ,"K=32,T=128",scramble logger clean/mask/c fields,5 seeds,CPU,bit-identical trajectory,S8 report/status
+F0,Baseline reproduction,CLEAN/FREQ/ADD,finite arms,"GP-UCB, FC-RCGP, RGP-PE, Fast-Slow",5 smoke; 20 screen,CPU,reproduce reference behaviour,F0 report/status
+F1,Finite-arm FRPE screen,FREQ,"K={32,64,128}","T={128,256,512}; C={0,1,2,4,8}",20 paired seeds,CPU,coverage and regret recorded,F1 report/status
+F2,In-plateau adversarial screen,FREQ,"K={32,64,128}","a/L={0.1,0.5,0.9}; query-adaptive",20 paired seeds,CPU,improve FC[0] without clean collapse,F2 report/status
+F3,Magnitude stress,FREQ,"K={32,64}","a/L={1.1,10,1e2,1e4,1e8}",20 paired seeds,CPU,magnitude robustness; no overflow,F3 report/status
+F4,Adversary information matrix,FREQ,finite arms,oblivious/query-adaptive/value-adaptive,20 paired seeds,CPU,theorem only claimed for proved info set,F4 report/status
+F5,Ablations,CLEAN/FREQ,finite arms,no P-IMQ; no repeat; equal avg; no rare switching,20 paired seeds,CPU,isolate mechanisms,F5 report/status
+F6,Horizon/dimension scaling,CLEAN/FREQ,"d={1,2,6}","T={300,1000}; sparse configs",20 paired seeds,CPU then Kaggle,slope and intervals reported,F6 report/status
+F7,Budget-free cap,FREQ,finite + low-D,C_true below/at/above C_cap,30 paired seeds,CPU,covered cells satisfy confidence coverage,F7 report/status
+F8,FREQ lower-bound construction,FREQ/REP separate,M1 bump family,"C={0,1,2,4}; T={128,256,512}",5 smoke; 20 screen,CPU,count and KL accounting validated,F8 report/status
+F9,Runtime/numerical scaling,CLEAN/FREQ,"K={32,64,128,256}",increasing unique points/repeats,10 seeds,CPU,time/RAM/failure rate logged,F9 report/status
+M1,Multi-cap misspecified bank,FREQ,d=2,true C between dyadic caps,30 paired seeds,CPU,selection stable under misspecification,M1 report/status
+M2,Multi-cap horizon extension,FREQ,d=2,"T={300,1000}",30 paired seeds,CPU,adaptation gap and clean cost,M2 report/status
+M3,Multi-cap dimension extension,FREQ,d=3,sparse cap bank,20 paired seeds,CPU,no dimension-specific collapse,M3 report/status
+M4,Master attack,FREQ,finite arms,adversary targets selected expert/action,30 paired seeds,CPU,master theorem assumptions respected,M4 report/status
+M5,Comparator audit,CLEAN/FREQ,finite arms,"best fixed cap, oracle cap, shared-history expert",30 paired seeds,CPU,comparators separated,M5 report/status

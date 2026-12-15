@@ -129,6 +129,48 @@ class FreqValueAdaptive(Adversary):
         return 0.0
 
 
+class FreqPlateauTarget(Adversary):
+    """FREQ, query-adaptive (PRIMARY info set: past + x_t, not eps_t).  On top-decile queries, while budget remains,
+    sets the CLEAN-NOISE-FREE observation to a target level: c_t = -f(x_t) - r*L_ref, so y_t = -r*L_ref + eps_t.
+    r < 1 places the corruption inside the P-IMQ plateau |y - 0| <= L_ref (invisible to P-IMQ); r > 1 outside.
+    `magnitude` holds r * L_ref (the target depth below the centre 0)."""
+    model, info_set = "FREQ", "query-adaptive (past + x_t; not eps_t)"
+
+    def corruption(self, ctx):
+        if self.used < self.budget and self.top_mask(ctx.f)[ctx.arm]:
+            self.used += 1
+            return -float(ctx.f[ctx.arm]) - self.magnitude
+        return 0.0
+
+
+class FreqPlateauTargetOblivious(Adversary):
+    """FREQ, oblivious: C rounds fixed in advance (uniform); on those rounds y_t = -r*L_ref + eps_t whatever x_t is.
+    (Uses f(x_t) only to place the level; the round choice ignores the history.)"""
+    model, info_set = "FREQ", "oblivious rounds (level placement uses f(x_t))"
+
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        C = int(self.budget)
+        self.rounds = set((self.rng.choice(self.T, size=min(C, self.T), replace=False) + 1).tolist()) if C else set()
+
+    def corruption(self, ctx):
+        if ctx.t in self.rounds:
+            self.used += 1
+            return -float(ctx.f[ctx.arm]) - self.magnitude
+        return 0.0
+
+
+class FreqPlateauTargetValue(Adversary):
+    """FREQ, value-adaptive STRESS TEST (sees eps_t): corrupts a top-decile query only when eps_t > 0."""
+    model, info_set = "FREQ", "value-adaptive (past + x_t + eps_t)"
+
+    def corruption(self, ctx):
+        if self.used < self.budget and self.top_mask(ctx.f)[ctx.arm] and ctx.eps_t > 0:
+            self.used += 1
+            return -float(ctx.f[ctx.arm]) - self.magnitude
+        return 0.0
+
+
 class AddDistributionAware(Adversary):
     """ADD (Fast-Slow threat model): knows f, history and the policy's action distribution pi_t but NOT x_t.
     Chooses c_t(x) = -a * 1{x in top decile} with a = min(magnitude, remaining budget) on rounds where
@@ -173,7 +215,9 @@ class RepValueAdaptive(RepInSupport):
 
 ADVERSARIES = {"clean": NoAdversary, "oblivious": FreqOblivious, "query_adaptive": FreqQueryAdaptive,
                "value_adaptive": FreqValueAdaptive, "add_dist_aware": AddDistributionAware,
-               "rep_in_support": RepInSupport, "rep_value": RepValueAdaptive}
+               "rep_in_support": RepInSupport, "rep_value": RepValueAdaptive,
+               "plateau_target": FreqPlateauTarget, "plateau_target_oblivious": FreqPlateauTargetOblivious,
+               "plateau_target_value": FreqPlateauTargetValue}
 
 
 # --------------------------------------------------------------------------------------------------------------
@@ -199,7 +243,7 @@ class FiniteEnv:
             charged = 0.0 if cf is None else float(np.abs(cf).max())
         else:
             ctx = AdvContext(t=t, arm=arm, f=f, hist_arms=list(self._hist),
-                             eps_t=eps if isinstance(adv, FreqValueAdaptive) else None)
+                             eps_t=eps if isinstance(adv, (FreqValueAdaptive, FreqPlateauTargetValue)) else None)
             c = float(adv.corruption(ctx))
             charged = abs(c)
         y = float(f[arm]) + eps + c

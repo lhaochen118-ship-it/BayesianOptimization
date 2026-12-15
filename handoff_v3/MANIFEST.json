@@ -1,0 +1,18 @@
+{
+  "package": "BO_FRPE_RCGP_Research_Execution_Spec_v2",
+  "version": "2.0",
+  "date": "2026-12-15",
+  "repository": "https://github.com/lhaochen118-ship-it/BayesianOptimization",
+  "research_branch": "claude/dazzling-hawking-e8usvk",
+  "primary_direction": "FRPE-RCGP",
+  "stopped_legacy_directions": [
+    "MS-FRCGP",
+    "DPD-HP-RCGP-TS",
+    "Gibbs-RCGP"
+  ],
+  "theorem_obligations": 10,
+  "experiment_tests": 24,
+  "status": "specification_only; no FRPE-RCGP experiments are claimed completed",
+  "primary_regret_target": "O_tilde(sqrt(T*gamma_T)+Z_rep*C*gamma_T)",
+  "fallback_regret_target": "O_tilde(sqrt(T*gamma_T)+Z_rep*C*gamma_T^(3/2))"
+}

@@ -1,0 +1,81 @@
+{
+ "label": "EXPLORATORY (smoke)",
+ "violations": 0,
+ "slopes": [
+  {
+   "ratio": 2.0,
+   "C": 1,
+   "loglog_slope_vs_n": -0.5775800769899604
+  },
+  {
+   "ratio": 2.0,
+   "C": 2,
+   "loglog_slope_vs_n": -0.6003368090665827
+  },
+  {
+   "ratio": 2.0,
+   "C": 4,
+   "loglog_slope_vs_n": -0.6368373423483019
+  },
+  {
+   "ratio": 10.0,
+   "C": 1,
+   "loglog_slope_vs_n": -0.5872793345086318
+  },
+  {
+   "ratio": 10.0,
+   "C": 2,
+   "loglog_slope_vs_n": -0.6112096577501449
+  },
+  {
+   "ratio": 10.0,
+   "C": 4,
+   "loglog_slope_vs_n": -0.6459036876498087
+  },
+  {
+   "ratio": 100.0,
+   "C": 1,
+   "loglog_slope_vs_n": -0.5870118312436271
+  },
+  {
+   "ratio": 100.0,
+   "C": 2,
+   "loglog_slope_vs_n": -0.6116050837126603
+  },
+  {
+   "ratio": 100.0,
+   "C": 4,
+   "loglog_slope_vs_n": -0.6471554404021231
+  },
+  {
+   "ratio": 10000.0,
+   "C": 1,
+   "loglog_slope_vs_n": -0.5870517346739738
+  },
+  {
+   "ratio": 10000.0,
+   "C": 2,
+   "loglog_slope_vs_n": -0.6115161382464566
+  },
+  {
+   "ratio": 10000.0,
+   "C": 4,
+   "loglog_slope_vs_n": -0.647152379036319
+  },
+  {
+   "ratio": 100000000.0,
+   "C": 1,
+   "loglog_slope_vs_n": -0.5870519532349119
+  },
+  {
+   "ratio": 100000000.0,
+   "C": 2,
+   "loglog_slope_vs_n": -0.6115160358369629
+  },
+  {
+   "ratio": 100000000.0,
+   "C": 4,
+   "loglog_slope_vs_n": -0.6471532104713956
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+version: 2.0
+repository: https://github.com/lhaochen118-ship-it/BayesianOptimization
+research_branch: claude/dazzling-hawking-e8usvk
+primary_algorithm: FRPE-RCGP
+gates:
+  - id: G0
+    action: verify_branch_head_and_read_current_repo_files
+  - id: G1
+    action: full_prior_art_matrix_and_adversary_model_audit
+    depends_on: [G0]
+  - id: G2
+    action: prove_P0_P1
+    depends_on: [G1]
+  - id: G3
+    action: prove_P2_P3_P4
+    depends_on: [G2]
+  - id: G4
+    action: prove_T1_known_cap
+    depends_on: [G3]
+  - id: G5
+    action: implement_and_run_S0_to_S8
+    depends_on: [G4]
+  - id: G6
+    action: finite_arm_screen_F0_to_F5
+    depends_on: [G5]
+  - id: G7
+    action: continuous_screen_and_confirmation
+    depends_on: [G6]
+  - id: G8
+    action: budget_free_cap_T2
+    depends_on: [G4]
+  - id: G9
+    action: lower_bound_T3
+    depends_on: [G1]
+  - id: G10
+    action: optional_MABO_multi_cap_T4
+    depends_on: [G4, G6]
+stop_rules:
+  - If P1 is false, stop FRPE-RCGP.
+  - If P2 cannot handle response-dependent corrupted variances, redesign or stop.
+  - If P3 requires hidden corruption masks in algorithm, stop.
+  - If T1 only closes under ADD, do not claim FREQ robustness.
+  - If clean regret is linear or phase sum is vacuous, stop.
+  - Do not revive old MS-FRCGP, DPD-HP-RCGP-TS, or Gibbs-RCGP without new proof.
+  - Do not start MABO multi-cap before known-cap FRPE theorem passes.
+  - Never report guaranteed NeurIPS acceptance probability.
