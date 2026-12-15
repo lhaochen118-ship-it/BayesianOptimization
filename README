@@ -8,6 +8,13 @@ THEORY (request "prove RCGP-UCB with T_c=0 is robust"): reports/RCGP_TC0_ROBUSTN
   Result: false in the worst case (3 in-plateau corruptions -> linear regret); proved instead a Psi-free
   known-count bound and far-outlier-only robustness. Checks: experiments/rcgp_tc0_theory_check.py, results/TC0_THEORY/
 
+FRPE-RCGP (spec v3, handoff_v3/, 2026-12-15)
+  Start here: reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md (gate decisions, scoreboard, code mapping, deviations)
+  Theory: reports/FRPE_THEORY.md (SELF_AUDITED_ONLY)   Prior art: reports/FRPE_PRIOR_ART.md
+  Next runs (batch): reports/FRPE_NEXT_DIRECTIONS.md    Results: results/FRPE/S0..S8, F0..F10
+  Status: smoke 9/9 PASS; finite screen main gate FAIL (F1, F2): FC[0] dominates at T <= 2048;
+          Waves 3/4 and M1-M5 NOT RUN (gated)
+
 Spec v2 (handoff_v2/: branches A budget-free RCGP-BO, B robust prior selection, C trajectory-stable BO)
   Start here: reports/SPEC_V2_RESEARCH_LOG_AND_HANDOFF.md  (full handoff: hypotheses, reasoning, findings,
               bugs, deviations, open questions, next steps, reviewer checklist)
