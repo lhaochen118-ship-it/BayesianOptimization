@@ -546,6 +546,8 @@ All were found by self-checks before results were reported. No reported number d
 
 ## 12. Recommended next steps
 
+> **Update (2026-12-15).** "T_c := 0 is robust" was tested as a theorem: it is **false in the worst case** (two or three in-plateau corruptions give linear regret). A Ψ-free known-count bound and a far-outlier-only robustness result were proved instead. See `reports/RCGP_TC0_ROBUSTNESS_THEORY.md`.
+
 **Priority 1: write up the negatives.** Polish `reports/WORKSHOP_NOTE_SPEC_V2.md` into a 4-page workshop paper, merged
 with or alongside phase 1's `WORKSHOP_NOTE_NEGATIVE_RESULTS.md`. The message is "the robust surrogate does the work".
 Effort is low and the evidence is complete. Before submitting:

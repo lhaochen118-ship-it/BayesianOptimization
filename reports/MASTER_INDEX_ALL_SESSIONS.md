@@ -28,6 +28,7 @@ The owner writes in Vietnamese; the requests below are paraphrased and translate
 | 7 | "Re-run GPTQ-1% Qwen in fp32 and two 4-bit passes" | **Dropped by the owner on 2026-12-15 ("Bỏ qua GPTQ"); not run.** No GPTQ / Qwen code, config, baseline or prior run exists in this repository or this chat. A Qwen-named Kaggle kernel on one account belongs to another project and was not touched. Needs the project repo or notebook, model id, the meaning of "1%", and the baseline | §5 below |
 | 8 | Put all results on the repo (hypotheses, reasoning, directions, next work, findings, experiments) for another chat to evaluate | Done: this index, both handoffs, both workshop notes, all raw results | this file |
 | 9 | Merge the two workshop notes into one complete paper | Done: 8 figures; the 4 missing phase-1 figures drawn from raw data; source notes kept, marked superseded | `reports/WORKSHOP_PAPER_MERGED.md`, `reports/paper_figures/`, `experiments/paper_figures.py` |
+| 10 | "Prove RCGP-UCB with T_c = 0 is robust" | **Claim false in the worst case** (Theorem B: 2 in-plateau corruptions, or 3 asymptotically, give linear regret, confirmed in 30/30 seeds). Proved instead: a Ψ-free, magnitude-free known-count bound (Theorem A, linear in C) and robustness of T_c := 0 to far-outlier corruptions only (Proposition C) | `reports/RCGP_TC0_ROBUSTNESS_THEORY.md`, `results/TC0_THEORY/`, `experiments/rcgp_tc0_theory_check.py` |
 
 ---
 
