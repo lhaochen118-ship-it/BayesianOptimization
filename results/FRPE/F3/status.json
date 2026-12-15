@@ -1,0 +1,28 @@
+{
+ "test_id": "FRPE/F3",
+ "status": "PASS",
+ "hypothesis": "Magnitude stress (r = 1.1 ... 1e8): FRPE stays finite (no overflow) and is not worse than FC[0] for large magnitudes.",
+ "seeds": 20,
+ "total_runs": 4000,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/F3/aggregate_results.json",
+  "results/FRPE/F3/config.json",
+  "results/FRPE/F3/progress.txt",
+  "results/FRPE/F3/raw_results.csv",
+  "results/FRPE/F3/test_report.md"
+ ],
+ "limitations": [
+  "Finite arms, d = 1 unless stated; T <= 1000; sigma = 0.25, ||f||_k = 1.5.",
+  "RGP-PE uses upstream practical defaults (beta = 4, b = 0.1, psi = 0.5) with C = count: its theory is for ADD."
+ ],
+ "next_jobs_allowed": [
+  "see reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md"
+ ],
+ "commit": "0464f5dffb59e90d7c380d26f72fd07c51e71242",
+ "timestamp_utc": "2026-12-15T14:16:20.453121+00:00",
+ "model": "FREQ (primary: query-adaptive plateau-target), see config",
+ "primary_metric": "cumulative regret; paired ratio vs FC[0]; clean ratio vs best clean",
+ "pass_rule": "all regrets finite, no failures",
+ "label": "EXPLORATORY (screening)"
+}
