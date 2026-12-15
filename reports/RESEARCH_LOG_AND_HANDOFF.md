@@ -30,6 +30,23 @@
 
 ## 0. Bottom line (one paragraph)
 
+> **Update from spec v2 (2026-12-15), affects MABO N6 and next step P1.** The spec-v2 tests C3, C4, C5 and C7
+> (`reports/SPEC_V2_RESEARCH_LOG_AND_HANDOFF.md` §6) effectively ran the P1 experiment: explicit CRN pairing,
+> T up to 512/1024, robust and randomised policies added. Results:
+> - **N6 does not replicate as a GP-UCB property.** On the M1 bump, GP-UCB's shift per corruption beyond the direct
+>   erasure has no reproducible sign at T = 512. Pooled over T = 128/256/512 in d = 2 it is 0.40 [−1.22, 1.94]
+>   (query-adaptive) and 3.75 [1.45, 5.96] (value-adaptive). The SD grows with T (7.1 → 20.5 → 42.8): one corruption
+>   delays *or advances* discovery.
+> - On finite arms GP-UCB's shift is not significant (0.48). **GP-TS** is the policy with a persistent, growing effect:
+>   dR +23 → +45, slope 0.32 for T = 128 → 1024.
+> - RCGP-UCB reduces the value-adaptive shift (−3.49 vs GP-UCB, C7).
+> - N7 (the value-adaptive adversary is more efficient) is **consistent**: the value-adaptive shift is significant,
+>   the query-adaptive one is not.
+> - Consequence for P1: by P1's own gate ("if κ does not grow with T … (a) is dead"), form (a) is **dead for GP-UCB
+>   with a query-adaptive adversary**. What survives is narrower: (a′) GP-TS amplification, and (a″) a value-adaptive
+>   adversary against a non-robust posterior.
+
+
 Three directions were tested under a gated, pre-registered protocol: 16 executed tests/variants, 33,380 runs (F1 counted as metric evaluations) and 0 failed runs.
 
 - **JARBO** (influence-geometry robust BO): **stopped.**
@@ -139,7 +156,7 @@ F4 pseudocode updates the trust region using `clean_objective_improves(x_next)`.
 | N3 | Upstream RCGP Forrester config flags ~46 % of clean points | Empirical (J3). Not yet reported upstream |
 | N4 | Robust posteriors protect the mean but not ∇μ/σ (Fisher collapse) | Empirical (F3, F3-R) |
 | N5 | Replacement corruption contributes zero KL per corrupted round | Proved (elementary) |
-| N6 | Adaptive policies amplify corruption: GP-UCB loses ~3.3 informative observations per corruption (random policy: 1.0) | Empirical (M2, d=2). **No bound.** Candidate for a theorem |
+| N6 | Adaptive policies amplify corruption: GP-UCB loses ~3.3 informative observations per corruption (random policy: 1.0) | Empirical (M2, d=2). **No bound.** **Spec-v2 C3: not reproducible at T = 512 for a query-adaptive adversary; significant only for a value-adaptive one. The growing effect is GP-TS's (C5).** |
 | N7 | A value-adaptive adversary needs < ½ the budget of a query-adaptive one for the same suppression | Empirical (M2) |
 | N8 | Clipped log-score aggregation identifies the corruption budget C (63–93 % of weight on the right C) but not smoothness ν | Empirical (M3, M3C) |
 | N9 | The true-parameter oracle is not the best expert at finite T (best in only 3/6 cells in M3C; adapt_β beats it in 4/6 cells in the pilot) | Empirical. Implies G < 1 is possible, and that "oracle" should be defined as the best expert |
@@ -305,6 +322,9 @@ No run failed in any final dataset (0 failed runs across all tests).
 ## 10. Recommended next steps (prioritised, with gates)
 
 ### P1 — MABO theory: amplification and separation (highest value)
+- **Status after spec v2:** largely executed by C3/C4/C5/C7 and gated negative for GP-UCB under a query-adaptive
+  adversary (see the update box in §0). Re-scope to GP-TS amplification and value-adaptive attacks before any new
+  work.
 - **Goal.** Turn N6 into a theorem. Two possible forms:
   - (a) a separation: GP-UCB suffers κ(T) amplification under a value-adaptive adversary with C = O(1), while a robust or elimination policy does not;
   - (b) an upper bound on κ for UCB-type policies.

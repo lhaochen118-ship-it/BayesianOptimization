@@ -1,6 +1,9 @@
 BayesianOptimization research programme: JARBO / MABO / FRG-BO
 ===============================================================
 
+MASTER INDEX (whole chat, both phases, request log, cross-phase findings, next steps):
+  reports/MASTER_INDEX_ALL_SESSIONS.md
+
 Spec v2 (handoff_v2/: branches A budget-free RCGP-BO, B robust prior selection, C trajectory-stable BO)
   Start here: reports/SPEC_V2_RESEARCH_LOG_AND_HANDOFF.md  (full handoff: hypotheses, reasoning, findings,
               bugs, deviations, open questions, next steps, reviewer checklist)
