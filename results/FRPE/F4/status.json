@@ -1,0 +1,28 @@
+{
+ "test_id": "FRPE/F4",
+ "status": "INCONCLUSIVE",
+ "hypothesis": "Adversary information matrix: theorem claimed for oblivious/query-adaptive only; value-adaptive reported as a stress test.",
+ "seeds": 20,
+ "total_runs": 1200,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/F4/aggregate_results.json",
+  "results/FRPE/F4/config.json",
+  "results/FRPE/F4/progress.txt",
+  "results/FRPE/F4/raw_results.csv",
+  "results/FRPE/F4/test_report.md"
+ ],
+ "limitations": [
+  "Finite arms, d = 1 unless stated; T <= 1000; sigma = 0.25, ||f||_k = 1.5.",
+  "RGP-PE uses upstream practical defaults (beta = 4, b = 0.1, psi = 0.5) with C = count: its theory is for ADD."
+ ],
+ "next_jobs_allowed": [
+  "see reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md"
+ ],
+ "commit": "fc71c3842dadd1a20894615492617bc5673decc7",
+ "timestamp_utc": "2026-12-15T14:16:42.217608+00:00",
+ "model": "FREQ (primary: query-adaptive plateau-target), see config",
+ "primary_metric": "cumulative regret; paired ratio vs FC[0]; clean ratio vs best clean",
+ "pass_rule": "descriptive (no gate)",
+ "label": "EXPLORATORY (screening)"
+}

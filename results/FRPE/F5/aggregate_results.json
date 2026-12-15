@@ -1,0 +1,101 @@
+{
+ "label": "EXPLORATORY (screening)",
+ "runs": 1080,
+ "failures": 0,
+ "frpe_vs_fc0_corrupted": [
+  {
+   "kernel": "matern32",
+   "C": 4,
+   "r": 0.5,
+   "ratio": 2.3509302633061715,
+   "lo": 2.0015894782403127,
+   "hi": 2.742868566477173
+  },
+  {
+   "kernel": "matern32",
+   "C": 4,
+   "r": 10000.0,
+   "ratio": 4.700537330927816,
+   "lo": 3.8281928041714357,
+   "hi": 5.61026986191512
+  },
+  {
+   "kernel": "rbf",
+   "C": 4,
+   "r": 0.5,
+   "ratio": 2.257057427525526,
+   "lo": 1.8197080397203733,
+   "hi": 2.9119231980480778
+  },
+  {
+   "kernel": "rbf",
+   "C": 4,
+   "r": 10000.0,
+   "ratio": 7.289376359338633,
+   "lo": 6.130033948407486,
+   "hi": 8.699004023351385
+  }
+ ],
+ "frpe_beats_fc0_cells": 0,
+ "corrupted_cells": 4,
+ "clean_ratio_max": 6.335350801331982,
+ "clean_ratio_min": 3.9260128393843683,
+ "frpe_diag": [
+  {
+   "policy": "FRPE-abl[equal avg]",
+   "coverage": 0.6666666666666666,
+   "opt_retained": 0.6666666666666666,
+   "final_active": 40.28333333333333,
+   "last_nmin": 32.69166666666667,
+   "last_width": 40.279753067155106
+  },
+  {
+   "policy": "FRPE-abl[no P-IMQ]",
+   "coverage": 0.6666666666666666,
+   "opt_retained": 0.6666666666666666,
+   "final_active": 40.28333333333333,
+   "last_nmin": 32.69166666666667,
+   "last_width": 40.279753067155106
+  },
+  {
+   "policy": "FRPE-abl[no rare switch]",
+   "coverage": 1.0,
+   "opt_retained": 1.0,
+   "final_active": 57.35,
+   "last_nmin": 1.9583333333333333,
+   "last_width": 60.048816611709405
+  },
+  {
+   "policy": "FRPE-abl[no repeat]",
+   "coverage": 1.0,
+   "opt_retained": 1.0,
+   "final_active": 57.35,
+   "last_nmin": 1.3166666666666667,
+   "last_width": 73.60601121798479
+  },
+  {
+   "policy": "FRPE-abl[practical,no P-IMQ]",
+   "coverage": 0.3333333333333333,
+   "opt_retained": 0.6666666666666666,
+   "final_active": 22.283333333333335,
+   "last_nmin": 67.575,
+   "last_width": 5.035115733172889
+  },
+  {
+   "policy": "FRPE[C,KNOWN-CAP]",
+   "coverage": 1.0,
+   "opt_retained": 1.0,
+   "final_active": 59.425,
+   "last_nmin": 1.675,
+   "last_width": 63.69688233426188
+  },
+  {
+   "policy": "FRPE[C,practical]",
+   "coverage": 0.6666666666666666,
+   "opt_retained": 1.0,
+   "final_active": 39.125,
+   "last_nmin": 8.783333333333333,
+   "last_width": 7.485045615957597
+  }
+ ]
+}
