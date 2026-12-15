@@ -1,0 +1,23 @@
+{
+ "label": "EXPLORATORY (screening)",
+ "runs": 1440,
+ "failures": 0,
+ "frpe_diag": [
+  {
+   "policy": "FRPE[budget-free]",
+   "coverage": 0.6361111111111111,
+   "opt_retained": 1.0,
+   "final_active": 43.583333333333336,
+   "last_nmin": 6.266666666666667,
+   "last_width": 9.165334258046528
+  },
+  {
+   "policy": "FRPE[cap=0]",
+   "coverage": 0.6361111111111111,
+   "opt_retained": 1.0,
+   "final_active": 43.583333333333336,
+   "last_nmin": 6.266666666666667,
+   "last_width": 9.165334258046528
+  }
+ ]
+}

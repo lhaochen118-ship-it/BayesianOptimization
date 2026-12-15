@@ -12,7 +12,82 @@ Labels used:
 - **KNOWN-CAP**: FRPE is given C_cap = C_true, which is the theorem's assumption.
 - **EXPLORATORY**: not covered by a theorem.
 
-<!-- RESULTS_SECTION -->
+## Gate decisions and results (G0–G10)
+
+All numbers come from `results/FRPE/<test>/`, each with `config.json`, `raw_results.csv`, `status.json`,
+`test_report.md` and figures. The theorems are **SELF_AUDITED_ONLY**.
+
+### Scoreboard
+
+| Test | Status | Key evidence |
+|---|---|---|
+| S0 upstream equivalence | PASS | mean diff 3.4e-13, variance diff 4.6e-15 vs EZZERG/RCGP @68bd978 |
+| S1 A1/A2 envelopes | PASS | closed form dominates a 2e5-point grid on [1e-12c, 1e12c] |
+| S2 Replication-Dilution | PASS | 49,770 cases, 0 violations, 6,400 all-corrupted; max ratio 0.70 |
+| S3 precision aggregation | PASS | grouped = individual posterior to ≤ 1e-9 |
+| S4 clean coverage | PASS | 0/60 misses; max ratio/β = 0.50 |
+| S5 in-plateau dilution | PASS | normalised bias slope −0.5 in n (= C/√n envelope) |
+| S6 far outliers | PASS | slope ≈ −0.58…−0.60; no numerical failures up to 1e8·L |
+| S7 rare-switching invariants | PASS | n_min, determinant-switch and active-set invariants; plan independent of rewards |
+| S8 logger leakage | PASS | replay bit-identical; logger unreachable |
+| F0 harness | PASS | 600 runs |
+| **F1 main screen r = 0.5** | **FAIL** | 18,000 runs. FRPE[C,KNOWN-CAP] mean regret over all cells: C=0 157.6, C=8 185.0. FC[0]: 27.6 and 72.8. Clean ratio ≫ 1.15 |
+| **F2 r ∈ {0.1, 0.9}** | **FAIL** | 4,800 runs; same pattern |
+| F3 magnitude stress (r = 1.1…1e8) | PASS (finite, no failures) | FRPE stays finite but is **worse than FC[0]** at every magnitude. FC[0] neutralises huge outliers (e.g. K=64 rbf r=1e4: FC[0] 27, GP-UCB 503) |
+| F4 adversary information | INCONCLUSIVE (descriptive) | FRPE is insensitive to adversary type (215.4 vs 215.6), as the predeclared plan predicts. Still worse than FC[0] |
+| F5 ablations | INCONCLUSIVE (descriptive) | **Mechanisms behave as designed, inside an algorithm that loses:** (a) removing P-IMQ = equal averaging = base at r = 0.5 (in-plateau weights are flat), but at r = 1e4 regret goes 215 → 392; (b) removing repeats or rare switching: 197 → 332 |
+| F6 dimension / horizon | INCONCLUSIVE (descriptive) | d = 6, T = 1000: FRPE[C,practical] 326 vs FC[0] 343 (only near-tie); elsewhere FC[0] better. RGP-PE worst at d = 2 (730) |
+| F7 budget-free cap | PASS (**trivially**) | cap = 0 at T ∈ {512, 2048}, so only C = 0 cells are covered; coverage there = 1.0. **Uncovered cells (C_true > cap) lose coverage: 0.43–0.48**, so the in-plateau adversary does break the confidence set once the Δ term is missing (the theory predicts this; it is not a theorem violation) |
+| F8 FREQ lower bound | PASS | count ≤ C always; first-C actions identical across instances; max_j regret ≥ CΔ/2 in every cell (1,440 runs) |
+| F9 runtime | PASS | no failures as K grows |
+| F10 long horizon (extra) | see below | diagnostic only |
+
+**Coverage under KNOWN-CAP is 1.0 in every F1 cell.** The theorem's confidence statement is not contradicted
+anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
+- the theory width β_h + Δ_h ≈ 9–30;
+- n_min ≤ ~6;
+- so few arms are eliminated (final active ≈ 44 of K in F7), and FRPE plays near-uniformly over a large set.
+- The ORACLE variants of FC / A2 collapse the same way once C ≥ 1: their Ψ(C) inflation gives regret ≈ 220.
+
+### Gate decisions
+
+| Gate | Decision | Reason |
+|---|---|---|
+| G0 repo / spec audit | PASS | handoff_v3 copied; upstream pinned |
+| G1 prior art | PASS (bounded) | `FRPE_PRIOR_ART.md`; no "first" claim |
+| G2 P0–P1 | PASS | proofs + S1, S2 |
+| G3 P2–P3 | PASS (self-audited) | proofs + S4–S6 |
+| G4 T1 known cap | PASS (self-audited); **constants vacuous for T ≲ 10⁸** | FRPE_THEORY |
+| G5 smoke S0–S8 | PASS | 9/9 |
+| G6 finite screen (empirical gate) | **FAIL** | F1, F2 fail the frozen rule; stop rule "dominated by FC[0] and RGP-PE in every intended regime" is met against FC[0]. FRPE ≈ RGP-PE (both phase-elimination methods lose at short T) |
+| G7 continuous (Wave 3) | **NOT RUN** | gated on G6 |
+| G8 budget-free (Wave 5) | PASS as a statement; vacuous | cap = 0 for T ≤ 10⁴ |
+| G9 lower bound | PASS (two-point Ω(C·B)); γ-dependent version open | T3 + F8 |
+| G10 confirmation (Wave 4), multi-cap T4, MABO M1–M5 | **NOT RUN** | gated on G6 (spec stop rules) |
+
+### Count (all executed tests)
+
+- **PASS: 15**: S0–S8, F0, F3, F7 (trivial), F8, F9; plus theory gates G2, G3, G4 counted separately.
+- **FAIL: 2**: F1, F2, the main empirical gate.
+- **INCONCLUSIVE: 3**: F4, F5, F6 (descriptive).
+- **NOT RUN: 3 groups**: Wave 3, Wave 4, M1–M5.
+
+### Interpretation (what was learned)
+
+1. **Positive.** The ingredients are sound:
+   - exact P-IMQ equivalence;
+   - Replication-Dilution with zero violations;
+   - P-IMQ removes huge outliers (FC[0] and F5);
+   - repeats and rare switching each matter inside the FRPE design (F5);
+   - KNOWN-CAP coverage holds everywhere.
+2. **Negative.** At T ≤ 2048 the theory-constant phased elimination is far too conservative. FC[0] (RCGP-UCB
+   with T_c = 0) dominates in **every** regime tested, including in-plateau. Its in-plateau corruption damage is
+   modest (27.6 → 72.8 at C = 8).
+3. **Negative.** The improved Cγ rate (T1) is an asymptotic statement only; it cannot be observed at
+   feasible T with these constants.
+4. Whether FRPE wins at long horizons is the F10 question.
+<!-- F10_SECTION -->
+
 
 ## Pseudocode-to-code mapping (spec 03 §5)
 

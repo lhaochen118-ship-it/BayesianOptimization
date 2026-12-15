@@ -1,0 +1,18 @@
+{
+ "test": "F7",
+ "sigma": 0.25,
+ "delta": 0.1,
+ "Bk": 1.5,
+ "n_jobs": 1440,
+ "grid_example": [
+  "FRPE[budget-free]",
+  "64",
+  "1",
+  "rbf",
+  "512",
+  "0",
+  "0.5",
+  "plateau_target",
+  "0"
+ ]
+}

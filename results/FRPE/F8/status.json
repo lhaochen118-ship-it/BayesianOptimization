@@ -1,0 +1,27 @@
+{
+ "test_id": "FRPE/F8",
+ "status": "PASS",
+ "hypothesis": "FREQ count lower bound: a count-C, in-plateau, non-anticipating adversary makes the first C rounds uninformative, so max_j E R_T >= C Delta / 2 for every algorithm; realised count <= C; KL accounting KL(P_0||P_j) = Delta^2/(2 sigma^2) E_0[(N_j - C)_+].",
+ "seeds": 20,
+ "total_runs": 1440,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/F8/aggregate_results.json",
+  "results/FRPE/F8/config.json",
+  "results/FRPE/F8/raw_results.csv",
+  "results/FRPE/F8/test_report.md"
+ ],
+ "limitations": [
+  "Two-instance (Le Cam) version only; no kernel-dependent (gamma) factor in the lower bound.",
+  "Identity of first-C actions is checked for deterministic policies with common noise streams."
+ ],
+ "next_jobs_allowed": [
+  "T3 sharpening: a gamma-dependent FREQ lower bound (bump packing, M instances)"
+ ],
+ "commit": "d187bc48229050d23eb8b208ffcc4bc83755e351",
+ "timestamp_utc": "2026-12-15T14:17:30.035883+00:00",
+ "model": "FREQ (REP-valued, counted as FREQ rounds)",
+ "primary_metric": "realised count; first-C-round identity across instances; max_j regret vs C Delta/2",
+ "pass_rule": "count <= C always; identical first-C actions; bound respected in every cell",
+ "label": "EXPLORATORY (screening)"
+}
