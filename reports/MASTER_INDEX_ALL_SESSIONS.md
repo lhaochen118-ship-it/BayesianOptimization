@@ -25,7 +25,7 @@ The owner writes in Vietnamese; the requests below are paraphrased and translate
 | 4 | Workshop note from the negative results; all results on the repo; a handoff another chat can evaluate | Done (phase 1) | `reports/WORKSHOP_NOTE_NEGATIVE_RESULTS.md`, `reports/RESEARCH_LOG_AND_HANDOFF.md` |
 | 5 | Run **all** test cases in `BO_NeurIPS_Research_Execution_Spec_v1.zip`, with exact and optimal code | **Done: 28/28 tests, 63,214 runs, 0 failed** | `handoff_v2/`, `results/A0–A9, B0–B9, C0–C7`, `reports/SPEC_V2_FINAL_REPORT.md` |
 | 6 | Workshop note from the spec-v2 results | Done | `reports/WORKSHOP_NOTE_SPEC_V2.md` |
-| 7 | "Re-run GPTQ-1% Qwen in fp32 and two 4-bit passes" | **Not run.** No GPTQ / Qwen code, config, baseline or prior run exists in this repository or this chat. A Qwen-named Kaggle kernel on one account belongs to another project and was not touched. Needs the project repo or notebook, model id, the meaning of "1%", and the baseline | §5 below |
+| 7 | "Re-run GPTQ-1% Qwen in fp32 and two 4-bit passes" | **Dropped by the owner on 2026-12-15 ("Bỏ qua GPTQ"); not run.** No GPTQ / Qwen code, config, baseline or prior run exists in this repository or this chat. A Qwen-named Kaggle kernel on one account belongs to another project and was not touched. Needs the project repo or notebook, model id, the meaning of "1%", and the baseline | §5 below |
 | 8 | Put all results on the repo (hypotheses, reasoning, directions, next work, findings, experiments) for another chat to evaluate | Done: this index, both handoffs, both workshop notes, all raw results | this file |
 
 ---
