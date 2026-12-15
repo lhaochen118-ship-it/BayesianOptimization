@@ -22,8 +22,8 @@
  "next_jobs_allowed": [
   "A3-A9"
  ],
- "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
- "timestamp_utc": "2026-12-14T15:24:39.012817+00:00",
+ "commit": "b8c9224c6f9895a7bf317b08167e437c1ce029df",
+ "timestamp_utc": "2026-12-15T12:31:38.640576+00:00",
  "model": "FREQ",
  "primary_metric": "band coverage and cumulative regret",
  "pass_rule": "PASS iff (i) A2[0] == GP-UCB[beta'(delta/3)] trajectories in clean all-in-plateau runs; (ii) A2[oracle] band coverage >= 90% of runs per T_c; (iii) clean ratio A2/GP-UCB CI upper <= 1.10.",

@@ -23,8 +23,8 @@
  "next_jobs_allowed": [
   "B5-B9"
  ],
- "commit": "0214fff6e2ab21d8c2b196967948c535dec55175",
- "timestamp_utc": "2026-12-14T15:35:18.822551+00:00",
+ "commit": "b8c9224c6f9895a7bf317b08167e437c1ce029df",
+ "timestamp_utc": "2026-12-15T12:31:58.651668+00:00",
  "model": "FREQ/CLEAN",
  "primary_metric": "cumulative regret on clean f (paired); max one-step |Delta log-odds|; final true-prior weight",
  "pass_rule": "B1-B4 rule (spec B.8): PASS iff (i) the bounded-score/log-odds lemma passes exact numerical checks in every step of every DPD run (|Delta log-odds| <= eta*D_alpha + 1e-9); (ii) clean regret not materially degraded: clean paired ratio DPD-HP-RCGP-TS(0.1)/HP-GP-TS has 95% CI upper <= 1.10; (iii) max one-step |Delta log-odds| of DPD runs does not grow with A/sigma.  Main-branch signal (reported, needs a theorem for branch PASS): DPD-HP-RCGP-TS beats BOTH HP-GP-TS and the best fixed RCGP-TS in hindsight with paired CIs excluding 1 in the corrupted cells.",

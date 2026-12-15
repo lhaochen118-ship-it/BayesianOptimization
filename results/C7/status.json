@@ -22,8 +22,8 @@
  "next_jobs_allowed": [
   "-"
  ],
- "commit": "67cb6bb5ba0509c8be4909c1df315634f49ce84f",
- "timestamp_utc": "2026-12-15T12:16:05.124383+00:00",
+ "commit": "b8c9224c6f9895a7bf317b08167e437c1ce029df",
+ "timestamp_utc": "2026-12-15T12:32:21.713583+00:00",
  "model": "REP (replacement by f_0 + eps)",
  "primary_metric": "paired mean shift_N/used and dR/used vs C3 GP-UCB on identical streams",
  "pass_rule": "PASS iff for d=2 (both modes) gibbs_rcgp8 or gibbs_rcgp32 has paired mean shift_N/used below GP-UCB's (C3) with bootstrap CI of the difference excluding 0 AND clean cumulative regret ratio vs GP-UCB CI upper <= 1.25; FAIL iff both Gibbs variants have larger shift_N/used (CI excluding 0) in both modes; else INCONCLUSIVE.",

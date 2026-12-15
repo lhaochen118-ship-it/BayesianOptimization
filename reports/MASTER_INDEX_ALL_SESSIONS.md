@@ -27,6 +27,7 @@ The owner writes in Vietnamese; the requests below are paraphrased and translate
 | 6 | Workshop note from the spec-v2 results | Done | `reports/WORKSHOP_NOTE_SPEC_V2.md` |
 | 7 | "Re-run GPTQ-1% Qwen in fp32 and two 4-bit passes" | **Dropped by the owner on 2026-12-15 ("Bỏ qua GPTQ"); not run.** No GPTQ / Qwen code, config, baseline or prior run exists in this repository or this chat. A Qwen-named Kaggle kernel on one account belongs to another project and was not touched. Needs the project repo or notebook, model id, the meaning of "1%", and the baseline | §5 below |
 | 8 | Put all results on the repo (hypotheses, reasoning, directions, next work, findings, experiments) for another chat to evaluate | Done: this index, both handoffs, both workshop notes, all raw results | this file |
+| 9 | Merge the two workshop notes into one complete paper | Done: 8 figures; the 4 missing phase-1 figures drawn from raw data; source notes kept, marked superseded | `reports/WORKSHOP_PAPER_MERGED.md`, `reports/paper_figures/`, `experiments/paper_figures.py` |
 
 ---
 
@@ -74,8 +75,8 @@ Totals: phase 1 has 33,380 runs and spec v2 has 63,214 runs, with 0 failed runs 
 
 ## 4. Combined recommended next steps (ranked)
 
-1. **Write up.** Merge the two workshop notes into one 4–6 page negative-results paper: "What does not buy
-   robustness in corrupted BO: the robust surrogate does the work". Before submitting:
+1. **Write up.** The merged draft exists (`reports/WORKSHOP_PAPER_MERGED.md`); finish its §13 checklist. Its title is "The Robust Surrogate Does the Work".
+   Before submitting:
    - complete the literature search;
    - get an independent audit of three results: the C0 sharp TV lemma, the C1 counterexample, and the A T^{3/4}
      Ψ-penalty.
@@ -136,6 +137,7 @@ Totals: phase 1 has 33,380 runs and spec v2 has 63,214 runs, with 0 failed runs 
 | `reports/FINAL_RESEARCH_REPORT.md`, `EXPERIMENTAL_SUMMARY.md`, `MATHEMATICAL_VERIFICATION.md`, `PAPER_RECOMMENDATION.md`, `PRIOR_ART_NOTES.md`, `WORKSHOP_NOTE_NEGATIVE_RESULTS.md` | Phase-1 reports |
 | `reports/SPEC_V2_RESEARCH_LOG_AND_HANDOFF.md` | Spec-v2 handoff |
 | `reports/SPEC_V2_FINAL_REPORT.md` | Spec-v2 decision matrix |
+| `reports/WORKSHOP_PAPER_MERGED.md`, `reports/paper_figures/` | Merged workshop paper (supersedes both workshop notes) |
 | `reports/WORKSHOP_NOTE_SPEC_V2.md` | Spec-v2 workshop note |
 | `reports/{A,B,C}_wave0/` | Spec-v2 Wave-0 theory reports |
 | `results/<TEST>/` | Per-test config, raw rows, aggregate, report, status, figures |

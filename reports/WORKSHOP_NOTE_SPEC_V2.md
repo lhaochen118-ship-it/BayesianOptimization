@@ -1,5 +1,8 @@
 # The Robust Surrogate Does the Work: Negative Results for Budget-Free Layering, Robust Prior Selection and Gibbs Trajectory Stability in Corrupted GP Bandits
 
+> **Superseded** by the merged paper `reports/WORKSHOP_PAPER_MERGED.md` (2026-12-15). Kept as a source note.
+
+
 *Workshop note (mostly negative results). Draft v1, 2026-12-15. Spec: `handoff_v2/` (Research Execution Spec v1).
 Every number below can be traced to `results/<TEST>/` (raw_results.csv, aggregate_results.json, test_report.md) in
 this repository, branch `claude/dazzling-hawking-e8usvk`.*

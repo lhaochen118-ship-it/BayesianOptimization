@@ -23,8 +23,8 @@
  "next_jobs_allowed": [
   "A1-A9 (all run)"
  ],
- "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
- "timestamp_utc": "2026-12-14T15:24:37.367150+00:00",
+ "commit": "b8c9224c6f9895a7bf317b08167e437c1ce029df",
+ "timestamp_utc": "2026-12-15T12:31:37.151919+00:00",
  "model": "ADD",
  "primary_metric": "robust-layer confidence coverage and x* retention (fraction of runs); cumulative regret",
  "pass_rule": "PASS iff (i) FS-Alg3 constructor takes no C (static); (ii) nesting+monotonicity hold at every round of every intersect-mode run; (iii) for C_add>0 the robust layers (2^l >= C) keep f inside their running bands in >= 90% of runs (1-delta); (iv) x* retained by robust layers in >= 90% of runs; (v) corruption seen by the first robust layer <= 3 + B0 ln(4(1+log2 T)/delta) in >= 90% of runs.  FAIL if (ii) fails or (iii)/(iv) < 90%.",

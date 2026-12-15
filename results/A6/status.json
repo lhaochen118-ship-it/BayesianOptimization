@@ -22,8 +22,8 @@
  "next_jobs_allowed": [
   "A7-A9"
  ],
- "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
- "timestamp_utc": "2026-12-14T15:24:47.941451+00:00",
+ "commit": "b8c9224c6f9895a7bf317b08167e437c1ce029df",
+ "timestamp_utc": "2026-12-15T12:31:46.294406+00:00",
  "model": "FREQ",
  "primary_metric": "E_conf coverage on the uncorrupted subsequence; robust-layer coverage; regret",
  "pass_rule": "PASS iff for oblivious and query-adaptive adversaries the uncorrupted-subsequence E_conf event and the MS-FRCGP robust-layer bands hold in >= 90% of runs (report value-adaptive separately).",

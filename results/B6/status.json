@@ -23,8 +23,8 @@
  "next_jobs_allowed": [
   "B9"
  ],
- "commit": "0214fff6e2ab21d8c2b196967948c535dec55175",
- "timestamp_utc": "2026-12-14T15:35:24.830861+00:00",
+ "commit": "b8c9224c6f9895a7bf317b08167e437c1ce029df",
+ "timestamp_utc": "2026-12-15T12:32:09.978210+00:00",
  "model": "CLEAN/FREQ",
  "primary_metric": "cumulative regret (clean f), paired",
  "pass_rule": "PASS iff results complete; comparator = best fixed prior in hindsight (descriptive).",

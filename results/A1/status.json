@@ -22,8 +22,8 @@
  "next_jobs_allowed": [
   "A3-A9"
  ],
- "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
- "timestamp_utc": "2026-12-14T15:24:38.538423+00:00",
+ "commit": "b8c9224c6f9895a7bf317b08167e437c1ce029df",
+ "timestamp_utc": "2026-12-15T12:31:38.066427+00:00",
  "model": "FREQ",
  "primary_metric": "band coverage (all rounds, all arms) and cumulative regret",
  "pass_rule": "PASS iff (i) FC[0] and GP-UCB[beta'(delta/3)] produce identical trajectories in every clean run whose observations all lie in the plateau; (ii) FC[oracle] band covers f at every round in >= 90% of runs for every T_c; (iii) clean paired ratio FC[oracle,T_c=0]/GP-UCB has 95% CI upper end <= 1.10.",

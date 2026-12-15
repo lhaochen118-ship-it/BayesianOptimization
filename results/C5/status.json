@@ -22,8 +22,8 @@
   "C6",
   "C7"
  ],
- "commit": "39499720dec26b24f698d25f4b51ef05cd69e7a0",
- "timestamp_utc": "2026-12-14T15:42:14.502588+00:00",
+ "commit": "b8c9224c6f9895a7bf317b08167e437c1ce029df",
+ "timestamp_utc": "2026-12-15T12:32:19.749444+00:00",
  "model": "REP (rep_in_support), C = 4",
  "primary_metric": "slope of |dR| vs T",
  "pass_rule": "PASS iff for every policy the log-log slope of mean dR vs T is estimated with a bootstrap CI (descriptive) AND the Gibbs-RCGP(8) or (32) slope CI upper < the GP-UCB[d/3] slope CI lower in at least one d; FAIL iff Gibbs-RCGP slope CI lower > GP-UCB slope CI upper for both d; else INCONCLUSIVE.",

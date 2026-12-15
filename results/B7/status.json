@@ -23,8 +23,8 @@
  "next_jobs_allowed": [
   "B9"
  ],
- "commit": "0214fff6e2ab21d8c2b196967948c535dec55175",
- "timestamp_utc": "2026-12-14T15:35:25.206304+00:00",
+ "commit": "b8c9224c6f9895a7bf317b08167e437c1ce029df",
+ "timestamp_utc": "2026-12-15T12:32:10.410304+00:00",
  "model": "FREQ",
  "primary_metric": "cumulative regret (clean f), paired",
  "pass_rule": "PASS iff DPD (0.1 or 0.3) beats the log score with paired CI excluding 1 at A/sigma=1e4.",

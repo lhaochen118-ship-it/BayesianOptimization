@@ -1,5 +1,8 @@
 # What Does Not Buy Robustness in Bayesian Optimisation: Influence Certificates and Fisher Trust Regions Under Adversarial Corruption
 
+> **Superseded** by the merged paper `reports/WORKSHOP_PAPER_MERGED.md` (2026-12-15). Kept as a source note.
+
+
 *Workshop note (negative results). Draft v1, 2026-12-14. Every number is traceable to `results/<TEST>/` in this repository.*
 
 ---

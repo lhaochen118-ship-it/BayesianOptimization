@@ -21,8 +21,8 @@
  "next_jobs_allowed": [
   "C7"
  ],
- "commit": "861943e0a97a5503f31226775f339b26bb1f4887",
- "timestamp_utc": "2026-12-14T15:41:16.099977+00:00",
+ "commit": "b8c9224c6f9895a7bf317b08167e437c1ce029df",
+ "timestamp_utc": "2026-12-15T12:32:20.661808+00:00",
  "model": "REP, C = 4",
  "primary_metric": "paired corrupted/clean regret vs eps",
  "pass_rule": "PASS iff some eps > 0 reduces corrupted regret vs eps=0 (paired CI excluding 0) with a clean regret increase of at most 10% (paired ratio CI upper <= 1.10) for Gibbs-RCGP; FAIL iff every eps > 0 increases both clean and corrupted regret (CI lower > 0); else INCONCLUSIVE.",

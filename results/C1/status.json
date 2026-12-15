@@ -21,8 +21,8 @@
  "next_jobs_allowed": [
   "C3-C7"
  ],
- "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
- "timestamp_utc": "2026-12-14T15:32:28.150969+00:00",
+ "commit": "b8c9224c6f9895a7bf317b08167e437c1ce029df",
+ "timestamp_utc": "2026-12-15T12:32:13.100636+00:00",
  "model": "CLEAN history + one FREQ corruption",
  "primary_metric": "||Da||_inf, TV(pi, pi'), Lambda",
  "pass_rule": "(post hoc, derived from spec C.7) PASS iff in every case |Da| <= Lambda (magnitude-free FC-RCGP bound), TV <= min(1, eta||Da||) and TV <= magnitude-free bound.",

@@ -23,8 +23,8 @@
  "next_jobs_allowed": [
   "A5-A9"
  ],
- "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
- "timestamp_utc": "2026-12-14T15:24:39.534804+00:00",
+ "commit": "b8c9224c6f9895a7bf317b08167e437c1ce029df",
+ "timestamp_utc": "2026-12-15T12:31:39.231697+00:00",
  "model": "FREQ",
  "primary_metric": "invariant pass rates",
  "pass_rule": "PASS iff for intersect-mode runs nesting+monotonicity hold at every round, replay is bit-identical, and x* is never removed from robust layers in clean runs (and in >= 90% of corrupted runs).",

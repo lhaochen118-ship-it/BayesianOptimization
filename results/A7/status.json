@@ -23,8 +23,8 @@
  "next_jobs_allowed": [
   "A8-A9"
  ],
- "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
- "timestamp_utc": "2026-12-14T15:25:21.398411+00:00",
+ "commit": "b8c9224c6f9895a7bf317b08167e437c1ce029df",
+ "timestamp_utc": "2026-12-15T12:31:53.433561+00:00",
  "model": "FREQ",
  "primary_metric": "log-log slope of mean cumulative regret in T (clean) per method",
  "pass_rule": "PASS iff the clean regret slope of MS-FRCGP is <= GP-UCB slope + 0.1 in every d and the clean ratio MS-FRCGP/GP-UCB at T=512 has CI upper <= 1.5.  (Wave-0 prediction: FAIL.)",

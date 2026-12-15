@@ -28,6 +28,20 @@ def _style(ax):
     ax.tick_params(colors=INK2, labelsize=8)
 
 
+def _plain_log(ax, axis, ticks=None):
+    """Log axis with plain-number labels: major ticks at `ticks` (or a 1-2-5 grid), no minor labels."""
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter
+    a = ax.xaxis if axis == "x" else ax.yaxis
+    lo, hi = ax.get_xlim() if axis == "x" else ax.get_ylim()
+    if ticks is None:
+        ticks = [m * 10.0 ** e for e in range(-6, 9) for m in (1, 2, 5)]
+    t = [v for v in ticks if lo <= v <= hi]
+    if len(t) > 7:
+        t = [v for v in t if f"{v:g}"[0] in "15"]
+    a.set_major_locator(FixedLocator(t)); a.set_minor_formatter(NullFormatter())
+    a.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+
+
 def dot_ci(path, panels, xlabel, title, logx=False):
     """panels: list of (panel_title, [(label, values array)]).  One dot (mean) + 95% bootstrap CI per label."""
     n = len(panels)
@@ -44,10 +58,10 @@ def dot_ci(path, panels, xlabel, title, logx=False):
         ax.set_yticks(range(len(items))); ax.set_yticklabels([i[0] for i in items], fontsize=7.5, color=INK)
         ax.invert_yaxis(); ax.set_title(pt, fontsize=9, color=INK); ax.set_xlabel(xlabel, fontsize=8, color=INK2)
         if logx:
-            ax.set_xscale("log")
+            ax.set_xscale("log"); _plain_log(ax, "x")
         _style(ax)
     fig.suptitle(title, fontsize=10, color=INK); fig.tight_layout()
-    fig.savefig(path, dpi=130); plt.close(fig)
+    fig.savefig(path, dpi=130, bbox_inches="tight"); plt.close(fig)
 
 
 def lines(path, panels, xlabel, ylabel, title, logx=False, logy=False):
@@ -61,14 +75,15 @@ def lines(path, panels, xlabel, ylabel, title, logx=False, logy=False):
             ax.plot(x, y, color=c, lw=2, marker="o", ms=4, mec="white", mew=1, label=lab)
         ax.set_title(pt, fontsize=9, color=INK); ax.set_xlabel(xlabel, fontsize=8, color=INK2)
         ax.set_ylabel(ylabel, fontsize=8, color=INK2)
+        xs = sorted({float(v) for (_, (x, *_r)) in ser.items() for v in np.atleast_1d(x)})
         if logx:
-            ax.set_xscale("log")
+            ax.set_xscale("log"); _plain_log(ax, "x", xs if len(xs) <= 8 else None)
         if logy:
-            ax.set_yscale("log")
+            ax.set_yscale("log"); _plain_log(ax, "y")
         ax.grid(color=GRID, lw=0.8); _style(ax)
     axes[0][-1].legend(fontsize=7, frameon=False, loc="upper left", bbox_to_anchor=(1.02, 1.0))
     fig.suptitle(title, fontsize=10, color=INK); fig.tight_layout()
-    fig.savefig(path, dpi=130); plt.close(fig)
+    fig.savefig(path, dpi=130, bbox_inches="tight"); plt.close(fig)
 
 
 def paired(df, key_cols, a_sel, b_sel, metric="cum_regret", by="seed"):

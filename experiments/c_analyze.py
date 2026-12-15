@@ -144,6 +144,9 @@ def decomposition_rows(d, keys):
     return rows
 
 
+MODE_SHORT = {"query_adaptive": "query-adaptive", "query_value_adaptive": "value-adaptive"}
+
+
 def c3():
     t = "C3"
     if not merge_shards(t) and not os.path.exists(os.path.join(R, t, "raw_results.csv")):
@@ -167,7 +170,7 @@ def c3():
         for r in rows:
             if r["d"] == dim and r["policy"] == "gp_ucb":
                 g = gp[(gp.d == dim) & (gp.beta == r["beta"]) & (gp['T'] == r["T"]) & (gp["mode"] == r["mode"]) & (gp.used > 0)]
-                items.append((f"b={r['beta']} T={r['T']} {r['mode'][:13]}", (g.shift_N / g.used).values))
+                items.append((f"β={r['beta']}  T={r['T']}  {MODE_SHORT.get(r['mode'], r['mode'])}", (g.shift_N / g.used).values))
         panels.append((f"GP-UCB, d = {dim}", items))
     dot_ci(os.path.join(R, t, "figures", "shift_per_corruption.png"), panels, "trajectory-shift term shift_N / used",
            "C3: paired counterfactual decomposition (REP)")

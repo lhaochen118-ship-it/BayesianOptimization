@@ -23,8 +23,8 @@
  "next_jobs_allowed": [
   "A6-A9"
  ],
- "commit": "ad33fd2bd15f4de651d439cf528e73f3f8d7b909",
- "timestamp_utc": "2026-12-14T15:25:13.767330+00:00",
+ "commit": "b8c9224c6f9895a7bf317b08167e437c1ce029df",
+ "timestamp_utc": "2026-12-15T12:31:43.200180+00:00",
  "model": "FREQ",
  "primary_metric": "cumulative regret vs A/sigma (paired)",
  "pass_rule": "PASS iff (i) zero numerical/policy failures (incl. A/sigma up to 1e15 limit test); (ii) for every T_c, the paired ratio MS-FRCGP(A=1e4)/MS-FRCGP(A=10) has CI upper <= 1.10; (iii) MS-FRCGP is competitive with known-T_c FC: paired ratio vs FC[oracle] CI upper <= 1.10.",
