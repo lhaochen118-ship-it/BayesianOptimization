@@ -4,7 +4,7 @@ Information separation
 * A policy is constructed from PUBLIC configuration only and interacts through `select(t) -> arm` and
   `observe(arm, y)`.  It never receives the environment, the objective, the noise, corruption masks or budgets.
 * The environment keeps clean values, noise and corruption metadata in a `Logger` object that is never handed to
-  the policy.  `tests/test_freq_env.py` checks (i) that no Logger/FiniteEnv is reachable from a policy's object
+  the policy.  `tests/test_finite_engine.py` (test_no_logger_reachable_from_policy, test_replay_and_metadata_scramble_invariance) checks (i) that no Logger/FiniteEnv is reachable from a policy's object
   graph and (ii) that scrambling logger metadata does not change any trajectory (replay invariance).
 
 Random streams (separate, seed-derived, common across policies for paired comparisons)

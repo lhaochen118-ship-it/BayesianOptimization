@@ -2,9 +2,13 @@ BayesianOptimization research programme: JARBO / MABO / FRG-BO
 ===============================================================
 
 Spec v2 (handoff_v2/: branches A budget-free RCGP-BO, B robust prior selection, C trajectory-stable BO)
-  Start here: reports/SPEC_V2_FINAL_REPORT.md
+  Start here: reports/SPEC_V2_RESEARCH_LOG_AND_HANDOFF.md  (full handoff: hypotheses, reasoning, findings,
+              bugs, deviations, open questions, next steps, reviewer checklist)
+  Decision matrix: reports/SPEC_V2_FINAL_REPORT.md
+  Workshop note:   reports/WORKSHOP_NOTE_SPEC_V2.md  ("the robust surrogate does the work")
   Wave-0 reports: reports/A_wave0/, reports/B_wave0/, reports/C_wave0/   (all INCONCLUSIVE)
   Per-test artifacts: results/A0..A9, B0..B9, C0..C7 (config, raw, aggregate, status, test_report, figures)
+  Status (2026-12-15): all 28 tests complete (63,214 runs, 0 failed); A7 FAIL, C3 FAIL, C4-C7 INCONCLUSIVE, rest PASS
   Decisions: A STOP (FC[0] dominates layered methods), B STOP as stated, C STOP for the Gibbs method
 
 Phase 1 (JARBO / MABO / FRG-BO)

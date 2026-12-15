@@ -14,6 +14,8 @@
 
 **Branch:** `claude/dazzling-hawking-e8usvk` (the default branch is untouched).
 
+**Spec v2 (branches A/B/C, run after this phase):** see `reports/SPEC_V2_RESEARCH_LOG_AND_HANDOFF.md`.
+
 **Companion documents (read in this order after this one):**
 1. `reports/FINAL_RESEARCH_REPORT.md`: decision matrix and per-test findings.
 2. `reports/EXPERIMENTAL_SUMMARY.md`: all tables, CIs, runtimes and reproduction commands.

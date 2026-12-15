@@ -1,6 +1,7 @@
 # Research Execution Spec v1 (handoff_v2) — final report: branches A, B, C
 
 Date: 2026-12-14. Branch: `claude/dazzling-hawking-e8usvk`. Spec copy: `handoff_v2/`.
+Companion documents: `reports/SPEC_V2_RESEARCH_LOG_AND_HANDOFF.md` (full handoff) and `reports/WORKSHOP_NOTE_SPEC_V2.md` (draft workshop note).
 
 **Global label.** All three Wave-0 gates are **INCONCLUSIVE**: no theorem closed. Every Wave-1+ test (A0–A9,
 B0–B9, C1–C7) was run at the owner's explicit request and is labelled
