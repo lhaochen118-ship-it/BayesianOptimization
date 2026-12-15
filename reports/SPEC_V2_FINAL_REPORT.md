@@ -18,6 +18,8 @@ frozen in each test's config before it ran, with three disclosed exceptions (C1/
 | B: robust prior selection | INCONCLUSIVE: Lemmas B-S / B-L proved (constant D_α = c_min/α ≤ 2S_α); the regret theorem fails at the properness step after a corruption | B0–B9 PASS (test-level) | regret theorem **and** beats both robust fixed-prior and clean prior-selection baselines | **STOP as stated**: never beats the best fixed RCGP-TS in hindsight (1.1–1.76×); the gain over HP-GP-TS comes from the RCGP surrogate (B8), and clipped-log ≥ DPD (B7) |
 | C: trajectory-stable BO | INCONCLUSIVE: TV lemma proved (sharp osc/4); **spec Theorem C1 false** (counterexample); corrected coupling bound vacuous for constant η | C0–C2 PASS; **C3 FAIL** (shift sign not reproducible at T = 512); C4–C7 INCONCLUSIVE | derived bound predicts sensitivity **and** Gibbs policy improves the trade-off without a large clean penalty | **STOP for the Gibbs method**: randomisation lowers sensitivity only by paying clean regret (C4–C6) |
 
+> **Theory follow-up (2026-12-15).** FC[0]'s dominance is empirical. In the worst case FC[0] is not robust: three in-plateau corruptions give linear regret. See `reports/RCGP_TC0_ROBUSTNESS_THEORY.md`.
+
 ## 2. Branch A — findings
 
 Reports: `reports/A_wave0/A_WAVE0_REPORT.md` and `results/A*/test_report.md`.

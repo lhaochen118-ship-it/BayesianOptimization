@@ -1,0 +1,29 @@
+{
+ "lockout_first_failing_T": {
+  "n=1,with_B": "10^136.0",
+  "n=1,B=0": "10^1.0",
+  "n=2,B=0": "10^14.5",
+  "n=3,B=0": "holds for all T up to 10^149.5 (float64 limit)"
+ },
+ "tc0_slack_K2": {
+  "1000": {
+   "sqrt_beta_prime_T": 6.067545701955136,
+   "lemma1_width_without_corruption_term": 5.869856145742761,
+   "slack": 0.19768955621237438,
+   "note": "log det A_T <= 2 log(1 + (T/2)/sigma^2), balanced split"
+  },
+  "10000": {
+   "sqrt_beta_prime_T": 6.78420601229727,
+   "lemma1_width_without_corruption_term": 6.331934545256884,
+   "slack": 0.45227146704038645,
+   "note": "log det A_T <= 2 log(1 + (T/2)/sigma^2), balanced split"
+  }
+ },
+ "K64_T1000": {
+  "gamma_T_upper": 40.25467596063875,
+  "Z": 37.77610522838866,
+  "B_k_taken_as_B": 3.8884651123603584,
+  "thmA_width_C1": 50.89032354074659,
+  "rcgp_psi_width_Tc1": 1136.486011517635
+ }
+}

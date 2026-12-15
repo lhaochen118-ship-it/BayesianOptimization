@@ -4,7 +4,8 @@ Date: 2026-12-15. Owner request: "Chứng minh RCGP-UCB với T_c=0 bền vững
 
 Status: self-audited derivation, not peer-reviewed. Every number below is reproduced by
 `experiments/rcgp_tc0_theory_check.py`, which writes `results/TC0_THEORY/` (900 bandit runs and 270 coverage runs,
-0 failures, about 3 minutes on 4 CPUs).
+all completed without exceptions, about 3 minutes on 4 CPUs; `extras.json` takes seconds). §8 lists every
+correction made to this document after the first push.
 
 ## 0. Bottom line
 
@@ -12,9 +13,11 @@ Status: self-audited derivation, not peer-reviewed. Every number below is reprod
    - Setting: two arms, κ = 1, σ = 0.25, δ = 0.1, f = (1, 0.5).
    - FC-RCGP-UCB with T_c := 0 (the A-branch winner "FC[0]") is locked out of the optimal arm by in-plateau
      corruptions, which the P-IMQ weight cannot see.
-   - n = 2 corruptions lock it out for every horizon checked analytically, T = 10² to 10¹². This holds without
-     using B; with the theory's B one corruption is enough.
-   - Asymptotically, n ≥ 3 corruptions lock it out for every T.
+   - Without using B: n = 2 corruptions lock it out for T = 10² to about 10¹⁴ (the condition first fails at
+     T ≈ 10^14.5); n = 3 lock it out for every T (proved below for these constants; checked up to 10^149.5).
+   - With the theory's B = 2.86, one corruption locks it out for every T < 10¹³⁶.
+   - For fewer corruptions than this, the lock-out is not permanent: arm a is retried once w_t σ_a exceeds |μ_a|.
+     Regret is then about Δ times that unlock time, which is sublinear asymptotically but astronomically delayed.
    - Regret is then ≥ Δ(T − n): linear, with probability ≥ 1 − δ.
    - The numerical runs confirm this exactly: regret 499.5 at T = 1000 and 4999.5 at T = 10⁴, in every seed. The
      optimal arm is pulled once.
@@ -23,7 +26,9 @@ Status: self-audited derivation, not peer-reviewed. Every number below is reprod
    C ≥ T_c.**
    - Width: w_t = B_k + √(log det A_t + 2 log(1/δ)) + Z·C, where Z = (L + B + c + σ²/c)/σ.
    - Bound: R_T ≤ 2w_T √(2κTγ_T / log(1 + κ/σ²)) + 2B_k√κ·C, with probability ≥ 1 − 2δ.
-   - This is sublinear iff C = o(√(T/γ_T)), versus T_c = o(T^{1/4}) for RCGP-UCB's Ψ width.
+   - This is sublinear iff C = o(√(T/γ_T)) up to log factors. For comparison, the RCGP-UCB paper states a
+     tolerance of O(T^{1/4}) corruptions for its Ψ width (Ezzerg et al. 2026, as stated there; not re-derived
+     here).
    - In the counterexample this policy (PF-RCGP-UCB[C = n]) gets:
      - regret 46 / 127 at T = 1000 for n = 1 / 3;
      - regret 81 / 370 at T = 10⁴;
@@ -66,7 +71,8 @@ Theorem A with Proposition C states exactly what is true.
 ## 2. Theorem B: T_c := 0 is not robust (counterexample)
 
 **Setup.**
-- K = 2 independent arms (k = κI), f = (f_a, f_b) with f_a > f_b ≥ 0, Δ = f_a − f_b.
+- K = 2 independent arms (k = κI), f = (f_a, f_b) with f_a > f_b ≥ 0, Δ = f_a − f_b. (The same proof works for K
+  independent arms with some suboptimal f_b ≥ 0: replace ℓ_t by √(2 log(Kπ²t²/(6δ))), which √β′_t still dominates.)
 - Any index policy x_t = argmax μ_{t−1} + w_t σ_{t−1}, where w_t is nondecreasing and satisfies w_t ≥ ℓ_t :=
   √(2 log(π² t² / (6δ))).
 - The RCGP-UCB theory width with T_c := 0 is w_t = √β′_t = √(2 log(K t² π² / (2δ))) ≥ ℓ_t.
@@ -95,12 +101,19 @@ then with probability ≥ 1 − δ arm a is pulled at most n times, and R_T ≥ 
    regret is ≥ Δ(T − n). ∎
 
 **When (★) holds.** Here L ≥ N_T = σ√(2 log(3T/δ)) (RCGPTheory uses δ/3) and w_T² = 2 log(K T² π² / (2δ)).
-- Squaring (★) and keeping the leading log T terms gives n² > 2(n + σ²/κ). That is, n ≥ 3 whenever σ²/κ < 1.5,
-  **for every T**, even with B = 0.
-- With the actual constants, n = 2 already satisfies (★) without B for T = 10² to 10¹²
-  (`results/TC0_THEORY/lockout_condition.csv`).
-- With the theory's B = gp_sup_bound = 2.86, n = 1 suffices on the whole grid. For example, at T = 1000:
-  L = 4.00, w_T = 6.07, max UCB_a = −2.29 < 0.
+- **General σ, large T.** Squaring (★) and keeping the leading log T terms gives n² > 2(n + σ²/κ). So n ≥ 3
+  suffices for all sufficiently large T whenever σ²/κ < 1.5, even with B = 0. This is an asymptotic statement only.
+- **Every T, for the constants used here** (κ = 1, σ = 0.25, δ = 0.1, K = 2, B = 0, n = 3). Divide (★)² by σ²:
+  - left side 9·2 log(30T) = 18 log T + 61.2;
+  - right side (3 + σ²)·2 log(98.7 T²) = 12.25 log T + 28.1.
+  - The left side is larger for every T ≥ 1, so three in-plateau corruptions give linear regret at every horizon.
+- **n = 2 without B** satisfies (★) for T = 10² to 10¹² (`results/TC0_THEORY/lockout_condition.csv`). It first fails
+  at T ≈ 10^14.5 (`extras.json`); asymptotically n² − 2n − 2σ² = −0.125 < 0.
+- **n = 1 with the theory's B = gp_sup_bound = 2.86** holds up to T ≈ 10¹³⁶. Without B it fails already at T = 10.
+  Example at T = 1000: L = 4.00, w_T = 6.07, max UCB_a = −2.29 < 0.
+- When (★) fails, the lock-out ends at the first t with w_t σ_a > |μ_a| − (UCB_b slack). Arm a is then retried, and
+  if the adversary has no corruptions left it recovers. The regret is then about Δ times the unlock time. That is
+  sublinear in T, but the unlock time is exponential in (L/σ)².
 
 **Numerical confirmation** (30 seeds each; `results/TC0_THEORY/lockout_summary.csv`):
 
@@ -190,8 +203,9 @@ and z_j ≤ Z := (L + B + c + σ²/c)/σ for every corrupted observation, whatev
   - It is sublinear iff C = o(√(T/γ_T)).
   - RCGP-UCB's width (√β′ + C_w√T_c)·Ψ(T_c) grows like T_c^{3/2}.
 - *Numbers.*
-  - K = 64, σ = 0.25, T = 1000 (theory constants): Z ≈ 37.8. The Theorem A width at C = 1 is ≈ 44, versus 1136 for
-    RCGP-UCB's Ψ width (`constants.json`).
+  - K = 64 (RBF, lengthscale 0.2), σ = 0.25, T = 1000, theory constants: Z ≈ 37.8. Take B_k := B = 3.89 and
+    γ_T ≤ 40.3 (greedy upper bound). The Theorem A width at C = 1 is then ≈ 50.9, versus 1136 for RCGP-UCB's Ψ
+    width (`extras.json`, `constants.json`).
   - K = 2, same σ and T: Z ≈ 22.6, versus 956 for the Ψ width.
 - *Price.* C must be known, as in RCGP-UCB with an oracle T_c. The Ψ-free result does **not** make T_c := 0 safe.
 - *Novelty caveat.*
@@ -207,8 +221,17 @@ and z_j ≤ Z := (L + B + c + σ²/c)/σ for every corrupted observation, whatev
 Apply Lemma 1 to a policy with width w_t^0 = B_k + √(log det A_t + 2 log(1/δ)) + s_t, where s_t ≥ 0 is any slack.
 The "T_c := 0" rule is the case where s_t is whatever room the schedule happens to leave.
 
-**Claim.** If the realised corruptions satisfy Σ_{j∈𝒞_t} z_j ≤ s_t for all t, then the Theorem A bound holds with
-Z·C replaced by s_T, and without the +2B_k√κ·C term, since every round is covered.
+**Claim.** If the realised corruptions satisfy Σ_{j∈𝒞_t} z_j ≤ s_t for all t, then with probability ≥ 1 − 2δ
+
+  R_T ≤ 2 w_T^0 √( 2κ T γ_T / log(1 + κ/σ²) ) + 2 B_k √κ · T_c.
+
+The algorithm needs no knowledge of T_c. The last term remains, because the elliptical-potential step covers clean
+rounds only, and it is linear in the realised count.
+
+**How much slack T_c := 0 actually has.** In the K = 2 example, the theory width √β′_T exceeds the Lemma 1 width
+without a corruption term by only s_T ≈ 0.20 at T = 1000 and ≈ 0.45 at T = 10⁴ (`extras.json`). So the theory
+schedule tolerates a total effective influence Σz_j of well under one σ-unit. That is fine for far outliers, but a
+single in-plateau corruption (z ≈ 20) or a corruption at e ≈ c (z ≈ 9) already exceeds it.
 
 Since z_j ≤ √κ(L + B + e_j + σ²/c)/(σ²(1 + e_j²/c²)) ≈ √κc²/(σ²e_j) for e_j ≫ c:
 
@@ -216,7 +239,7 @@ Since z_j ≤ √κ(L + B + e_j + σ²/c)/(σ²(1 + e_j²/c²)) ≈ √κc²/(σ
   Σ_j √κc²/(σ²e_j) ≲ s. For example, C corruptions each with e ≥ C√κc²/(σ²s).
   - The coverage runs show Σz ≈ 0 for e = 10⁶, consistent with A5: FC[0] has regret ≈ 22–25 up to A/σ = 10¹⁵.
 - **Not robust:** in-plateau corruptions (z_j = (L + B)/σ, Theorem B), and corruptions just past the plateau
-  (e ≈ c: z_j ≈ 8.6 per corruption in the coverage runs).
+  (e ≈ c: z_j ≈ 8.6–9.4 per corruption in the coverage runs).
   - An adversary that knows L simply stays inside the plateau.
 
 This is the precise version of the empirical statement "FC[0] dominates in A". It dominates because the A
@@ -253,3 +276,39 @@ adversaries mostly used magnitudes ≫ L, where z_j → 0.
    corruption. Is Z·C·√(Tγ) improvable to an additive C-term (as elimination-style corrupted-bandit analyses achieve for magnitude budgets; exact reference to verify)?
 3. **Unknown C.** Combine Theorem A with a doubling or "C-agnostic" wrapper. This is the honest form of what
    "T_c := 0 is robust" was hoping for.
+
+## 8. Corrections log and reasoning history (kept for the reviewer)
+
+**Corrections made to this document after the first push (commit e24cdae).** These were found by a full re-audit:
+
+1. The Theorem A width at K = 64 was given as "≈ 44". That was a hand estimate that was never computed. The computed
+   value is ≈ 50.9 (now in `extras.json`).
+2. Proposition C wrongly dropped the +2B_k√κ·T_c term. Corrupted rounds are not covered by the elliptical-potential
+   step, so the term stays.
+3. "n ≥ 3 for every T" was stated for general σ, but it is only asymptotic in general. It is now proved for every T
+   only for the constants used (explicit inequality in §2).
+4. Missing information was added:
+   - the horizons where the lock-out condition fails (n = 1 with B: 10¹³⁶; n = 2 without B: 10^14.5);
+   - the fact that sub-threshold lock-outs are temporary;
+   - the slack of the T_c := 0 width.
+5. "Sublinear iff C = o(√(T/γ))" was compared with "T^{1/4} for RCGP-UCB" as if both were derived here. The T^{1/4}
+   figure is the paper's own claim and is now attributed to the paper.
+6. "0 failures" was reworded: the script does not count failures; it raises on any exception.
+
+**Corrections made before the first push.** None of these affected any number in the pushed version:
+
+- Seeds were built with Python `hash(kind)`, which is randomised per process. This was replaced by a fixed index
+  before any result was produced.
+- A citation "Bogunovic et al. 2022 (elimination)" could not be verified. It was replaced by "exact reference to
+  verify".
+- GP-UCB's lock-out had been labelled "empirical only". It is covered by the proof, since its width satisfies
+  w_t ≥ ℓ_t.
+
+**Reasoning history.**
+- The first derivation (before writing anything) claimed that a *single* in-plateau corruption gives linear regret
+  for every T.
+- That holds only up to T ≈ 10¹³⁶ with B = 2.86, and fails at once with B = 0. The asymptotic analysis of (★) shows
+  that a constant n ≥ 3 is what is needed. The statement was corrected accordingly.
+- The value-adaptive adversary (one that sees ε_t) was considered and excluded. The decision of whether to corrupt
+  would depend on ε_t, so η_s would no longer be conditionally mean-zero, and the self-normalised step would fail.
+- No claim is made for it.

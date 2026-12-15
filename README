@@ -4,16 +4,20 @@ BayesianOptimization research programme: JARBO / MABO / FRG-BO
 MASTER INDEX (whole chat, both phases, request log, cross-phase findings, next steps):
   reports/MASTER_INDEX_ALL_SESSIONS.md
 WORKSHOP PAPER (merged, both phases, 8 figures): reports/WORKSHOP_PAPER_MERGED.md
+THEORY (request "prove RCGP-UCB with T_c=0 is robust"): reports/RCGP_TC0_ROBUSTNESS_THEORY.md
+  Result: false in the worst case (3 in-plateau corruptions -> linear regret); proved instead a Psi-free
+  known-count bound and far-outlier-only robustness. Checks: experiments/rcgp_tc0_theory_check.py, results/TC0_THEORY/
 
 Spec v2 (handoff_v2/: branches A budget-free RCGP-BO, B robust prior selection, C trajectory-stable BO)
   Start here: reports/SPEC_V2_RESEARCH_LOG_AND_HANDOFF.md  (full handoff: hypotheses, reasoning, findings,
               bugs, deviations, open questions, next steps, reviewer checklist)
   Decision matrix: reports/SPEC_V2_FINAL_REPORT.md
-  Workshop note:   reports/WORKSHOP_NOTE_SPEC_V2.md  ("the robust surrogate does the work")
+  Workshop note:   reports/WORKSHOP_NOTE_SPEC_V2.md  (superseded by reports/WORKSHOP_PAPER_MERGED.md)
   Wave-0 reports: reports/A_wave0/, reports/B_wave0/, reports/C_wave0/   (all INCONCLUSIVE)
   Per-test artifacts: results/A0..A9, B0..B9, C0..C7 (config, raw, aggregate, status, test_report, figures)
   Status (2026-12-15): all 28 tests complete (63,214 runs, 0 failed); A7 FAIL, C3 FAIL, C4-C7 INCONCLUSIVE, rest PASS
-  Decisions: A STOP (FC[0] dominates layered methods), B STOP as stated, C STOP for the Gibbs method
+  Decisions: A STOP (FC[0] dominates layered methods empirically; not worst-case robust, see THEORY above),
+             B STOP as stated, C STOP for the Gibbs method
 
 Phase 1 (JARBO / MABO / FRG-BO)
 Start here: reports/RESEARCH_LOG_AND_HANDOFF.md
@@ -29,7 +33,7 @@ Reports (reports/)
   EXPERIMENTAL_SUMMARY.md            tables, CIs, runtimes, reproduction commands
   MATHEMATICAL_VERIFICATION.md       proofs, derived lemmas, counterexamples, open claims
   PAPER_RECOMMENDATION.md            publication options and readiness
-  WORKSHOP_NOTE_NEGATIVE_RESULTS.md  draft workshop note from the negative results
+  WORKSHOP_NOTE_NEGATIVE_RESULTS.md  draft workshop note (superseded by WORKSHOP_PAPER_MERGED.md)
   PRIOR_ART_NOTES.md                 verified papers and leads
 
 Per-test artifacts: results/<TEST>/  (J0 J1 J2 J2R J3 J4R J5 F1 F2 F3 F3R M1 M2 M3 M3C M4)

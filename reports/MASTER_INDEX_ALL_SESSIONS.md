@@ -28,7 +28,7 @@ The owner writes in Vietnamese; the requests below are paraphrased and translate
 | 7 | "Re-run GPTQ-1% Qwen in fp32 and two 4-bit passes" | **Dropped by the owner on 2026-12-15 ("Bỏ qua GPTQ"); not run.** No GPTQ / Qwen code, config, baseline or prior run exists in this repository or this chat. A Qwen-named Kaggle kernel on one account belongs to another project and was not touched. Needs the project repo or notebook, model id, the meaning of "1%", and the baseline | §5 below |
 | 8 | Put all results on the repo (hypotheses, reasoning, directions, next work, findings, experiments) for another chat to evaluate | Done: this index, both handoffs, both workshop notes, all raw results | this file |
 | 9 | Merge the two workshop notes into one complete paper | Done: 8 figures; the 4 missing phase-1 figures drawn from raw data; source notes kept, marked superseded | `reports/WORKSHOP_PAPER_MERGED.md`, `reports/paper_figures/`, `experiments/paper_figures.py` |
-| 10 | "Prove RCGP-UCB with T_c = 0 is robust" | **Claim false in the worst case** (Theorem B: 2 in-plateau corruptions, or 3 asymptotically, give linear regret, confirmed in 30/30 seeds). Proved instead: a Ψ-free, magnitude-free known-count bound (Theorem A, linear in C) and robustness of T_c := 0 to far-outlier corruptions only (Proposition C) | `reports/RCGP_TC0_ROBUSTNESS_THEORY.md`, `results/TC0_THEORY/`, `experiments/rcgp_tc0_theory_check.py` |
+| 10 | "Prove RCGP-UCB with T_c = 0 is robust" | **Not provable: the claim is false in the worst case.** Theorem B (proved): with K = 2, σ = 0.25, three in-plateau corruptions give regret ≥ Δ(T − 3) for every T; two suffice up to T ≈ 10^14.5; one suffices up to 10¹³⁶ with the theory's B. Confirmed in 30/30 seeds (regret 499.5 / 4999.5 at T = 10³ / 10⁴). Proved instead: Lemma 1 (magnitude-free confidence), Theorem A (Ψ-free known-count bound, linear in C; known C needed), and Proposition C (T_c := 0 is robust only to far-outlier corruptions; its slack is ≈ 0.2–0.45 σ-units). After a re-audit, six corrections were made to the first pushed version (theory report §8) | `reports/RCGP_TC0_ROBUSTNESS_THEORY.md`, `results/TC0_THEORY/`, `experiments/rcgp_tc0_theory_check.py` |
 
 ---
 
@@ -54,6 +54,10 @@ Totals: phase 1 has 33,380 runs and spec v2 has 63,214 runs, with 0 failed runs 
    - Spec v2: layering (A), DPD prior weights (B) and Gibbs randomisation (C) add nothing measurable over the RCGP
      posterior with T_c := 0.
    - Five different wrappers around RCGP have now failed.
+   - **Caveat (theory, request 10).** "FC[0] dominates" is an empirical statement about the adversaries tested,
+     which mostly corrupted far outside the plateau. In the worst case FC[0] is *not* robust: three in-plateau
+     corruptions give linear regret (`reports/RCGP_TC0_ROBUSTNESS_THEORY.md`, Theorem B). FC[0] is provably robust
+     only to far-outlier corruptions (Proposition C).
 2. **The phase-1 amplification claim N6 ("GP-UCB loses ≈ 3.3 informative observations per corruption") does not
    survive spec-v2 C3.**
    - With explicit CRN seeds and T up to 512, GP-UCB's extra loss has no reproducible sign for a query-adaptive
@@ -69,6 +73,9 @@ Totals: phase 1 has 33,380 runs and spec v2 has 63,214 runs, with 0 failed runs 
 4. **Unsolved in both phases: corruptions inside the RCGP plateau (|c| ≤ L_T ≈ 5σ).**
    - They cost every method ≈ 25 regret each (A5).
    - They are invisible to any data-only detector (A3; phase-1 J3/J4 found detection easy only at large magnitudes).
+   - The theory now says why (request 10):
+     - inside the plateau RCGP = GP, so each corruption contributes the full z = (L + B)/σ to the confidence error;
+     - with T_c := 0 a constant number of them locks out the optimum (Theorem B).
    - Upstream RCGP's Forrester configuration flags ≈ 46% of clean points (phase-1 N3). The practical plateau's
      false positives at A = 10⁴σ (A3: up to 124 per run) are the same phenomenon from the other side.
 
@@ -81,9 +88,15 @@ Totals: phase 1 has 33,380 runs and spec v2 has 63,214 runs, with 0 failed runs 
    - complete the literature search;
    - get an independent audit of three results: the C0 sharp TV lemma, the C1 counterexample, and the A T^{3/4}
      Ψ-penalty.
-2. **Main theory target.** Find a regret bound for **FC-RCGP-UCB with T_c := 0** against an unknown FREQ adversary,
-   with a width that charges only **in-plateau** corruptions. The idea is to use the actual weight w(y) ≈ 0 for
-   out-of-plateau values instead of the supremum C_1 in RCGP Lemma 3. This explains A, B8, C7 and phase-1 J5 at once.
+2. **Main theory target. Partly done (request 10).**
+   - The "charge only in-plateau corruptions" bound now exists:
+     - Lemma 1 / Proposition C: each corruption costs z_j, which → 0 far outside the plateau;
+     - Theorem A: Ψ-free, but needs a known count C.
+   - The same work proved that T_c := 0 itself is **not** worst-case robust (Theorem B).
+   - Open:
+     - an unknown-C version of Theorem A (doubling, or elimination with fast/slow instances);
+     - a data-driven plateau that makes in-plateau corruptions costly to the adversary;
+     - an independent audit of Lemma 1 and Theorem B.
 3. **Lower bound for in-plateau corruptions.** Reuse the phase-1 M1 bump packing with |c| ≤ L_T to get the
    matching hardness, i.e. the minimax cost per in-plateau corruption.
 4. **Narrow empirical question (cheap).** Why does GP-TS amplify corruption and UCB not?
@@ -107,7 +120,7 @@ Totals: phase 1 has 33,380 runs and spec v2 has 63,214 runs, with 0 failed runs 
 |---|---|---|
 | GPTQ-1% Qwen, fp32 + 2× 4-bit | **Dropped by the owner (2026-12-15).** Not part of this repository or chat. No code, baseline or result to "re-run". Fabricating it is forbidden by the protocol | Project repo or notebook, model id, the definition of "1%", and the baseline numbers |
 | Full citation search (both phases) | No citation index available in the session | A literature pass before any novelty claim |
-| Independent proof audit | No second reviewer available | A human or separate-session audit of C0, the C1 counterexample, A1′, and lemmas B-S / B-L |
+| Independent proof audit | No second reviewer available | A human or separate-session audit of C0, the C1 counterexample, A1′, lemmas B-S / B-L, and (request 10) Lemma 1, Theorem A and Theorem B of `RCGP_TC0_ROBUSTNESS_THEORY.md` |
 | A2-RCGP sensitivity bound (C) | The adaptive centre couples the weights; not derived | Theory work |
 | FRG-BO F4, JARBO J6 | Gates blocked in phase 1 | Only with a new idea |
 
@@ -119,7 +132,11 @@ Totals: phase 1 has 33,380 runs and spec v2 has 63,214 runs, with 0 failed runs 
    - Phase-1 handoff §9.
    - Spec-v2 handoff §13.
 2. Is the theory target in §4.2 novel and tractable? What is the closest existing result on RCGP-UCB with unknown
-   T_c?
+   T_c? Specifically:
+   - Is Theorem A (`reports/RCGP_TC0_ROBUSTNESS_THEORY.md`) more than Bogunovic, Krause & Scarlett 2020 with a
+     count instead of a magnitude budget?
+   - Do Lemma 1 step 3 (self-normalised bound with adversary-chosen weights, η = 0 on corrupted rounds) and the
+     Theorem B lock-out proof survive an audit?
 3. Should C3 be judged per-T instead of pooled? The d = 2, T = 256 value-adaptive cell is 13.25 [8.65, 18.3]. Does
    that change the N6 verdict for value-adaptive adversaries?
 4. Where should the merged negative-results note be submitted, and which figures does it need? Candidates:
@@ -141,9 +158,33 @@ Totals: phase 1 has 33,380 runs and spec v2 has 63,214 runs, with 0 failed runs 
 | `reports/WORKSHOP_PAPER_MERGED.md`, `reports/paper_figures/` | Merged workshop paper (supersedes both workshop notes) |
 | `reports/WORKSHOP_NOTE_SPEC_V2.md` | Spec-v2 workshop note |
 | `reports/{A,B,C}_wave0/` | Spec-v2 Wave-0 theory reports |
+| `reports/RCGP_TC0_ROBUSTNESS_THEORY.md` | Request 10: Theorem B (T_c := 0 not robust), Lemma 1, Theorem A, Proposition C, corrections log |
+| `results/TC0_THEORY/`, `experiments/rcgp_tc0_theory_check.py` | Numerical checks for that report: 900 bandit runs, 270 coverage runs, `extras.json`. These are not counted in the 96,594 test runs |
 | `results/<TEST>/` | Per-test config, raw rows, aggregate, report, status, figures |
 | `src/bo_research/` | All method and engine code |
 | `experiments/` | Drivers and analysis scripts |
 | `jobs/kaggle/` | Kaggle job templates and the spec-v2 job scripts |
 | `tools/kaggle_ops.py` | Kaggle launcher and watchdog |
 | `tests/` | Unit tests (10 pass) |
+
+---
+
+## 8. Completeness audit (2026-12-15, after request 10)
+
+The owner asked for a check that nothing is missing. This was done systematically rather than by re-reading.
+
+| Check | Result |
+|---|---|
+| Run counts recomputed from every `results/*/status.json` | Spec v2: A 15,064 + B 16,310 + C 31,840 = 63,214. Phase 1: 33,380. Total 96,594. 0 failed. All match the reports |
+| Every backticked path in `reports/*.md`, `README` and `results/*/test_report.md` | All exist. The only exceptions are paths relative to `src/bo_research/`, upstream-repo paths quoted in J0, the branch name, and the intentional mention of the removed `tests/test_freq_env.py` |
+| Re-running `experiments/rcgp_tc0_theory_check.py` | All 7 output files identical byte for byte |
+| `pytest tests/test_finite_engine.py` | 10 passed |
+| Theory report re-audited line by line against the CSVs | Six errors found and fixed (§8 of that report). One unchecked number was replaced by a computed one |
+| Propagation of the request-10 result | Added to: README, this index (§1 row 10, §3, §4, §5, §6, §7), spec-v2 handoff (§8 item 15, §11 Q1, §12, §14 and the reproduce block), spec-v2 final report, and the merged paper (§9 lesson 1, §10) |
+| Secrets | `git grep` for Kaggle tokens finds nothing. Credentials exist only outside the repository |
+
+**Known remaining weak points.** These are not errors, but the evaluator should know them:
+
+- All proofs (C0, C1, A1′, B-S / B-L, Lemma 1, Theorem A, Theorem B) are self-audited only.
+- Novelty has not been checked against the 2021–2026 literature.
+- The merged paper has three references marked "[exact title to verify]".

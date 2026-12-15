@@ -438,6 +438,13 @@ Three lessons recur.
    T_c := 0 has no budget term and no corrupted-case guarantee, yet it dominates every wrapper we built. A regret
    analysis that uses the posterior's actual down-weighting of out-of-plateau values — instead of the worst-case
    constant inside Ψ(T_c) — would explain branches A, B and C and the J5 results at once.
+   - *Follow-up (2026-12-15, `RCGP_TC0_ROBUSTNESS_THEORY.md`).* That analysis now exists, and it cuts both ways:
+     - Proposition C: T_c := 0 is provably robust to corruptions far outside the plateau, each costing
+       ≈ √κc²/(σ²e) → 0.
+     - Theorem B: it is **not** worst-case robust. Three in-plateau corruptions lock UCB out of the optimum, giving
+       linear regret at every T (K = 2, σ = 0.25; 30/30 seeds).
+     - Theorem A: a Ψ-free known-count width repairs this, but it needs the count.
+     - So "dominates" is a statement about the adversaries we tested, not a guarantee.
 2. **Corruption inside the plateau is the real hard case.**
    - Values with |c| ≲ L_T ≈ 5σ are not down-weighted, and cost every method ≈ 25 regret each (A5).
    - They are invisible to plateau counts (A3), and no robust variant helps there (B3).
@@ -451,7 +458,7 @@ Three lessons recur.
 
 - **Objectives.** Synthetic only. Finite arms have K ≤ 128; continuous problems are low-dimensional (d ≤ 10 for J5,
   ≤ 20 for F2). T ≤ 1024.
-- **Theory.** No independent audit of the proofs; self-audit only.
+- **Theory.** No independent audit of the proofs; self-audit only. The FC[0] (T_c := 0) results are empirical. In the worst case FC[0] has linear regret under three in-plateau corruptions (`RCGP_TC0_ROBUSTNESS_THEORY.md`, Theorem B).
 - **Literature.** Neither phase completed a full citation search. We make no novelty claim beyond the experiments
   reported here.
 - **Phase-1 scope.**

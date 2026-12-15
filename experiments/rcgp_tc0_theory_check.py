@@ -8,7 +8,11 @@ Part 1 (Theorem B, counterexample): K=2 independent arms (kappa=1), sigma=0.25, 
 Part 2 (Lemma 1, coverage): RBF kernel, K=64 arms in [0,1], f in the RKHS with known ||f||_k; corruptions of
   three kinds (in-plateau, e ~ c, e ~ 1e6).  Checks max_x |mu_t(x) - f(x)| / sigma_t(x) <= B_k +
   sqrt(log det A_t + 2 log(1/delta)) + sum_j z_j  (and <= ... + Z C_t) at every t.
-Usage: python experiments/rcgp_tc0_theory_check.py [nproc]  ->  results/TC0_THEORY/
+Part 3 (extras, fast): first horizon T at which the lock-out condition fails (n=1 with B, n=1,2,3 without B),
+  the slack of the T_c := 0 theory width over the Lemma-1 width in the K=2 example, and the Theorem-A width at
+  K=64 (gamma_T from the greedy upper bound).
+Usage: python experiments/rcgp_tc0_theory_check.py [nproc]  ->  results/TC0_THEORY/   (parts 1-3)
+       python experiments/rcgp_tc0_theory_check.py extras  ->  results/TC0_THEORY/extras.json  (part 3 only)
 """
 from __future__ import annotations
 
@@ -168,8 +172,45 @@ def run_coverage(args):
             "steps_violating_Z_bound": int(viol_Z), "noise_event": bool(np.max(np.abs(noise)) <= N)}
 
 
+def extras():
+    from bo_research.core.finite_gp import gamma_greedy_upper
+    out = {"lockout_first_failing_T": {}}
+    for n, use_b in [(1, True), (1, False), (2, False), (3, False)]:
+        first = None
+        for e in np.arange(1.0, 150.0, 0.5):        # t^2 overflows float64 near 1e154
+            th = RCGPTheory(2, 1.0, SIGMA, 10**e, DELTA)
+            L = th.L_fc if use_b else th.N
+            if not L * n > math.sqrt(float(th.beta_prime(10**e))) * SIGMA * math.sqrt(n + SIGMA**2):
+                first = float(e)
+                break
+        out["lockout_first_failing_T"][f"n={n},{'with_B' if use_b else 'B=0'}"] = (
+            f"10^{first}" if first is not None else "holds for all T up to 10^149.5 (float64 limit)")
+    out["tc0_slack_K2"] = {}
+    for T in (1000, 10000):
+        th = RCGPTheory(2, 1.0, SIGMA, T, DELTA)
+        need = float(np.linalg.norm(F2)) + math.sqrt(2 * math.log1p((T / 2) / SIGMA**2) + 2 * math.log(1 / DELTA))
+        sb = math.sqrt(float(th.beta_prime(T)))
+        out["tc0_slack_K2"][T] = {"sqrt_beta_prime_T": sb, "lemma1_width_without_corruption_term": need,
+                                  "slack": sb - need, "note": "log det A_T <= 2 log(1 + (T/2)/sigma^2), balanced split"}
+    X = np.linspace(0, 1, 64)[:, None]
+    Km = kernel(X, X, "rbf", 0.2, 1.0)
+    g = float(gamma_greedy_upper(Km, 1000, SIGMA**2)[-1])
+    th = RCGPTheory(64, 1.0, SIGMA, 1000, DELTA)
+    Z = z_bound(th.L_fc, th.B, th.c, SIGMA)
+    out["K64_T1000"] = {"gamma_T_upper": g, "Z": Z, "B_k_taken_as_B": th.B,
+                        "thmA_width_C1": th.B + math.sqrt(2 * g + 2 * math.log(1 / DELTA)) + Z,
+                        "rcgp_psi_width_Tc1": float(th.fc_width(1000, 1))}
+    with open(os.path.join(OUT, "extras.json"), "w") as fh:
+        json.dump(out, fh, indent=1)
+    return out
+
+
 if __name__ == "__main__":
     import pandas as pd
+    if len(sys.argv) > 1 and sys.argv[1] == "extras":
+        os.makedirs(OUT, exist_ok=True)
+        print(json.dumps(extras(), indent=1))
+        sys.exit(0)
     nproc = int(sys.argv[1]) if len(sys.argv) > 1 else 4
     os.makedirs(OUT, exist_ok=True)
     t0 = time.time()
@@ -202,4 +243,5 @@ if __name__ == "__main__":
               "Z_K64_T1000_B=gp_sup": z_bound(th64.L_fc, th64.B, th64.c, SIGMA)}
     with open(os.path.join(OUT, "constants.json"), "w") as fh:
         json.dump(consts, fh, indent=1, default=float)
+    extras()
     print(json.dumps({"lockout_runs": len(d1), "coverage_runs": len(d2), "elapsed_s": round(time.time() - t0)}))

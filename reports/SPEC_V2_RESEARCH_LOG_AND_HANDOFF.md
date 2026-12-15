@@ -486,6 +486,10 @@ All were found by self-checks before results were reported. No reported number d
 13. **Stale docstring.** `freq_env.py` referenced a non-existent `tests/test_freq_env.py`; it now names the real
     tests.
 14. **Junk lines.** Stray lines were removed from `b_experiments.py` and the C6 items list.
+15. **Theory follow-up (request "prove T_c := 0 robust").** A re-audit of the first pushed theory report found six
+    errors: a hand-estimated width (44 instead of 50.9), a dropped +2B_k√κ·T_c term in Proposition C, an
+    over-general "for every T", missing unlock horizons, a misattributed T^{1/4}, and a "0 failures" wording. All are
+    fixed and logged in `reports/RCGP_TC0_ROBUSTNESS_THEORY.md` §8.
 
 ---
 
@@ -530,6 +534,11 @@ All were found by self-checks before results were reported. No reported number d
 
 1. **Why is FC-RCGP-UCB with T_c := 0 robust?** We want a regret bound for an unknown FREQ adversary that uses the
    P-IMQ down-weighting, not Ψ(T_c). This is the single most valuable theory target, and it would subsume A.
+   - *Answered in part (2026-12-15, `reports/RCGP_TC0_ROBUSTNESS_THEORY.md`).* It is robust only to far-outlier
+     corruptions (Proposition C). It is not worst-case robust: three in-plateau corruptions give linear regret
+     (Theorem B).
+   - A Ψ-free bound exists for a known count (Theorem A).
+   - Open: the unknown-count version, and an independent audit.
 2. **In-plateau corruptions.** What is the minimax cost of corruptions with |c| ≤ L_T? This needs a lower-bound
    construction, possibly reusing phase-1 M1/M2 bump packing.
 3. **Decaying influence.** Does any robust GP variant (forgetting, windowed, adaptive centre) have an influence that
@@ -546,10 +555,10 @@ All were found by self-checks before results were reported. No reported number d
 
 ## 12. Recommended next steps
 
-> **Update (2026-12-15).** "T_c := 0 is robust" was tested as a theorem: it is **false in the worst case** (two or three in-plateau corruptions give linear regret). A Ψ-free known-count bound and a far-outlier-only robustness result were proved instead. See `reports/RCGP_TC0_ROBUSTNESS_THEORY.md`.
+> **Update (2026-12-15).** "T_c := 0 is robust" was tested as a theorem: it is **false in the worst case** (three in-plateau corruptions give linear regret at every T; two suffice up to T ≈ 10^14.5). A Ψ-free known-count bound and a far-outlier-only robustness result were proved instead. See `reports/RCGP_TC0_ROBUSTNESS_THEORY.md`.
 
-**Priority 1: write up the negatives.** Polish `reports/WORKSHOP_NOTE_SPEC_V2.md` into a 4-page workshop paper, merged
-with or alongside phase 1's `WORKSHOP_NOTE_NEGATIVE_RESULTS.md`. The message is "the robust surrogate does the work".
+**Priority 1: write up the negatives.** Done as a draft: `reports/WORKSHOP_PAPER_MERGED.md` merges `reports/WORKSHOP_NOTE_SPEC_V2.md`
+with phase 1's `WORKSHOP_NOTE_NEGATIVE_RESULTS.md`; finish its §13 checklist. The message is "the robust surrogate does the work".
 Effort is low and the evidence is complete. Before submitting:
 
 - complete the literature search;
@@ -607,7 +616,10 @@ Effort is low and the evidence is complete. Before submitting:
 |---|---|
 | `handoff_v2/` | Spec (unchanged) |
 | `reports/SPEC_V2_FINAL_REPORT.md` | Decision matrix and findings |
-| `reports/WORKSHOP_NOTE_SPEC_V2.md` | Draft workshop note |
+| `reports/WORKSHOP_NOTE_SPEC_V2.md` | Draft workshop note (superseded by `reports/WORKSHOP_PAPER_MERGED.md`) |
+| `reports/WORKSHOP_PAPER_MERGED.md`, `reports/paper_figures/`, `experiments/paper_figures.py` | Merged paper (both phases) |
+| `reports/RCGP_TC0_ROBUSTNESS_THEORY.md`, `results/TC0_THEORY/`, `experiments/rcgp_tc0_theory_check.py` | T_c := 0 theory: Theorem B counterexample, Lemma 1, Theorem A, Proposition C |
+| `reports/MASTER_INDEX_ALL_SESSIONS.md` | Whole-chat entry point |
 | `reports/SPEC_V2_RESEARCH_LOG_AND_HANDOFF.md` | This file |
 | `reports/{A,B,C}_wave0/` | Wave-0 reports: prior art, proofs, counterexamples |
 | `results/A0..A9, B0..B9, C0..C7` | Per-test artefacts |
@@ -632,6 +644,8 @@ python experiments/c456_policy_comparison.py C4; python experiments/c456_policy_
 python experiments/c7_continuous_bump.py 4 C7_p0 128,256 1,2 0/3   # + 1/3, 2/3
 python experiments/c7_gpucb_clean.py
 python experiments/c_analyze.py
+python experiments/paper_figures.py
+python experiments/rcgp_tc0_theory_check.py 4    # T_c := 0 theory checks (~3 min)
 ```
 
 ---
