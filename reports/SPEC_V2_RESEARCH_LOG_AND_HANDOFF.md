@@ -510,6 +510,11 @@ All were found by self-checks before results were reported. No reported number d
 
 ## 10. Infrastructure
 
+- **Smoke rows in raw files (added in the final audit).** For A0–A3, B0, B1, C1, C2 and C4, `raw_results.csv` also contains the smoke-stage rows (column `stage == "smoke"`, seeds 0–4). Examples: A1 has 700 rows, 560 of them screening; C2 has 5600 rows, 4800 screening.
+  - `a_analyze.py`, `b_analyze.py` and `c_analyze.py` drop the smoke rows before computing any statistic. `total_runs` and `seeds` in `status.json` count the screening stage only (seeds 100–119 or 100–129).
+  - A4, A9 and B9 are smoke-only tests by design.
+  - When re-analysing, filter on `stage != "smoke"`.
+
 - **Local container:** 4 CPUs. Ran A0–A9, B0–B9, C0–C2, C4–C6 and the C7 clean helper (220 s).
 - **Kaggle:** 3 accounts, CPU kernels with 4 cores, used for the heavy continuous-bump runs.
 

@@ -101,6 +101,8 @@ anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
 
 ### Interpretation (what was learned)
 
+Pre-screen expectation, recorded before F1 ran: a single trial run at K = 128, T = 512, C = 4, r = 0.5 gave FRPE 248, FC[0] 129, GP-UCB 125, FC{u}[0] 82 and RGP-PE 311. So F1 was expected to FAIL with theory constants, and it did. That run is not part of any results file.
+
 1. **Positive.** The ingredients are sound:
    - exact P-IMQ equivalence;
    - Replication-Dilution with zero violations;

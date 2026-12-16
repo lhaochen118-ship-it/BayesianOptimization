@@ -13,3 +13,6 @@ botorch==0.18.1       # only phase-1 / spec-v2 code
 gpytorch==1.15.2      # only phase-1 / spec-v2 code
 # Upstream RCGP (read-only reference, never modified): https://github.com/EZZERG/RCGP @ 68bd978dfe4de28aed02184efc64ea343cfa9afc
 #   needed only for FRPE smoke test S0 and spec-v2 J0: export RCGP_ROOT=<checkout>; its own env via `uv sync`.
+# Earlier phases (phase 1 JARBO/MABO/FRG-BO and spec v2) ran in a Python 3.12 venv: torch 2.15 cpu, botorch 0.18.1, gpytorch 1.15.2.
+# The upstream RCGP environment (uv.lock at the pin) ships torch 2.8.0, botorch 0.15.1, gpytorch 1.14. It was used for J3, J4-R, J5, F3, F3-R and FRPE S0.
+# Details: reports/EXPERIMENTAL_SUMMARY.md and reports/RESEARCH_LOG_AND_HANDOFF.md (environment sections).
