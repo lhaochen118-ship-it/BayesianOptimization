@@ -46,6 +46,7 @@ All numbers come from `results/FRPE/<test>/`, each with `config.json`, `raw_resu
 | **F13** crossover | **PARTIAL** | C = 64: FRPE-Med / FC[0] = 0.73 [0.52, 1.04] at T = 2e5; **0.31 [0.23, 0.46] at T = 5e5** |
 | **F14** hybrid, constant ρ | INCONCLUSIVE | ρ = 0.1: corrupted cells 0.94–1.31× FC[0] (CI includes 1); clean 3.3–4.4× |
 | **F15** hybrid, decaying ρ (rc = 5) | INCONCLUSIVE | T = 5e4: C = 8 0.97×, C = 64 0.78× [0.50, 1.11]; clean 3.2× |
+| **F16** 30-seed confirmation (rbf + Matérn-3/2, 1440 runs) | **PARTIAL** | H1 PASS: FRPE-Med / FC[0] at 5e5, C = 64 = 0.27 [0.20, 0.38] (rbf), 0.38 [0.28, 0.52] (Matérn). H2 FAIL: D15 rbf clean 2.31 > 2, rbf 2e5 C = 8 CI upper 2.84. Hybrid rc = 5: 0.19–0.80× in corrupted cells |
 
 **Coverage under KNOWN-CAP is 1.0 in every F1 cell.** The theorem's confidence statement is not contradicted
 anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
@@ -74,7 +75,7 @@ anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
 
 - **PASS: 16**: S0–S8, F0, F3, F7 (trivial), F8, F9, F12; plus theory gates G2, G3, G4 counted separately.
 - **FAIL: 4**: F1, F2 (the main empirical gate), the extra F10 long-horizon diagnostic, and F11.
-- **PARTIAL: 1**: F13.
+- **PARTIAL: 2**: F13, F16.
 - **INCONCLUSIVE: 5**: F4, F5, F6, F14, F15.
 - The batch-2 theory items (D1, D2, D5, D6, D8) are listed in `FRPE_NEXT_DIRECTIONS.md`.
 - The root-cause analysis is in `FRPE_ROOT_CAUSE_AND_FIX.md`.

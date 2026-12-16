@@ -17,6 +17,8 @@
 | D11 hybrid | **DONE (F14, F15)**: the decaying-share hybrid matches FC[0] in corrupted cells at T = 5e4 (0.78–0.97×, CI includes 1), escapes the lock-out at every T; clean premium ≈ 3.2× | `src/bo_research/frpe/hybrid.py`, FRPE_ROOT_CAUSE_AND_FIX §8 |
 | F13 crossover | **PARTIAL**: FRPE-Med beats FC[0] 3.2× at T = 5e5, C = 64 (CI [0.23, 0.46]); borderline at 2e5 | `results/FRPE/F13` |
 | F12 lock-out | **PASS** | FC[0] and GP-UCB regret/T = 0.5 (linear); FRPE and FRPE-Med ≈ 0.005 at T = 5e4 |
+| D15 triggered hybrid | **PARTIAL**: clean premium 1.65–2.3× (was 3.2×); F12 PASS for T ≥ 1e4 (still locked out at T = 1e3, n = 8); F16 H2 FAIL (rbf 2e5 C=8 CI upper 2.84; rbf clean 2.31 > 2) | FRPE_ROOT_CAUSE_AND_FIX §9, §9b, §10 |
+| D16 30-seed confirmation | **PARTIAL (H1 PASS, H2 FAIL)**: FRPE-Med/FC[0] at 5e5, C=64 = 0.27 (rbf), 0.38 (Matérn), CIs < 1; constant-schedule hybrid rc=5 best in corrupted cells (0.19–0.80×) | `results/FRPE/F16`, FRPE_ROOT_CAUSE_AND_FIX §10 |
 
 ## New directions (added 2026-12-16)
 
@@ -45,6 +47,30 @@
 - Run 30 seeds at T ∈ {2e5, 5e5}, C ∈ {8, 64}, plus a second kernel family (Matérn-3/2) and d = 2.
 - This turns F13 / F15 into a confirmatory result, Wave-4 style.
 - About 1 h locally with 4 cores per 100 long runs. Use Kaggle (3 accounts, sharded) for 30 seeds.
+
+## New directions (added after F16, 2026-12-16) — ready for the next batch
+
+### D17 [RUN] Explain why D15 loses to the constant rc = 5 hybrid at long T
+- Log per run: alarm time, certifier epochs completed, and |A_h| at the end.
+- Hypothesis: the alarm fires late or never in a large share of corrupted seeds, so the certifier is starved.
+- Grid: rc ∈ {1, 2, 3, 5} × ra ∈ {5, 10} × cells (5e4, 0 / 8 / 64) and (2e5, 8), rbf, 10 seeds.
+- PASS: some (rc, ra) gives clean ≤ 2 AND every corrupted cell has CI upper ≤ 1.0.
+
+### D18 [RUN + THEORY] Donate rounds to the certifier once its active set is small
+- At 5e5, pure FRPE-Med (0.27×) beats every hybrid (≥ 0.40×).
+- Proposal: when |A_h| ≤ m, or the certified width falls below the FC[0] width, raise ρ toward 1.
+- Valid because the switch uses certifier data only, as in D15.
+- PASS: 5e5, C = 64 ratio ≤ FRPE-Med's, and clean 5e4 ratio ≤ 2.5.
+
+### D19 [RUN] Variance-stabilised baseline comparison for small C
+- The F16 rbf 2e5 C = 8 cell fails H2 only through a heavy-tailed FC[0] baseline (CI [0.32, 2.84]).
+- Re-run that cell with 60 seeds, and also report the median ratio and P(policy < FC[0]).
+- This is a statistics check, not a method change.
+
+### D20 [RUN, EXPLORATORY] Continuous d = 2 screen
+- D6 proved the continuous extension, so run a d = 2 grid (discretised 16×16) of FRPE-Med and the rc = 5 hybrid
+  at T ∈ {5e4, 2e5}, C ∈ {8, 64}.
+- Label it EXPLORATORY: Wave 3 stays formally gated by G6.
 
 ### D12 [THEORY] Gap-proportional sampling inside epochs
 

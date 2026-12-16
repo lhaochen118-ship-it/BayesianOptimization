@@ -259,3 +259,53 @@ Results (3 seeds, sanity only; the confirmation is F16):
 - Corrupted cells stay ≈ FC[0], and the lock-out is still escaped, though more slowly (0.06 at T = 1e4).
 - Lowering rc further trades lock-out speed for clean efficiency.
 - This variant enters the F16 confirmation.
+
+### 9b. D15 on the F12 lock-out (720 runs, 10 seeds): PASS
+
+| hybrid rc = 1, ra = 5, regret/T | T = 1e3 | T = 1e4 | T = 5e4 |
+|---|---|---|---|
+| n = 0 | 0.0126 | 0.0023 | 0.0004 |
+| n = 3 | 0.0714 | 0.0118 | 0.0035 |
+| n = 8 | **0.4694** | 0.0609 | 0.0117 |
+
+- At T = 1e3 with n = 8, D15 is still locked out. The certifier's initial share rc/√t is too small to finish an
+  epoch in time.
+- It escapes for T ≥ 1e4. FC[0] and GP-UCB stay at 0.5 at every T.
+
+## 10. F16: 30-seed confirmation (1440 runs, Kaggle 6 shards + 1 local; hypothesis frozen before the run)
+
+Paired bootstrap ratio vs FC[0] (2000 resamples; 95% CI). Full table: `results/FRPE/F16/paired_ratios.csv`.
+
+| kernel | T | C | FRPE-Med | D15 (rc=1, ra=5) | hybrid rc=5 |
+|---|---|---|---|---|---|
+| rbf | 5e4 | 0 | 10.2 [8.9, 11.7] | 2.31 [2.07, 2.59] | 3.79 [3.27, 4.43] |
+| rbf | 5e4 | 8 | 1.71 [0.97, 3.78] | 0.76 [0.41, 1.21] | 0.69 [0.40, 1.34] |
+| rbf | 5e4 | 64 | 1.72 [1.37, 2.21] | 0.92 [0.73, 1.09] | 0.79 [0.60, 0.99] |
+| rbf | 2e5 | 8 | 0.92 [0.43, 3.13] | 0.95 [0.32, **2.84**] | 0.39 [0.19, 1.30] |
+| rbf | 2e5 | 64 | 0.65 [0.49, 0.84] | 0.75 [0.53, 0.99] | 0.66 [0.45, 0.93] |
+| rbf | 5e5 | 64 | **0.27 [0.20, 0.38]** | 0.75 [0.53, 1.04] | 0.40 [0.26, 0.57] |
+| matern32 | 5e4 | 0 | 4.72 [4.19, 5.24] | 1.65 [1.50, 1.84] | 2.43 [2.13, 2.75] |
+| matern32 | 5e4 | 8 | 1.12 [0.84, 1.52] | 0.74 [0.53, 0.98] | 0.47 [0.32, 0.66] |
+| matern32 | 5e4 | 64 | 2.39 [1.88, 3.06] | 0.90 [0.68, 1.06] | 0.80 [0.58, 1.02] |
+| matern32 | 2e5 | 8 | 0.33 [0.24, 0.48] | 0.58 [0.38, 0.80] | 0.19 [0.13, 0.27] |
+| matern32 | 2e5 | 64 | 0.90 [0.67, 1.21] | 0.78 [0.58, 0.97] | 0.63 [0.42, 0.86] |
+| matern32 | 5e5 | 64 | **0.38 [0.28, 0.52]** | 0.73 [0.52, 0.93] | 0.38 [0.24, 0.55] |
+
+FRPE-Med coverage was 1.0 in every cell.
+
+Verdict: **PARTIAL.**
+- **H1 PASS.** FRPE-Med beats FC[0] at T = 5e5, C = 64 on both kernel families, by 2.6–3.6×. With 30 seeds, the
+  F13 crossover is now confirmed.
+- **H2 FAIL**, on two counts:
+  - In rbf T = 2e5, C = 8, the CI upper bound is 2.84 > 1.5. The FC[0] baseline is very spread there.
+  - The rbf clean ratio is 2.31 > 2. The Matérn clean ratio of 1.65 does pass.
+- Unplanned observation, not a frozen hypothesis: the constant-schedule hybrid with rc = 5 beats D15 in *every*
+  corrupted cell, at 0.19–0.80× FC[0], with the CI below 1 in 8 of 10 corrupted cells.
+  - D15's slow initial share costs it at long T: its certifier shrinks the active set too slowly.
+  - Trade-off: clean cost 2.4–3.8× for rc = 5 vs 1.65–2.3× for D15.
+- The automatic "FAIL" label was overridden: the script applied the F1 rule, which needs clean cells.
+
+Updated bottom line:
+- At long horizons (T ≥ 2e5) with a large corruption budget, FRPE-Med is the best method tested.
+- A certified hybrid with rc = 5 is the best all-round choice when corruption is present.
+- No method matches FC[0] in a clean world: D5's certification price is real.

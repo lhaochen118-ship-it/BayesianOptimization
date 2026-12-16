@@ -1,0 +1,36 @@
+{
+ "test_id": "FRPE/F16",
+ "status": "PARTIAL (H1 PASS, H2 FAIL)",
+ "hypothesis": "Confirmation (frozen before the run): H1 FRPE-Med / FC[0] paired 95% CI < 1 at T = 5e5, C = 64 on BOTH kernel families (rbf, matern32); H2 D15 triggered hybrid: corrupted-cell ratio vs FC[0] with CI upper <= 1.5 at T >= 5e4 and clean ratio <= 2 at T = 5e4.",
+ "seeds": 30,
+ "total_runs": 1440,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/F16/aggregate_results.json",
+  "results/FRPE/F16/config.json",
+  "results/FRPE/F16/progress_6of7.txt",
+  "results/FRPE/F16/raw_results.csv",
+  "results/FRPE/F16/shards/shard_0of7.csv",
+  "results/FRPE/F16/shards/shard_1of7.csv",
+  "results/FRPE/F16/shards/shard_2of7.csv",
+  "results/FRPE/F16/shards/shard_3of7.csv",
+  "results/FRPE/F16/shards/shard_4of7.csv",
+  "results/FRPE/F16/shards/shard_5of7.csv",
+  "results/FRPE/F16/shards/shard_6of7.csv",
+  "results/FRPE/F16/test_report.md",
+  "results/FRPE/F16/paired_ratios.csv"
+ ],
+ "limitations": [
+  "Finite arms K=32, d=1; T up to 5e5; sigma=0.25, ||f||_k=1.5; plateau-target adversary."
+ ],
+ "next_jobs_allowed": [
+  "see reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md"
+ ],
+ "commit": "171cb7b7d55434f4cc2d09e6fce83f0c7b021972",
+ "timestamp_utc": "2026-12-16T04:53:49.731288+00:00",
+ "model": "FREQ (primary: query-adaptive plateau-target), see config",
+ "primary_metric": "cumulative regret; paired ratio vs FC[0]; clean ratio vs best clean",
+ "pass_rule": "descriptive (no gate)",
+ "label": "EXPLORATORY (screening)",
+ "status_note": "Script auto-label FAIL applied the F1 rule; evaluated manually with paired bootstrap (2000 resamples, 30 seeds) per kernel. H1 PASS: FRPE-Med/FC[0] at T=5e5,C=64: rbf 0.274 [0.204,0.381], matern32 0.380 [0.277,0.516]. H2 FAIL: D15 (rc=1,ra=5) corrupted CI uppers 0.93-1.21 except rbf T=2e5,C=8 (0.945 [0.316,2.836]) > 1.5; clean ratio at 5e4: matern32 1.65 (ok), rbf 2.31 (>2). Unplanned observation: constant rc=5 hybrid dominates D15 in every corrupted cell (ratios 0.19-0.80) at clean cost 2.4-3.8x."
+}
