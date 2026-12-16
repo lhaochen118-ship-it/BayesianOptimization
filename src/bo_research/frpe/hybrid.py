@@ -18,7 +18,7 @@ class HybridFCCert:
     oracle_budget = False
 
     def __init__(self, Kmat, sigma, T, rng, fc_policy, delta=0.1, Bk=1.0, C_cap=0, gamma_T=None, rho=0.25,
-                 rho_c=None, label=None):
+                 rho_c=None, rho_c_alarm=None, label=None):
         """rho: constant certification share.  rho_c (optional): decaying share rho_t = min(rho, rho_c / sqrt(t)),
         i.e. about 2 rho_c sqrt(T) certification rounds in total."""
         self.rho, self.T = float(rho), int(T)
@@ -27,6 +27,15 @@ class HybridFCCert:
         self.cert = FRPEMedian(Kmat, sigma, max(2, int(budget)), rng, delta, Bk=Bk, C_cap=C_cap,
                                gamma_T=gamma_T)
         self._quota = 0.0
+        # D15 triggered certification: run at rho_c until the certifier's (valid) intervals contradict FC[0]'s
+        # posterior mean on a certified arm, then switch (stickily) to rho_c_alarm.  Only the timing of the
+        # certifier's predeclared queries changes, never their order or its data, so its guarantee is unaffected.
+        self.rho_c_alarm = None if rho_c_alarm is None else float(rho_c_alarm)
+        if self.rho_c_alarm is not None:
+            budget = min(self.rho * T, 2.0 * self.rho_c_alarm * T ** 0.5)
+            self.cert = FRPEMedian(Kmat, sigma, max(2, int(budget)), rng, delta, Bk=Bk, C_cap=C_cap,
+                                   gamma_T=gamma_T)
+        self.alarm, self.alarm_t, self._n_ep = False, None, 0
         self.fc = fc_policy
         self.t, self.n_cert = 0, 0
         self._cert_turn = False
@@ -39,7 +48,8 @@ class HybridFCCert:
 
     def select(self, t=None):
         self.t += 1
-        share = self.rho if self.rho_c is None else min(self.rho, self.rho_c / self.t ** 0.5)
+        rc = self.rho_c_alarm if (self.alarm and self.rho_c_alarm is not None) else self.rho_c
+        share = self.rho if rc is None else min(self.rho, rc / self.t ** 0.5)
         self._quota += share
         self._cert_turn = self.cert.queue is not None and self.n_cert < self._quota
         if self._cert_turn:
@@ -55,5 +65,13 @@ class HybridFCCert:
             self.cert.observe(arm, y)
             self.n_cert += 1
         self.fc.observe(arm, y)
+        if self.rho_c_alarm is not None and not self.alarm and len(self.cert.epochs) > self._n_ep:
+            self._n_ep = len(self.cert.epochs)
+            e = self.cert.epochs[-1]
+            mu_fc = np.asarray(self.fc.bound(self.t)[0], float)
+            a = e["active_prev"]
+            lo, hi = e["lcb"][a], e["ucb"][a]
+            if np.any((mu_fc[a] < lo) | (mu_fc[a] > hi)):
+                self.alarm, self.alarm_t = True, self.t
 
     tell = observe

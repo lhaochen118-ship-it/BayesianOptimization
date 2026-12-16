@@ -45,9 +45,10 @@ def make(name, T, n, rng):
         return FRPEMedian(K2, SIGMA, T, rng, DELTA, Bk=BK, C_cap=n, label=name)
     if name.startswith("HYB"):
         rho = float(name.split("rho=")[1].split(",")[0].rstrip("]"))
-        rc = float(name.split("rc=")[1].rstrip("]")) if "rc=" in name else None
+        rc = float(name.split("rc=")[1].split(",")[0].rstrip("]")) if "rc=" in name else None
+        ra = float(name.split("ra=")[1].rstrip("]")) if "ra=" in name else None
         fc = FCRCGPUCB(K2, SIGMA, T, rng, DELTA, RCGPTheory(2, 1.0, SIGMA, T, DELTA), 0, "zero")
-        return HybridFCCert(K2, SIGMA, T, rng, fc, DELTA, Bk=BK, C_cap=n, rho=rho, rho_c=rc, label=name)
+        return HybridFCCert(K2, SIGMA, T, rng, fc, DELTA, Bk=BK, C_cap=n, rho=rho, rho_c=rc, rho_c_alarm=ra, label=name)
     raise KeyError(name)
 
 

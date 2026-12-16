@@ -99,9 +99,10 @@ def make_policy(name, Km, T, C, seed, g):
         return FRPERCGP(Km, SIGMA, T, rng, DELTA, Bk=BK, C_cap=C, gamma_T=g, width="practical", label=name)
     if name.startswith("HYB"):        # D11 hybrid (EXPLORATORY): FC[0] restricted to an FRPE-Med certified set
         rho = float(name.split("rho=")[1].split(",")[0].rstrip("]"))
-        rc = float(name.split("rc=")[1].rstrip("]")) if "rc=" in name else None
+        rc = float(name.split("rc=")[1].split(",")[0].rstrip("]")) if "rc=" in name else None
+        ra = float(name.split("ra=")[1].rstrip("]")) if "ra=" in name else None
         fc = FCRCGPUCB(Km, SIGMA, T, rng, DELTA, fc_theory(Km.shape[0], T, L, c), 0, "zero")
-        return HybridFCCert(Km, SIGMA, T, rng, fc, DELTA, Bk=BK, C_cap=C, gamma_T=g, rho=rho, rho_c=rc, label=name)
+        return HybridFCCert(Km, SIGMA, T, rng, fc, DELTA, Bk=BK, C_cap=C, gamma_T=g, rho=rho, rho_c=rc, rho_c_alarm=ra, label=name)
     if name.startswith("FRPE-Med"):   # D10 fix (reports/FRPE_ROOT_CAUSE_AND_FIX.md); psi multiplier in name
         pm = float(name.split("psi x")[1].rstrip("]")) if "psi x" in name else 1.0
         return FRPEMedian(Km, SIGMA, T, rng, DELTA, Bk=BK, C_cap=C, gamma_T=g, psi_mult=pm, label=name)
@@ -227,6 +228,11 @@ def grid(tid):
         pol = ["HYB[FC0+Med,rho=0.25,rc=5]"]
         return [(p, 32, 1, "rbf", T, C, 0.5, "plateau_target", s) for T in (10000, 50000) for C in (0, 8, 64)
                 for p in pol for s in range(10)]
+    if tid == "F16":   # D16 confirmation (30 paired seeds, 2 kernel families); frozen 2026-12-16 before the run
+        pol = ["FC[0]", "FRPE-Med[psi x1]", "HYB[FC0+Med,rho=0.25,rc=5]", "HYB[FC0+Med,rho=0.25,rc=1,ra=5]"]
+        cells = [(50000, 0), (50000, 8), (50000, 64), (200000, 8), (200000, 64), (500000, 64)]
+        return [(p, 32, 1, kind, T, C, 0.5, "plateau_target", s) for kind in ("rbf", "matern32") for (T, C) in cells
+                for p in pol for s in range(30)]
     raise KeyError(tid)
 
 
@@ -257,7 +263,7 @@ def analyse(tid, d):
     agg = {"runs": len(d), "failures": int(d.failures.sum())}
     status, notes = "INCONCLUSIVE", []
     pols = set(d.policy)
-    main = "FRPE-Med[psi x1]" if tid in ("F11", "F13") else "FRPE[C,KNOWN-CAP]"
+    main = "FRPE-Med[psi x1]" if tid in ("F11", "F13", "F16") else "FRPE[C,KNOWN-CAP]"
     if main in pols and "FC[0]" in pols:
         r0 = paired_table(d[d.C > 0], cellkeys, main, "FC[0]")
         body += [f"### Paired ratio {main} / FC[0] (corrupted cells; < 1 favours FRPE)", "",
@@ -300,6 +306,7 @@ HYP = {
     "F13": "Crossover (predicted from F10/F11 before the run): at C = 64 and T >= 2e5 FRPE-Med[KNOWN-CAP] has lower regret than FC[0] (paired 95% CI < 1), because FC[0] grows ~linearly under the plateau-target attack while FRPE-Med grows ~sqrt(T).",
     "F14": "D11 hybrid (FC[0] restricted to an FRPE-Med certified active set, certifier on a fraction rho of rounds): regret within 1.5x of FC[0] on the F10/F11 cells (compare with results/FRPE/F10-F11 rows, same seeds), while F12 shows lock-out escape.",
     "F15": "D11 hybrid with decaying certification share (rho_t = min(0.25, 5/sqrt(t))): clean overhead vs FC[0] smaller than the constant-rho hybrid (F14) while corrupted cells stay within 1.5x of FC[0].",
+    "F16": "Confirmation (frozen before the run): H1 FRPE-Med / FC[0] paired 95% CI < 1 at T = 5e5, C = 64 on BOTH kernel families (rbf, matern32); H2 D15 triggered hybrid: corrupted-cell ratio vs FC[0] with CI upper <= 1.5 at T >= 5e4 and clean ratio <= 2 at T = 5e4.",
     "F10": "Long-horizon mechanism diagnostic (T = 1e4, 5e4; K = 32): once n_min grows, FRPE[C,KNOWN-CAP] beats FC[0] under in-plateau corruption (C = 8, 64) and its clean regret approaches the best clean baseline.",
 }
 
@@ -311,7 +318,7 @@ def decide(tid, d, agg):
         p = d[(d.policy == "GP-UCB") & (d.C == 0)].groupby("T").regret.mean()
         ok = p.get(512, np.inf) / p.get(256, 1e-9) < 2.0
         return "PASS" if ok else "FAIL"
-    if tid in ("F1", "F2", "F10", "F11", "F13"):
+    if tid in ("F1", "F2", "F10", "F11", "F13", "F16"):
         win = agg.get("frpe_beats_fc0_cells", 0)
         clean_ok = agg.get("clean_ratio_max", 0.0) <= 1.15 if "clean_ratio_max" in agg else True
         if win >= 2 and clean_ok:
@@ -331,19 +338,36 @@ def decide(tid, d, agg):
 
 if __name__ == "__main__":
     tid = sys.argv[1]
-    nproc = int(sys.argv[2]) if len(sys.argv) > 2 else 4
+    merge = len(sys.argv) > 2 and sys.argv[2] == "merge"
+    nproc = 4 if merge else (int(sys.argv[2]) if len(sys.argv) > 2 else 4)
+    shard = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3].startswith("shard=") else None
     jobs = grid(tid)
     t0 = time.time()
     out = os.path.join(ROOT, tid)
     os.makedirs(os.path.join(out, "figures"), exist_ok=True)
-    rows, done = [], 0
-    with Pool(nproc) as pool:
-        for r in pool.imap_unordered(run_cell, jobs, chunksize=4):
-            rows.append(r)
-            done += 1
-            if done % max(1, len(jobs) // 20) == 0:
-                with open(os.path.join(out, "progress.txt"), "w") as fh:
-                    fh.write(f"{100 * done // len(jobs)}%\n")
+    if merge:   # combine shard CSVs (Kaggle / local shards) and analyse
+        import glob
+        d = pd.concat([pd.read_csv(f) for f in sorted(glob.glob(os.path.join(out, "shards", "*.csv")))])
+        d = d.drop_duplicates(["policy", "K", "d", "kernel", "T", "C", "r", "adversary", "seed"])
+        assert len(d) == len(jobs), f"merged {len(d)} rows, grid has {len(jobs)}"
+        rows = d.to_dict("records")
+    else:
+        if shard:   # longest jobs first, interleaved across shards for balance
+            i, n = map(int, shard.split("=")[1].split("/"))
+            jobs = sorted(jobs, key=lambda j: -j[4])[i::n]
+        rows, done = [], 0
+        with Pool(nproc) as pool:
+            for r in pool.imap_unordered(run_cell, jobs, chunksize=1 if shard else 4):
+                rows.append(r)
+                done += 1
+                if done % max(1, len(jobs) // 20) == 0:
+                    with open(os.path.join(out, "progress.txt" if not shard else f"progress_{shard[6:].replace('/', 'of')}.txt"), "w") as fh:
+                        fh.write(f"{100 * done // len(jobs)}%\n")
+        if shard:
+            os.makedirs(os.path.join(out, "shards"), exist_ok=True)
+            pd.DataFrame(rows).to_csv(os.path.join(out, "shards", f"shard_{shard[6:].replace('/', 'of')}.csv"), index=False)
+            print(json.dumps({"test": tid, "shard": shard, "runs": len(rows), "elapsed_s": round(time.time() - t0)}))
+            sys.exit(0)
     d = pd.DataFrame(rows).sort_values(["policy", "K", "d", "kernel", "T", "C", "r", "adversary", "seed"])
     d.to_csv(os.path.join(out, "raw_results.csv"), index=False)
     with open(os.path.join(out, "config.json"), "w") as fh:
