@@ -24,6 +24,7 @@ from bo_research.budget_free.rcgp_theory_config import RCGPTheory, c1_exact  # n
 from bo_research.core.finite_gp import gamma_greedy_upper, kernel, make_arms  # noqa: E402
 from bo_research.corruption.freq_env import (ADVERSARIES, AddDistributionAware, FiniteEnv,  # noqa: E402
                                              NoAdversary, stream)
+from bo_research.frpe.median_variant import FRPEMedian
 from bo_research.frpe import FRPERCGP  # noqa: E402
 from bo_research.frpe.algorithm import plateau  # noqa: E402
 from bo_research.frpe.budget_cap import c_cap  # noqa: E402
@@ -95,6 +96,9 @@ def make_policy(name, Km, T, C, seed, g):
         return FRPERCGP(Km, SIGMA, T, rng, DELTA, Bk=BK, C_cap=c_cap(T, g, k.Z_rep, BK, BK, SIGMA), gamma_T=g, label=name)
     if name == "FRPE[C,practical]":
         return FRPERCGP(Km, SIGMA, T, rng, DELTA, Bk=BK, C_cap=C, gamma_T=g, width="practical", label=name)
+    if name.startswith("FRPE-Med"):   # D10 fix (reports/FRPE_ROOT_CAUSE_AND_FIX.md); psi multiplier in name
+        pm = float(name.split("psi x")[1].rstrip("]")) if "psi x" in name else 1.0
+        return FRPEMedian(Km, SIGMA, T, rng, DELTA, Bk=BK, C_cap=C, gamma_T=g, psi_mult=pm, label=name)
     # ablations (F5), all KNOWN-CAP, NOT covered by the theorem except the base
     if name == "FRPE-abl[no P-IMQ]":
         return FRPERCGP(Km, SIGMA, T, rng, DELTA, Bk=BK, C_cap=C, gamma_T=g, estimator="gp", label=name)
@@ -150,8 +154,11 @@ def run_cell(args):
         istar = int(np.argmax(f))
         for e in pol.epochs:
             act = e["active_prev"]
-            rr = np.abs(e["mu"][act] - f[act]) / np.maximum(e["sd"][act], 1e-300)
-            cov &= bool(rr.max() <= e["width"])
+            if "ucb" in e:      # FRPE-Med: intersected interval
+                cov &= bool(np.all((f[act] <= e["ucb"][act] + 1e-12) & (f[act] >= e["lcb"][act] - 1e-12)))
+            else:
+                rr = np.abs(e["mu"][act] - f[act]) / np.maximum(e["sd"][act], 1e-300)
+                cov &= bool(rr.max() <= e["width"])
         ret = istar in set(pol.active.tolist())
         row.update({"frpe_epochs": len(pol.epochs), "frpe_final_active": int(pol.active.size), "frpe_covered": cov,
                     "frpe_opt_retained": ret, "frpe_last_nmin": pol.epochs[-1]["n_min"] if pol.epochs else 0,
@@ -196,6 +203,10 @@ def grid(tid):
     if tid == "F10":   # long-horizon mechanism diagnostic (beyond the spec grid; disclosed deviation)
         pol = ["GP-UCB", "FC[0]", "FC{u}[0]", "RGP-PE[C,practical]", "FRPE[C,KNOWN-CAP]", "FRPE[C,practical]"]
         return [(p, 32, 1, "rbf", T, C, 0.5, "plateau_target", s) for T in (10000, 50000) for C in (0, 8, 64)
+                for p in pol for s in range(10)]
+    if tid == "F11":   # D10/D3 root-cause fix screen: median aggregation, psi multipliers (EXPLORATORY)
+        pol = ["FC[0]", "GP-UCB", "FRPE[C,KNOWN-CAP]", "FRPE-Med[psi x1]", "FRPE-Med[psi x8]", "FRPE-Med[psi x32]"]
+        return [(p, 32, 1, "rbf", T, C, 0.5, "plateau_target", s) for T in (2000, 10000) for C in (0, 8, 64)
                 for p in pol for s in range(10)]
     raise KeyError(tid)
 
@@ -266,6 +277,7 @@ HYP = {
     "F6": "Horizon/dimension scaling d in {1,2,6}, T in {300,1000}: FRPE regret slope and intervals reported.",
     "F7": "Budget-free cap: C_cap(T) is computable from public constants; covered cells (C_true <= C_cap) keep confidence coverage.",
     "F9": "Runtime/numerical scaling with K: time and failure rate logged.",
+    "F11": "Root-cause fix (D10): replacing the P-IMQ weighted mean by the per-arm median with an exact order-statistics width shrinks the corruption constant from Z_rep ~ 25 to ~ 2, so FRPE-Med keeps coverage and beats FRPE[C,KNOWN-CAP] in corrupted cells; whether it beats FC[0] is the open question.",
     "F10": "Long-horizon mechanism diagnostic (T = 1e4, 5e4; K = 32): once n_min grows, FRPE[C,KNOWN-CAP] beats FC[0] under in-plateau corruption (C = 8, 64) and its clean regret approaches the best clean baseline.",
 }
 
@@ -277,7 +289,7 @@ def decide(tid, d, agg):
         p = d[(d.policy == "GP-UCB") & (d.C == 0)].groupby("T").regret.mean()
         ok = p.get(512, np.inf) / p.get(256, 1e-9) < 2.0
         return "PASS" if ok else "FAIL"
-    if tid in ("F1", "F2", "F10"):
+    if tid in ("F1", "F2", "F10", "F11"):
         win = agg.get("frpe_beats_fc0_cells", 0)
         clean_ok = agg.get("clean_ratio_max", 0.0) <= 1.15 if "clean_ratio_max" in agg else True
         if win >= 2 and clean_ok:
