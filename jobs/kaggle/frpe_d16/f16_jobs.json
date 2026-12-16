@@ -1,0 +1,32 @@
+[
+ {
+  "acct": 1,
+  "slug": "bo-frpe-f16-s0",
+  "script": "/home/user/BayesianOptimization/jobs/kaggle/frpe_d16/F16_s0.py"
+ },
+ {
+  "acct": 2,
+  "slug": "bo-frpe-f16-s1",
+  "script": "/home/user/BayesianOptimization/jobs/kaggle/frpe_d16/F16_s1.py"
+ },
+ {
+  "acct": 3,
+  "slug": "bo-frpe-f16-s2",
+  "script": "/home/user/BayesianOptimization/jobs/kaggle/frpe_d16/F16_s2.py"
+ },
+ {
+  "acct": 1,
+  "slug": "bo-frpe-f16-s3",
+  "script": "/home/user/BayesianOptimization/jobs/kaggle/frpe_d16/F16_s3.py"
+ },
+ {
+  "acct": 2,
+  "slug": "bo-frpe-f16-s4",
+  "script": "/home/user/BayesianOptimization/jobs/kaggle/frpe_d16/F16_s4.py"
+ },
+ {
+  "acct": 3,
+  "slug": "bo-frpe-f16-s5",
+  "script": "/home/user/BayesianOptimization/jobs/kaggle/frpe_d16/F16_s5.py"
+ }
+]
