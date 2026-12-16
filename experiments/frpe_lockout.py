@@ -31,7 +31,7 @@ F2 = np.array([1.0, 0.5])
 K2 = np.eye(2)
 BK = float(np.linalg.norm(F2))
 POL = ["FC[0]", "GP-UCB", "FRPE[C,KNOWN-CAP]", "FRPE-Med[C,KNOWN-CAP]", "HYB[FC0+Med,rho=0.25]", "HYB[FC0+Med,rho=0.1]",
-       "HYB[FC0+Med,rho=0.25,rc=5]"]
+       "HYB[FC0+Med,rho=0.25,rc=5]", "HYB[FC0+Med,rho=0.25,rc=1,ra=5]"]
 
 
 def make(name, T, n, rng):
