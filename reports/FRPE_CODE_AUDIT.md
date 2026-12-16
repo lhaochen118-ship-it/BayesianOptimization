@@ -108,5 +108,7 @@ Verified correct in round 3:
   by ≤ 0.02 from RNG).
 - §9 D15 sanity, the T2 cap table (0, 0, 0, 2, 6, 15 for T ≤ 1e7).
 - T1 vacuity, checked for T ≤ 1e7: clean bound R/T = 385 → 8.4 > 2B = 3.
-- The T = 1e8 row was still computing when this was written. Extrapolating R/T ∝ √(γ/T) gives ≈ 3.0 at 1e8, so
-  "vacuous for T ≲ 1e8" is consistent but borderline.
+- T = 1e8 row (finished later): γ = 146.5, R/T = 3.17 > 3, so the bound is still vacuous, and C_cap = 42 matches
+  the T2 table.
+- "Vacuous for T ≲ 1e8" is therefore **confirmed**: the bound is vacuous through T = 1e8 and only just
+  (3.17 vs 3). Output: `results/FRPE/T1_vacuity_check.txt`.

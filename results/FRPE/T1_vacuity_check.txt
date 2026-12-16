@@ -4,3 +4,5 @@ K=32 rbf d=1; vacuous means (R0+R_clean)/T > 2B = 3
 10000 gamma 57.3 clean R/T 132.74 vacuous cap 0
 100000 gamma 76.4 clean R/T 54.62 vacuous cap 2
 1000000 gamma 97.8 clean R/T 21.69 vacuous cap 6
+10000000 gamma 121.3 clean R/T 8.38 vacuous cap 15
+100000000 gamma 146.5 clean R/T 3.17 vacuous cap 42
