@@ -72,6 +72,24 @@
   at T ∈ {5e4, 2e5}, C ∈ {8, 64}.
 - Label it EXPLORATORY: Wave 3 stays formally gated by G6.
 
+### D21 [RUN] Full-horizon certifier budget for the hybrid (audit finding, 2026-12-16)
+- With budget ≈ 2·rc·√T, the certifier finalises early and freezes its active set (714 of 1414 pulls used at
+  T = 2e4).
+- Flag `cf=1` builds it with budget T at the same share schedule. Grid F20 is running.
+- PASS: corrupted regret below the same hybrid without cf (F16 seeds 0–9), clean cost ≤ 1.2×.
+
+### D22 [RUN] Variants required by the graded-verdict rule (OPERATING_RULES §6) for WEAK-NEG directions
+- (a) D15 alarm on the played arm only (more sensitive), and (b) an alarm with hysteresis.
+- (c) Median-of-means certifier, for a smaller repeat floor.
+- (d) Estimated-C floor with doubling on alarms: EXPLORATORY, not valid under FREQ (D2).
+- (e) Hybrid and FRPE-Med under oblivious, value-adaptive and ADD adversaries, and K ∈ {64, 128}. A weak result
+  may be adversary-specific.
+- PASS per variant: corrupted ≤ 1.0× FC[0] with CI upper ≤ 1.2, and clean ≤ 2×.
+
+### D23 [RUN] Confirmation of the best combined hybrid
+- Best (rc, ra, dn, cf) from F17 and F20; 30 seeds; rbf + Matérn; cells as in F16; Kaggle.
+- PASS: corrupted ≤ 0.8× FC[0] (CI upper < 1) in ≥ 4 of 6 corrupted cells AND clean ≤ 2×.
+
 ### D12 [THEORY] Gap-proportional sampling inside epochs
 
 - The design would depend only on the previous epoch's fixed estimates, which keeps the fixed-design argument.

@@ -8,10 +8,15 @@ THEORY (request "prove RCGP-UCB with T_c=0 is robust"): reports/RCGP_TC0_ROBUSTN
   Result: false in the worst case (3 in-plateau corruptions -> linear regret); proved instead a Psi-free
   known-count bound and far-outlier-only robustness. Checks: experiments/rcgp_tc0_theory_check.py, results/TC0_THEORY/
 
-FRPE-RCGP (spec v3, handoff_v3/, 2026-12-15)
-  Start here: reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md (gate decisions, scoreboard, code mapping, deviations)
+FRPE-RCGP (spec v3, handoff_v3/, 2026-12-15 .. 12-16)
+  START HERE (complete handoff of the whole FRPE line): reports/FRPE_COMPLETE_HANDOFF.md
+  Gate log: reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md (gate decisions, scoreboard, code mapping, deviations)
+  Root cause + fixes + F11-F16: reports/FRPE_ROOT_CAUSE_AND_FIX.md   Code audit: reports/FRPE_CODE_AUDIT.md
+  Headline: FRPE-Med beats FC[0] 2.6-3.6x at T=5e5, C=64 on rbf and Matern (30 seeds, F16 H1 PASS);
+            certified variants escape the lock-out where FC[0]/GP-UCB are linear (F12 PASS);
+            graded verdicts (OPERATING_RULES s.6): 0 FAIL; earlier frozen-rule FAILs are SETUP-DEPENDENT / WEAK-NEG
   Theory: reports/FRPE_THEORY.md (SELF_AUDITED_ONLY)   Prior art: reports/FRPE_PRIOR_ART.md
-  Next runs (batch): reports/FRPE_NEXT_DIRECTIONS.md    Results: results/FRPE/S0..S8, F0..F10
+  Next runs (batch): reports/FRPE_NEXT_DIRECTIONS.md    Results: results/FRPE/S0..S8, F0..F20
   Status: smoke 9/9 PASS; finite screen main gate FAIL (F1, F2): FC[0] dominates at T <= 2048;
           Waves 3/4 and M1-M5 NOT RUN (gated)
 

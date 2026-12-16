@@ -1,4 +1,6 @@
-# Master index — everything produced in this chat (phase 1 + spec v2)
+# Master index — everything produced in this chat (phase 1 + spec v2 + T_c=0 theory + FRPE line)
+
+**FRPE line (latest work): start at `reports/FRPE_COMPLETE_HANDOFF.md`.**
 
 This is the entry point for an evaluating session. It lists every owner request and what happened to it, where each
 result lives, how the two phases connect, and what the combined evidence says to do next.
@@ -32,6 +34,7 @@ The owner writes in Vietnamese; the requests below are paraphrased and translate
 | 11 | Run `BO_FRPE_RCGP_Research_Execution_Spec_v2.zip` (FRPE-RCGP); new rules: progress % only, report pos/neg counts, write directions to repo, do not ask | **Done (finite-arm waves).** Theory P0–P4, T1 (Cγ·log T, SELF_AUDITED_ONLY, constants vacuous for T ≲ 10⁸), T2, T3. Tests: 15 PASS (S0–S8, F0, F3, F7 trivial, F8, F9), 2 FAIL (F1, F2: main empirical gate; FC[0] dominates at T ≤ 2048), 3 INCONCLUSIVE (F4–F6), F10 long-horizon diagnostic FAIL (FRPE/FC[0] = 5–8.5 at T ≤ 5e4). Wave 3/4 and M1–M5 NOT RUN (gated) | `reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md`, `FRPE_THEORY.md`, `FRPE_PRIOR_ART.md`, `FRPE_NEXT_DIRECTIONS.md`, `results/FRPE/`, `handoff_v3/` |
 | 12 | "Run all directions in FRPE_NEXT_DIRECTIONS in batch" + "reason to the essence of the problem; can it be fixed?" | **Done.** Root cause = (A) robustness constant in plateau units (Z≈25), (B) uncertifiable early epochs (ψ tiny; n ≤ 2C arms hijackable), (C) structural phased-elimination waste. Fixes: FRPE-Med (median + exact order statistics + cap-tied floor; 2.4–3.2× better, coverage 1.0); crossover vs FC[0] at T = 5e5 (3.2× better, F13); lock-out immunity where FC[0]/GP-UCB are linear (F12 PASS); decaying-share hybrid matches FC[0] in corrupted cells at T = 5e4 with a 3.2× clean premium (F15). Theory: R1 independently confirmed-with-caveats; D2/D5 partial (corrected a wrong Cai–Scarlett transfer claim); D6 proved; D8 negative-then-repaired | `reports/FRPE_ROOT_CAUSE_AND_FIX.md`, `R1_RGPPE_TIGHTENING_NOTE.md`, `FRPE_D2_D5_THEORY.md`, `FRPE_D6_D8_THEORY.md`, `results/FRPE/F11–F15` |
 | 13 | "Run D15 and D16" | **Done.** D15 triggered hybrid: clean premium 3.2× → 1.65–2.3×; F12 PASS. F16 (30 seeds, rbf + Matérn, 1440 runs, Kaggle): PARTIAL. H1 PASS (FRPE-Med beats FC[0] 2.6–3.6× at T = 5e5, C = 64 on both kernels); H2 FAIL. New directions D17–D20 | `reports/FRPE_ROOT_CAUSE_AND_FIX.md` §9b–10, `results/FRPE/F16`, `FRPE_NEXT_DIRECTIONS.md` |
+| 14 | "Lower the FAIL threshold; FAIL only if very negative; audit code on fail; try variants for mildly negative results" + "Put ALL results on the repo for another chat" | **Done.** Graded-verdict rule in `OPERATING_RULES.md` §6; F1/F2/F10 re-graded SETUP-DEPENDENT, F11 and F16-H2 WEAK-NEG → VARIANTS (frozen-rule outcome kept as `frozen_rule_status`); code audit found no correctness bug but a performance issue (certifier finalises early) → D21 (F20). Batch 3 (F17–F20) running. Complete FRPE handoff written from the transcript | `reports/FRPE_COMPLETE_HANDOFF.md`, `FRPE_CODE_AUDIT.md`, `OPERATING_RULES.md` |
 
 ---
 
