@@ -55,3 +55,12 @@ These rules apply to this run and to all later runs.
   first FRPE screen several times over.
 - **Commit partial results during long runs.** When a test finishes, commit and push its results before the next
   long block, so nothing is lost if the container is reclaimed.
+- **Re-confirmed by the owner on 2026-12-16** (same wording as above):
+  - minimal screen output, progress % only;
+  - report positive / negative counts when most of the work is done;
+  - write new directions to the repo;
+  - no stopping to ask, and no Kaggle or HuggingFace token warnings;
+  - ask only about environment problems or more Kaggle accounts.
+
+  Clarification: **do not end a batch with a question such as "run the next directions?"**. Start the next ready
+  batch from `reports/FRPE_NEXT_DIRECTIONS.md` directly, and report when most of it is done.
