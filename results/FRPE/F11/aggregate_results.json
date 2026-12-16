@@ -1,0 +1,57 @@
+{
+ "label": "EXPLORATORY (screening)",
+ "runs": 240,
+ "failures": 0,
+ "frpe_vs_fc0_corrupted": [
+  {
+   "T": 10000,
+   "C": 8,
+   "ratio": 3.53077307931984,
+   "lo": 2.466668858174649,
+   "hi": 5.624525152609743
+  },
+  {
+   "T": 10000,
+   "C": 64,
+   "ratio": 4.499337944189365,
+   "lo": 3.534679179322239,
+   "hi": 5.734772536699282
+  },
+  {
+   "T": 50000,
+   "C": 8,
+   "ratio": 2.5341749359267602,
+   "lo": 1.6087358755508447,
+   "hi": 5.552607026965849
+  },
+  {
+   "T": 50000,
+   "C": 64,
+   "ratio": 1.9934500964079733,
+   "lo": 1.5609773436670271,
+   "hi": 2.6849515256552285
+  }
+ ],
+ "frpe_beats_fc0_cells": 0,
+ "corrupted_cells": 4,
+ "clean_ratio_max": 9.904513271582823,
+ "clean_ratio_min": 9.37863665158482,
+ "frpe_diag": [
+  {
+   "policy": "FRPE-Med[psi x1]",
+   "coverage": 1.0,
+   "opt_retained": 1.0,
+   "final_active": 7.616666666666666,
+   "last_nmin": 1061.5333333333333,
+   "last_width": 10.871258321729991
+  },
+  {
+   "policy": "FRPE-Med[psi x8]",
+   "coverage": 1.0,
+   "opt_retained": 1.0,
+   "final_active": 7.65,
+   "last_nmin": 1075.0666666666666,
+   "last_width": 10.86535885074965
+  }
+ ]
+}
