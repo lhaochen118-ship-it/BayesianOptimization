@@ -19,6 +19,10 @@
 | F12 lock-out | **PASS** | FC[0] and GP-UCB regret/T = 0.5 (linear); FRPE and FRPE-Med ≈ 0.005 at T = 5e4 |
 | D15 triggered hybrid | **PARTIAL**: clean premium 1.65–2.3× (was 3.2×); F12 PASS for T ≥ 1e4 (still locked out at T = 1e3, n = 8); F16 H2 FAIL (rbf 2e5 C=8 CI upper 2.84; rbf clean 2.31 > 2) | FRPE_ROOT_CAUSE_AND_FIX §9, §9b, §10 |
 | D21 full-horizon certifier (F20) | **WEAK-NEG (no gain)**: 1.03–1.14× the same hybrid; finalisation is not the bottleneck. By-product: D15 alarm fired 0/40 | FRPE_ROOT_CAUSE_AND_FIX §11 |
+| D17 rc/ra sweep + alarm diagnostic (F17) | **WEAK-NEG**; diagnostic CONFIRMED (alarm 0% at C ≤ 8) | FRPE_ROOT_CAUSE_AND_FIX §12 |
+| D18 donation (F17) | **WEAK-NEG / not exercised**: dn = 4 almost never triggers | §12 |
+| D19 60 seeds (F18) | **WEAK-NEG**: CI upper 1.63; per-seed median 1.87 → FC[0] heavy tail | §12 |
+| D20 d = 2 (F19) | **PASS** (EXPLORATORY) | §12 |
 | D16 30-seed confirmation | **PARTIAL (H1 PASS, H2 FAIL)**: FRPE-Med/FC[0] at 5e5, C=64 = 0.27 (rbf), 0.38 (Matérn), CIs < 1; constant-schedule hybrid rc=5 best in corrupted cells (0.19–0.80×) | `results/FRPE/F16`, FRPE_ROOT_CAUSE_AND_FIX §10 |
 
 ## New directions (added 2026-12-16)
@@ -110,6 +114,20 @@
   - disagreement between the per-arm median and the FC[0] mean at a 1σ level;
   - a CUSUM on residuals of the played arm.
 - PASS: the alarm fires in ≥ 80% of C = 64 runs and ≤ 10% of clean runs, and the clean ratio is ≤ 2.
+
+### D26 [METHOD] Report mean, median and P(better) in every frozen rule
+- Found in round-3 verification: rbf small-C cells have a heavy-tailed FC[0]. There, the ratio of means and the
+  per-seed view disagree (mean 0.39 vs median 3.0).
+- From now on every hypothesis states its rule on the mean ratio AND on the median per-seed ratio, and reports
+  P(policy < baseline) and an upper quantile (CVaR 90%) of regret.
+- The robustness story for small C is "tail insurance". This needs its own frozen rule: CVaR_90(policy) <
+  CVaR_90(FC[0]).
+
+### D27 [RUN] Variants of the hybrid that keep the tail insurance but cut the typical-case cost at small C
+- (a) rc schedule ∝ estimated FC[0] instability, using FC[0]'s P-IMQ weight deficit (timing only, so valid).
+- (b) rc = 5 for T < T0 then rc = 1 (front-loaded certification).
+- (c) The hybrid with FC[0] replaced by GP-UCB.
+- PASS: CVaR_90 ≤ FC[0]'s AND median per-seed ratio ≤ 1.5 in rbf C = 8 cells.
 
 ### D12 [THEORY] Gap-proportional sampling inside epochs
 

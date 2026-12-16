@@ -1,0 +1,39 @@
+{
+ "test_id": "FRPE/F17",
+ "status": "WEAK-NEG (frozen rule not met; diagnostic hypothesis confirmed)",
+ "hypothesis": "D17/D18 (frozen before the run): some (rc, ra) or donation variant reaches clean ratio <= 2 vs FC[0] at T = 5e4 AND corrupted-cell CI upper <= 1.0 in every corrupted cell (FC[0] rows: F16 seeds 0-9). Diagnostic: D15 alarm fires late or never in a large share of corrupted seeds.",
+ "seeds": 10,
+ "total_runs": 400,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/F17/aggregate_results.json",
+  "results/FRPE/F17/config.json",
+  "results/FRPE/F17/progress_6of7.txt",
+  "results/FRPE/F17/raw_results.csv",
+  "results/FRPE/F17/shards/shard_0of7.csv",
+  "results/FRPE/F17/shards/shard_1of7.csv",
+  "results/FRPE/F17/shards/shard_2of7.csv",
+  "results/FRPE/F17/shards/shard_3of7.csv",
+  "results/FRPE/F17/shards/shard_4of7.csv",
+  "results/FRPE/F17/shards/shard_5of7.csv",
+  "results/FRPE/F17/shards/shard_6of7.csv",
+  "results/FRPE/F17/test_report.md",
+  "results/FRPE/batch3_paired_ratios.csv",
+  "results/FRPE/per_seed_view.csv"
+ ],
+ "limitations": [
+  "Finite arms, d = 1 unless stated; T <= 1000; sigma = 0.25, ||f||_k = 1.5.",
+  "RGP-PE uses upstream practical defaults (beta = 4, b = 0.1, psi = 0.5) with C = count: its theory is for ADD."
+ ],
+ "next_jobs_allowed": [
+  "see reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md"
+ ],
+ "commit": "3172ab9f88faa6a1c6a44e6a2526eac0d154eed0",
+ "timestamp_utc": "2026-12-16T05:49:17.915105+00:00",
+ "model": "FREQ (primary: query-adaptive plateau-target), see config",
+ "primary_metric": "cumulative regret; paired ratio vs FC[0]; clean ratio vs best clean",
+ "pass_rule": "descriptive (no gate)",
+ "label": "EXPLORATORY (screening)",
+ "frozen_rule_status": "FAIL (rule not met)",
+ "status_note": "Paired vs FC[0] (F16 rbf seeds 0-9). No variant meets 'clean <= 2 AND every corrupted CI upper <= 1.0': best clean 2.06 (rc=1,ra=10); corrupted CI uppers > 1 at T <= 2e5 for every variant. At 5e5, C=64 all variants beat FC[0] (0.33-0.65, CI < 1). Diagnostic part CONFIRMED: alarm fires in 0% of runs at C <= 8 and 10-30% at C=64; donation (dn=4) almost never triggers (active set rarely <= 4), so dn=4 rows equal their no-dn rows. Larger rc trades clean cost (2.1 -> 3.5) for long-T gains (0.65 -> 0.33). Per-seed view (results/FRPE/per_seed_view.csv): rbf C=8 means are driven by FC[0]'s heavy tail."
+}

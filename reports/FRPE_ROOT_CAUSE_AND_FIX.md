@@ -7,8 +7,9 @@ Status of the content:
 - All proofs are SELF_AUDITED_ONLY.
 - All empirical numbers come from the files named in each section.
 - Diagnostics used K = 32 rbf, r = 0.5 plateau-target, σ = 0.25, ‖f‖_k = 1.5, via
-  `/tmp/claude-0/s/204110040688/scratchpad/diag.py`. That script is not in the repo. Its single-seed per-epoch
-  tables are quoted below.
+  `experiments/frpe_aux/diag.py` (moved into the repo on 2026-12-16). Its single-seed per-epoch tables are quoted
+  below. All single-seed numbers in §1–§2 were re-run on 2026-12-16 and reproduced exactly: 8746, Δ = 1598.1 and
+  319.6, 631, 3625, 9677; γ = 57.3 / 70.4; ψ = 0.0061 / 0.0049; L = 2.77 / 2.85; Z = 25.0 / 25.4.
 
 ## 1. Diagnosis: three separable causes
 
@@ -95,7 +96,7 @@ Status of the content:
 - Measured effect (single seed, T = 5·10⁴):
   - C = 8: total regret 3625 for FRPE-Med, against 15680 for FRPE and 1911 for FC[0] (both 10-seed F10 means).
   - C = 64: 9677, against 27333 for FRPE and 5371 for FC[0].
-- **About 3–4× better than FRPE, still about 1.8× worse than FC[0].**
+- **2.8–4.3× better than FRPE, still 1.8–1.9× worse than FC[0]** (single seed vs 10-seed means).
 - The 10-seed screen is F11, below.
 
 ### Fix 3 (Cause C): not fixed; it is structural
@@ -122,13 +123,14 @@ Status of the content:
    - It also has one structural reason: (C), phased elimination wastes pulls on near-optimal arms.
    - None of these is a bug or a false theorem: coverage held in 100% of KNOWN-CAP cells in F1–F10.
 2. **What can be fixed.**
-   - (A) and (B) are fixed by FRPE-Med plus the cap-tied repeat floor: about 3–4× lower regret, and valid for
-     value-adaptive adversaries too.
+   - (A) and (B) are fixed by FRPE-Med plus the cap-tied repeat floor: 1.3–3.2× lower regret than FRPE in
+     corrupted cells and 1.2–1.4× in clean cells (F11, 10 seeds), and valid for value-adaptive adversaries too.
    - (C) is not fixed. It needs a hybrid or BARBAR-style design (D11, D12 in `FRPE_NEXT_DIRECTIONS.md`).
 3. **What FRPE buys.**
    - Immunity to the lock-out attack that provably breaks FC[0] and GP-UCB (F12: 0.5·T vs ≈ 0.005·T).
    - The fair headline is not "FRPE beats FC[0]" but "FC[0] is not robust; certified robustness costs about
-     2–8× average-case regret at T ≤ 5·10⁴ against non-worst-case adversaries".
+     2.0–4.5× average-case regret in corrupted cells and 8.8–9.6× in clean cells at T ≤ 5·10⁴ (F11), against
+     non-worst-case adversaries".
 
 ## 4. F11: 10-seed screen of FRPE-Med (240 runs, same cells and seeds as F10)
 
@@ -225,7 +227,7 @@ Lock-out (F12), regret / T at T = 1e3 / 1e4 / 5e4:
 | variant | n = 3 | n = 8 |
 |---|---|---|
 | ρ_t = min(0.25, 5/√t) | 0.087 / 0.018 / 0.0051 | 0.154 / 0.032 / 0.0104 |
-| ρ = 0.1 | 0.4995 / 0.0225 / 0.0067 | 0.4995 / 0.053 / 0.014 |
+| ρ = 0.1 | 0.4995 / 0.0265 / 0.0063 | 0.4995 / 0.0533 / 0.0141 |
 | FC[0], GP-UCB | 0.5 / 0.5 / 0.5 | 0.5 / 0.5 / 0.5 |
 
 What this shows:
@@ -336,3 +338,60 @@ Consequence (new hypothesis H-FX). The hybrid's gains in corrupted cells probabl
 come from certified restriction of the action set.
 - If true, the certificate is a by-product; the mechanism is structured forced exploration.
 - This must be tested with a control (D24) before any claim about the hybrid.
+
+## 12. Batch 3 results: F17, F18, F19 (2026-12-16; Kaggle 6 shards + 1 local; 640 runs)
+
+Script: `experiments/frpe_aux/b3eval.py`. Output: `results/FRPE/batch3_paired_ratios.csv`.
+Per-seed view: `experiments/frpe_aux/median_check.py`, output `results/FRPE/per_seed_view.csv`.
+
+**F17 (D17 rc/ra sweep + D18 donation; rbf, 10 seeds, paired with F16 seeds 0–9): WEAK-NEG.**
+The frozen rule is not met.
+
+| variant | clean 5e4 | 5e4 C=8 | 5e4 C=64 | 2e5 C=8 | 5e5 C=64 | alarm rate at C=64 |
+|---|---|---|---|---|---|---|
+| rc=1, ra=5 (D15) | 2.07 | 0.81 | 0.91 | 1.13 | 0.65 [0.44, 0.97] | 0 (5e4), 0.3 (5e5) |
+| rc=1, ra=10 | 2.06 | 0.81 | 0.91 | 1.13 | 0.64 | same |
+| rc=2, ra=5 | 2.52 | 1.01 | 0.83 | 0.79 | 0.52 | 0.2 |
+| rc=3, ra=5 | 2.81 | 0.92 | 0.80 | 0.72 | 0.46 | 0.3 |
+| rc=3, ra=10 | 2.81 | 0.92 | 0.88 | 0.72 | 0.43 | 0.3 |
+| rc=5, dn=4 | 3.49 | 1.01 | 0.89 | 0.71 | **0.33 [0.23, 0.50]** | 0 |
+
+- No variant has clean ≤ 2 together with every corrupted CI upper ≤ 1.0.
+- At T = 5e5, C = 64, every variant beats FC[0] with CI < 1.
+- Larger rc trades clean cost for long-horizon gain.
+- **The diagnostic part of D17 is confirmed.** The alarm fires in 0% of runs at C ≤ 8 and in 10–30% at C = 64.
+- Donation (dn = 4) almost never triggers, because the certified set rarely drops to ≤ 4 arms. So the dn rows are
+  practically the no-dn rows.
+
+**F18 (D19, 60 seeds at rbf T = 2e5, C = 8): WEAK-NEG.** D15 / FC[0] = 0.92 [0.50, 1.63]; CI upper 1.63 > 1.5.
+
+**F19 (D20, d = 2, K = 64 rbf, 10 seeds; EXPLORATORY): PASS.**
+- The rc = 5 hybrid beats FC[0] in all 4 corrupted cells: 0.18–0.44, CI < 1.
+- It also wins by median (0.29–0.54) and by P(better) = 0.7–0.8.
+- FRPE-Med coverage is 1.0. FRPE-Med alone loses at 5e4 (1.5–1.8×) and is 0.51–0.95 at 2e5.
+
+### Important caveat found in this round: ratio of means vs per-seed view
+
+In the rbf, C = 8 cells FC[0]'s regret is extremely heavy-tailed (coefficient of variation 1.8–2.7). A few
+catastrophic seeds dominate its mean. There, the ratio-of-means advantage of the certified policies does **not**
+hold seed by seed:
+
+| cell | policy | ratio of means | median per-seed ratio | P(policy < FC[0]) |
+|---|---|---|---|---|
+| rbf 5e4 C=8 (F16) | hybrid rc=5 | 0.68 | 3.10 | 0.40 |
+| rbf 2e5 C=8 (F16) | hybrid rc=5 | 0.39 | 3.03 | 0.33 |
+| rbf 2e5 C=8 (F18, 60 seeds) | hybrid rc=5 | 0.41 | 2.99 | 0.30 |
+| rbf 2e5 C=8 (F18, 60 seeds) | FRPE-Med | 1.02 | 7.34 | 0.18 |
+| rbf 5e5 C=64 (F16) | FRPE-Med | 0.27 | 0.33 | 0.90 |
+| Matérn 5e5 C=64 (F16) | FRPE-Med | 0.38 | 0.43 | 0.80 |
+| Matérn 2e5 C=8 (F16) | hybrid rc=5 | 0.19 | 0.19 | 0.97 |
+
+Interpretation:
+- **F16-H1, FRPE-Med at T = 5e5 and C = 64, holds by every measure.**
+- The hybrid's gains in Matérn cells and in all C = 64 cells at long T hold seed by seed.
+- In rbf at small C, the hybrid (and FRPE-Med) are **tail-risk insurance**. In typical seeds they are about 2–3×
+  (hybrid) or about 7× (FRPE-Med) worse than FC[0]. They win on average because they avoid FC[0]'s rare
+  catastrophic runs.
+- That is a legitimate robustness property, but earlier statements such as "hybrid rc = 5 best in every corrupted
+  cell, 0.19–0.80×" must be read as means only.
+- Future frozen rules report mean, median and P(better) together (D26).

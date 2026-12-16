@@ -35,8 +35,8 @@ All numbers come from `results/FRPE/<test>/`, each with `config.json`, `raw_resu
 | **F2 r ∈ {0.1, 0.9}** | **SETUP-DEPENDENT** (frozen rule: FAIL) | 4,800 runs; same pattern |
 | F3 magnitude stress (r = 1.1…1e8) | PASS (finite, no failures) | FRPE stays finite but is **worse than FC[0]** at every magnitude. FC[0] neutralises huge outliers (e.g. K=64 rbf r=1e4: FC[0] 27, GP-UCB 503) |
 | F4 adversary information | INCONCLUSIVE (descriptive) | FRPE is insensitive to adversary type (215.4 vs 215.6), as the predeclared plan predicts. Still worse than FC[0] |
-| F5 ablations | INCONCLUSIVE (descriptive) | **Mechanisms behave as designed, inside an algorithm that loses:** (a) removing P-IMQ = equal averaging = base at r = 0.5 (in-plateau weights are flat), but at r = 1e4 regret goes 215 → 392; (b) removing repeats or rare switching: 197 → 332 |
-| F6 dimension / horizon | INCONCLUSIVE (descriptive) | d = 6, T = 1000: FRPE[C,practical] 326 vs FC[0] 343 (only near-tie); elsewhere FC[0] better. RGP-PE worst at d = 2 (730) |
+| F5 ablations | INCONCLUSIVE (descriptive) | **Mechanisms behave as designed, inside an algorithm that loses:** (a) removing P-IMQ = equal averaging = base at r = 0.5 (in-plateau weights are flat), but at r = 1e4 regret goes 215 → 392; (b) removing repeats or rare switching: 197 → 332 (mean of the two r = 0.5 cells; per cell 179/215 → 302–304/360–361) |
+| F6 dimension / horizon | INCONCLUSIVE (descriptive) | d = 6, T = 1000: FRPE[C,practical] 326 vs FC[0] 343 (mean over C ∈ {0, 4}; per cell: C = 0 282 vs 341, practical better; C = 4 371 vs 346, FC[0] better). Elsewhere FC[0] better or tied. RGP-PE worst at d = 2 (730) |
 | F7 budget-free cap | PASS (**trivially**) | cap = 0 at T ∈ {512, 2048}, so only C = 0 cells are covered; coverage there = 1.0. **Uncovered cells (C_true > cap) lose coverage: 0.43–0.48**, so the in-plateau adversary does break the confidence set once the Δ term is missing (the theory predicts this; it is not a theorem violation) |
 | F8 FREQ lower bound | PASS | count ≤ C always; first-C actions identical across instances; max_j regret ≥ CΔ/2 in every cell (1,440 runs) |
 | F9 runtime | PASS | no failures as K grows |
@@ -48,7 +48,9 @@ All numbers come from `results/FRPE/<test>/`, each with `config.json`, `raw_resu
 | **F15** hybrid, decaying ρ (rc = 5) | INCONCLUSIVE | T = 5e4: C = 8 0.97×, C = 64 0.78× [0.50, 1.11]; clean 3.2× |
 | **F16** 30-seed confirmation (rbf + Matérn-3/2, 1440 runs) | **PARTIAL** | H1 PASS: FRPE-Med / FC[0] at 5e5, C = 64 = 0.27 [0.20, 0.38] (rbf), 0.38 [0.28, 0.52] (Matérn). H2 WEAK-NEG → variants F17/F18/F20: D15 rbf clean 2.31 > 2, rbf 2e5 C = 8 CI upper 2.84. Hybrid rc = 5: 0.19–0.80× in corrupted cells |
 | **F20** D21 full-horizon certifier (80 runs) | WEAK-NEG (no gain) | 1.03–1.14× the same hybrid; D15 alarm fired 0/40; certifier active set 8–32/32 → control D24 |
-| F17–F19 (batch 3) | RUNNING | Kaggle shards; see `FRPE_COMPLETE_HANDOFF.md` §8 |
+| **F17** D17 sweep + D18 donation (400 runs) | WEAK-NEG | No variant meets clean ≤ 2 AND corrupted CI upper ≤ 1; all beat FC[0] at 5e5 (0.33–0.65); alarm 0% at C ≤ 8 |
+| **F18** D19, 60 seeds (120 + 120 runs) | WEAK-NEG | D15 0.92 [0.50, 1.63]; per-seed median 1.87, P(better) 0.25 (FC[0] heavy tail) |
+| **F19** d = 2, K = 64 (120 runs) | **PASS** | hybrid rc = 5: 0.18–0.44 in every corrupted cell (CI < 1, median < 1); FRPE-Med coverage 1.0 |
 
 **Coverage under KNOWN-CAP is 1.0 in every F1 cell.** The theorem's confidence statement is not contradicted
 anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
@@ -75,7 +77,8 @@ anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
 
 ### Count (all executed tests)
 
-- **PASS: 15**: S0–S8, F0, F3, F7 (trivial), F8, F9, F12. Recount: an earlier version said 16. The theory gates
+- **PASS: 16**: S0–S8, F0, F3, F7 (trivial), F8, F9, F12, F19. Recount: an earlier version said 16 before F19
+  existed, a counting error. The theory gates
   G2, G3 and G4 are counted separately.
 - **FAIL (graded scale, OPERATING_RULES §6): 0.** Under the frozen rules, 4 tests missed: F1, F2, F10, F11. They are re-graded as
   SETUP-DEPENDENT (F1, F2, F10: negative at T ≤ 5e4, recovered at T ≥ 2e5 by FRPE-Med) and WEAK-NEG → VARIANTS (F11).

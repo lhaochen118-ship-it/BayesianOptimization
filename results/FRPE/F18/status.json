@@ -1,0 +1,39 @@
+{
+ "test_id": "FRPE/F18",
+ "status": "WEAK-NEG",
+ "hypothesis": "D19 (frozen before the run): with 60 seeds total (F16 seeds 0-29 + 30-59), D15 / FC[0] at rbf T = 2e5, C = 8 has CI upper <= 1.5; also report the median ratio and P(policy < FC[0]).",
+ "seeds": 30,
+ "total_runs": 120,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/F18/aggregate_results.json",
+  "results/FRPE/F18/config.json",
+  "results/FRPE/F18/progress_6of7.txt",
+  "results/FRPE/F18/raw_results.csv",
+  "results/FRPE/F18/shards/shard_0of7.csv",
+  "results/FRPE/F18/shards/shard_1of7.csv",
+  "results/FRPE/F18/shards/shard_2of7.csv",
+  "results/FRPE/F18/shards/shard_3of7.csv",
+  "results/FRPE/F18/shards/shard_4of7.csv",
+  "results/FRPE/F18/shards/shard_5of7.csv",
+  "results/FRPE/F18/shards/shard_6of7.csv",
+  "results/FRPE/F18/test_report.md",
+  "results/FRPE/batch3_paired_ratios.csv",
+  "results/FRPE/per_seed_view.csv"
+ ],
+ "limitations": [
+  "Finite arms, d = 1 unless stated; T <= 1000; sigma = 0.25, ||f||_k = 1.5.",
+  "RGP-PE uses upstream practical defaults (beta = 4, b = 0.1, psi = 0.5) with C = count: its theory is for ADD."
+ ],
+ "next_jobs_allowed": [
+  "see reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md"
+ ],
+ "commit": "3172ab9f88faa6a1c6a44e6a2526eac0d154eed0",
+ "timestamp_utc": "2026-12-16T05:49:19.138935+00:00",
+ "model": "FREQ (primary: query-adaptive plateau-target), see config",
+ "primary_metric": "cumulative regret; paired ratio vs FC[0]; clean ratio vs best clean",
+ "pass_rule": "descriptive (no gate)",
+ "label": "EXPLORATORY (screening)",
+ "frozen_rule_status": "FAIL (rule not met)",
+ "status_note": "60 seeds (F16 0-29 + F18 30-59), rbf T=2e5 C=8. D15/FC[0] = 0.92 [0.50, 1.63]: CI upper 1.63 > 1.5. rc=5: 0.41 [0.25, 0.81]; FRPE-Med: 1.02 [0.59, 2.05]. IMPORTANT per-seed view: median per-seed ratio D15 1.87, rc=5 2.99, FRPE-Med 7.34; P(policy < FC[0]) = 0.25, 0.30, 0.18. The ratio-of-means advantage comes entirely from FC[0]'s heavy right tail (catastrophic seeds); in typical seeds every certified policy is 2-7x worse in this cell."
+}

@@ -1,0 +1,25 @@
+{
+ "label": "EXPLORATORY (screening)",
+ "runs": 120,
+ "failures": 0,
+ "frpe_vs_fc0_corrupted": [
+  {
+   "C": 8,
+   "ratio": 1.1217211562439662,
+   "lo": 0.619574429068914,
+   "hi": 2.756146086638024
+  }
+ ],
+ "frpe_beats_fc0_cells": 0,
+ "corrupted_cells": 1,
+ "frpe_diag": [
+  {
+   "policy": "FRPE-Med[psi x1]",
+   "coverage": 1.0,
+   "opt_retained": 1.0,
+   "final_active": 2.533333333333333,
+   "last_nmin": 20283.0,
+   "last_width": 6.536979747036498
+  }
+ ]
+}

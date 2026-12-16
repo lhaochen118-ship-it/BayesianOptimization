@@ -71,19 +71,19 @@ each `results/FRPE/<T>/status.json`.
 | F15 | Hybrid with decaying share rc = 5 | INCONCLUSIVE. C = 8: 0.97×; C = 64: 0.78× [0.50, 1.11]; clean 3.2× |
 | F16 H1 | FRPE-Med / FC[0] CI < 1 at 5e5, C = 64, on rbf AND Matérn-3/2 (30 seeds) | **PASS**. rbf 0.27 [0.20, 0.38]; Matérn 0.38 [0.28, 0.52] |
 | F16 H2 | D15 hybrid: corrupted CI upper ≤ 1.5 at T ≥ 5e4; clean ≤ 2 at 5e4 | WEAK-NEG → VARIANTS [FAIL]. rbf 2e5 C = 8 CI upper 2.84 (heavy-tailed FC[0]); rbf clean 2.31; Matérn clean 1.65 passes |
-| F17 | D17/D18: some (rc, ra) or donation variant reaches clean ≤ 2 AND every corrupted CI upper ≤ 1.0 | RUNNING (batch 3) |
-| F18 | D19: 60 seeds total, D15 / FC[0] at rbf 2e5 C = 8 has CI upper ≤ 1.5 | RUNNING |
-| F19 | D20: at d = 2, K = 64, the hybrid with rc = 5 beats FC[0] at 2e5 in corrupted cells; FRPE-Med coverage 1.0 | RUNNING |
+| F17 | D17/D18: some (rc, ra) or donation variant reaches clean ≤ 2 AND every corrupted CI upper ≤ 1.0 | WEAK-NEG [FAIL]. Best clean 2.06; corrupted CI uppers > 1 at T ≤ 2e5; all variants beat FC[0] at 5e5 C = 64 (0.33–0.65). Diagnostic confirmed: alarm 0% at C ≤ 8, 10–30% at C = 64; donation almost never triggers |
+| F18 | D19: 60 seeds total, D15 / FC[0] at rbf 2e5 C = 8 has CI upper ≤ 1.5 | WEAK-NEG [FAIL]. 0.92 [0.50, 1.63]. Per-seed: median ratio 1.87, P(better) 0.25. rc = 5: 0.41 by mean but median 2.99 |
+| F19 | D20: at d = 2, K = 64, the hybrid with rc = 5 beats FC[0] at 2e5 in corrupted cells; FRPE-Med coverage 1.0 | **PASS**. 0.18–0.44 in all 4 corrupted cells (CI < 1; median 0.29–0.54; P(better) 0.7–0.8); coverage 1.0 |
 | F20 | D21: a full-horizon certifier budget (cf = 1) lowers hybrid corrupted regret, at clean cost ≤ 1.2× | WEAK-NEG [FAIL]: no gain (1.03–1.14×). By-product: D15 alarm fired 0/40; certifier final active set 8–32/32 (§5 finding 11) |
 
-Counts on the graded scale: 27 finished tests, verified by script against `results/FRPE/*/status.json`.
-- PASS 15: S0–S8, F0, F3, F7 (trivial), F8, F9, F12. The D15 rows of F12 are a re-run of F12, not a separate test.
+Counts on the graded scale: 30 finished tests, verified by script against `results/FRPE/*/status.json`.
+- PASS 16: S0–S8, F0, F3, F7 (trivial), F8, F9, F12, F19. The D15 rows of F12 are a re-run of F12, not a separate
+  test.
 - PARTIAL 2: F13; F16 (H1 PASS, H2 WEAK-NEG).
 - SETUP-DEPENDENT 3: F1, F2, F10.
-- WEAK-NEG 2: F11, F20.
+- WEAK-NEG 4: F11, F17, F18, F20.
 - INCONCLUSIVE 5: F4, F5, F6, F14, F15.
 - **FAIL 0.**
-- F17–F19 are still running.
 - Correction: earlier chat replies said "15 PASS" for the first FRPE run (the true count was 14) and "17 PASS" after
   re-grading (the true count is 15). Both were counting errors; the counts above are recomputed.
 
@@ -164,7 +164,8 @@ Coverage was 1.0 in every cell.
    on 2 kernels with 30 seeds. Coverage was 1.0 in every FRPE-Med cell of every test.
 2. **Lock-out immunity.** FC[0] and GP-UCB are linear (regret/T = 0.5) after 3 in-plateau corruptions. Every
    certified variant escapes for T ≥ 1e4.
-3. **The hybrid is the practical sweet spot when corruption is present.**
+3. **The hybrid is the practical sweet spot when corruption is present (by mean; see finding 12 for the per-seed
+   caveat).**
    - rc = 5 gives 0.19–0.80× FC[0] in corrupted cells.
    - Its clean premium is 2.4–3.8×.
    - D15 cuts the clean premium to 1.65–2.3× but loses corrupted-cell performance at long T.
@@ -186,6 +187,18 @@ Coverage was 1.0 in every cell.
     - Hypothesis H-FX: the hybrid's corrupted-cell gains come from forced exploration data feeding FC[0], not from
       certified restriction. Control D24 is the top priority.
     - D15 is effectively a plain rc = 1 hybrid.
+
+12. **Ratio of means vs per-seed view (found 2026-12-16).** In rbf C = 8 cells, FC[0]'s regret is extremely
+    heavy-tailed (CV 1.8–2.7).
+    - There, the hybrid's mean advantage (0.39–0.68) coexists with a median per-seed ratio of about 3 and
+      P(better) of only 0.30–0.40.
+    - FRPE-Med is worse still: median 6.8–7.8.
+    - So at small C in rbf, the certified methods are tail-risk insurance, not typical-case improvements.
+    - F16-H1 (FRPE-Med at 5e5, C = 64) holds by every measure (median 0.33 / 0.43; P(better) 0.9 / 0.8). So do the
+      Matérn and d = 2 hybrid wins.
+    - Table: `FRPE_ROOT_CAUSE_AND_FIX.md` §12.
+13. **d = 2 (F19):** the rc = 5 hybrid beats FC[0] in every corrupted cell, already at T = 5e4, by mean and by
+    median.
 
 ### Adversary definitions (code: `src/bo_research/corruption/freq_env.py`)
 - `plateau_target` (primary, query-adaptive). It sees the past and x_t, not ε_t.
@@ -212,7 +225,9 @@ Coverage was 1.0 in every cell.
    exactly.
 9. The F16 `status.json` said 20 seeds; corrected to 30.
 10. A single-seed audit check (D21: 2164 → 1553) was reported before the 10-seed grid; F20 refuted it.
-11. Report-vs-data verification by script (2026-12-16) found and fixed 8 more errors: wrong FRPE-Med-vs-FRPE
+11. Round-3 verification (2026-12-16) found 7 more errors and 1 analysis gap (list in `FRPE_CODE_AUDIT.md`,
+    round 3).
+12. Report-vs-data verification by script (2026-12-16) found and fixed 8 more errors: wrong FRPE-Med-vs-FRPE
     ratio, incomplete F10 ratio, three wrong PASS counts, seed counts hard-coded to 20, F20 diagnostic range, and
     the practical coverage figure. Full list: `FRPE_CODE_AUDIT.md`, last section. Re-check with
     `python experiments/frpe_aux/verify.py`.
@@ -234,13 +249,13 @@ Coverage was 1.0 in every cell.
   its `status.json`.
 - **Statistics.** Paired seeds; ratio of means with paired bootstrap 95% CI (2000 resamples).
 
-## 8. Status of batch 3 (in progress when this file was written)
+## 8. Status of batch 3 (complete)
 
 | Test | Direction | Where it runs | Status |
 |---|---|---|---|
-| F17 (400 runs) | D17 rc/ra sweep plus alarm diagnostics; D18 donation | 6 Kaggle shards + local shard 6/7 | local shard done; Kaggle running |
-| F18 (120 runs) | D19 60 seeds | same | same |
-| F19 (120 runs) | D20 d = 2 | same | same |
+| F17 (400 runs) | D17 rc/ra sweep plus alarm diagnostics; D18 donation | 6 Kaggle shards + local shard 6/7 | **done**: WEAK-NEG |
+| F18 (120 runs) | D19 60 seeds | same | **done**: WEAK-NEG |
+| F19 (120 runs) | D20 d = 2 | same | **done**: PASS |
 | F20 (80 runs) | D21 full-horizon certifier | local | **done**: WEAK-NEG (no gain) |
 
 The final verdicts will be added to `FRPE_ROOT_CAUSE_AND_FIX.md`, `FRPE_NEXT_DIRECTIONS.md`, the handoff

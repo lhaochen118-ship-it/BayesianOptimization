@@ -74,3 +74,39 @@ Verified correct:
 
 Not verifiable from saved data: the per-epoch diagnostic numbers in §1 of the root-cause report (Z ≈ 25, width
 190–1598). They came from `experiments/frpe_aux/diag.py`, which is now in the repo.
+
+## Round 3 (2026-12-16, second "check again" request)
+
+Scope: every remaining numeric claim. That covers the F0–F9 scoreboard, root-cause §1–§8, the theory-constant
+claims and the batch-3 results. Single-seed diagnostics were re-run, not trusted.
+
+Errors found and fixed:
+1. Root-cause §2, Fix 2: "about 3–4× better than FRPE, about 1.8× worse than FC[0]" (single seed). True: 2.8–4.3×
+   and 1.8–1.9×.
+2. Root-cause §3 bottom line: "about 3–4× lower regret" contradicted F11. True (10 seeds): 1.3–3.2× in corrupted
+   cells, 1.2–1.4× in clean cells.
+3. Root-cause §3: certification costs "2–8×". True (F11): 2.0–4.5× in corrupted cells and **8.8–9.6× in clean
+   cells**.
+4. Root-cause §8, F12 hybrid ρ = 0.1 row: 0.0225 / 0.0067 / 0.053 / 0.014 did not match the data.
+   - True: 0.0265 / 0.0063 / 0.0533 / 0.0141.
+   - The old numbers came from the first F12 run, before F12 was re-run with the D15 variant.
+5. Root-cause header said `diag.py` is not in the repo. It is now, and its numbers were re-run exactly.
+6. Scoreboard F5 "197 → 332" did not say it is the mean of the two r = 0.5 cells. Now stated, with per-cell
+   values.
+7. Scoreboard F6 "only near-tie 326 vs 343" hid the per-cell picture. At d = 6, T = 1000, C = 0, FRPE[practical]
+   is better than FC[0] (282 vs 341); at C = 4 it is worse (371 vs 346). Now stated.
+
+Analysis gap found and fixed:
+- The ratio of means hides a per-seed reversal in rbf small-C cells, caused by FC[0]'s heavy tail. Added
+  `median_check.py` and the per-seed table (root-cause §12), plus D26.
+
+Verified correct in round 3:
+- F3 (FC[0] 27 vs GP-UCB 503; FRPE > FC[0] in 100% of cells), F4 (215.4 / 215.6 / 215.6), F7 (0.475, 0.433),
+  F0 (600).
+- KNOWN-CAP coverage 1.0 in F0–F10.
+- Root-cause §4 growth factors (×4.69, ×2.08), §6 (≈ 0.105 per round), §8 table (re-bootstrapped; CI ends differ
+  by ≤ 0.02 from RNG).
+- §9 D15 sanity, the T2 cap table (0, 0, 0, 2, 6, 15 for T ≤ 1e7).
+- T1 vacuity, checked for T ≤ 1e7: clean bound R/T = 385 → 8.4 > 2B = 3.
+- The T = 1e8 row was still computing when this was written. Extrapolating R/T ∝ √(γ/T) gives ≈ 3.0 at 1e8, so
+  "vacuous for T ≲ 1e8" is consistent but borderline.
