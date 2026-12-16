@@ -359,7 +359,7 @@ The frozen rule is not met.
 - No variant has clean ≤ 2 together with every corrupted CI upper ≤ 1.0.
 - At T = 5e5, C = 64, every variant beats FC[0] with CI < 1.
 - Larger rc trades clean cost for long-horizon gain.
-- **The diagnostic part of D17 is confirmed.** The alarm fires in 0% of runs at C ≤ 8 and in 10–30% at C = 64.
+- **The diagnostic part of D17 is confirmed.** The alarm fires in 0% of runs at C ≤ 8 and in 0–30% at C = 64 (0% at T = 5e4 for rc = 1).
 - Donation (dn = 4) almost never triggers, because the certified set rarely drops to ≤ 4 arms. So the dn rows are
   practically the no-dn rows.
 
