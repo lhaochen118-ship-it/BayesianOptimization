@@ -64,3 +64,30 @@ These rules apply to this run and to all later runs.
 
   Clarification: **do not end a batch with a question such as "run the next directions?"**. Start the next ready
   batch from `reports/FRPE_NEXT_DIRECTIONS.md` directly, and report when most of it is done.
+
+## 6. Graded verdicts (owner rule, 2026-12-16)
+
+Owner's instruction: lower the FAIL threshold. Mark a direction FAIL only when its result is truly very
+negative, and audit the code carefully before marking anything FAIL. For mildly negative results, run more
+experiments or a modified idea: an idea can fail in one experimental setup and succeed in another.
+
+Verdict scale. The frozen pass rule is still reported verbatim: no fabrication, negatives preserved.
+- **PASS**: the frozen rule holds.
+- **PARTIAL**: part of the frozen rule holds, or it holds in some of the intended regimes.
+- **WEAK-NEG → VARIANTS**: the frozen rule misses but the result is not strongly negative. Examples: a CI that
+  crosses 1, a ratio between 1 and 2, or a win in some other setup (horizon, kernel, budget, adversary). Such a
+  direction is **not** closed. The same batch, or the next one, must:
+  - (a) widen the setup in which it is tested; and
+  - (b) try at least 2 modified variants of the idea.
+  Each variant must be written to `reports/FRPE_NEXT_DIRECTIONS.md` with its own frozen rule.
+- **FAIL**, only if all of the following hold:
+  - (i) the method is clearly worse than the baseline: ratio ≥ 2 with the CI excluding 1, in every regime it was
+    designed for;
+  - (ii) at least 2 variants or alternative setups have been tried and also failed;
+  - (iii) a **code audit** has been done and recorded, with no bug found. The audit covers: reproducing one row by
+    hand; checking the coverage and validity counters; confirming that baselines and the method see identical
+    seeds, environments and corruption; and reading the core update / elimination code line by line.
+- A frozen-rule miss that comes from the setup is labelled **SETUP-DEPENDENT**, with the setup where it works.
+  Example: short horizon vs long horizon.
+- Automatic labels printed by scripts are provisional. The final status in `status.json` must follow this scale,
+  with a `status_note` explaining the decision.

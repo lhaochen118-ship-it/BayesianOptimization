@@ -18,7 +18,7 @@ class HybridFCCert:
     oracle_budget = False
 
     def __init__(self, Kmat, sigma, T, rng, fc_policy, delta=0.1, Bk=1.0, C_cap=0, gamma_T=None, rho=0.25,
-                 rho_c=None, rho_c_alarm=None, donate_m=None, label=None):
+                 rho_c=None, rho_c_alarm=None, donate_m=None, cert_full=False, label=None):
         """rho: constant certification share.  rho_c (optional): decaying share rho_t = min(rho, rho_c / sqrt(t)),
         i.e. about 2 rho_c sqrt(T) certification rounds in total."""
         self.rho, self.T = float(rho), int(T)
@@ -38,8 +38,11 @@ class HybridFCCert:
         # D18 donation: once the certified active set has <= donate_m arms, every round goes to the certifier.
         # The trigger reads certifier state only (its active set), so the certifier's guarantee is unaffected.
         # The certifier is then built with the full horizon T as budget so that it cannot run out of schedule.
+        # cert_full (D21, audit finding): same full-horizon budget without donation.  With budget ~2 rc sqrt(T) the
+        # certifier finalises (freezes its active set) once its next epoch no longer fits, leaving ~half the
+        # budget unused; with budget T it keeps eliminating for the whole run at the same share schedule.
         self.donate_m = None if donate_m is None else int(donate_m)
-        if self.donate_m is not None:
+        if self.donate_m is not None or cert_full:
             self.cert = FRPEMedian(Kmat, sigma, int(T), rng, delta, Bk=Bk, C_cap=C_cap, gamma_T=gamma_T)
         self.donate_t = None
         self.alarm, self.alarm_t, self._n_ep = False, None, 0

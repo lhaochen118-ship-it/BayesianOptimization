@@ -104,7 +104,7 @@ def make_policy(name, Km, T, C, seed, g):
         ra = float(kv["ra"]) if "ra" in kv else None
         dn = int(kv["dn"]) if "dn" in kv else None
         fc = FCRCGPUCB(Km, SIGMA, T, rng, DELTA, fc_theory(Km.shape[0], T, L, c), 0, "zero")
-        return HybridFCCert(Km, SIGMA, T, rng, fc, DELTA, Bk=BK, C_cap=C, gamma_T=g, rho=rho, rho_c=rc, rho_c_alarm=ra, donate_m=dn, label=name)
+        return HybridFCCert(Km, SIGMA, T, rng, fc, DELTA, Bk=BK, C_cap=C, gamma_T=g, rho=rho, rho_c=rc, rho_c_alarm=ra, donate_m=dn, cert_full=kv.get("cf") == "1", label=name)
     if name.startswith("FRPE-Med"):   # D10 fix (reports/FRPE_ROOT_CAUSE_AND_FIX.md); psi multiplier in name
         pm = float(name.split("psi x")[1].rstrip("]")) if "psi x" in name else 1.0
         return FRPEMedian(Km, SIGMA, T, rng, DELTA, Bk=BK, C_cap=C, gamma_T=g, psi_mult=pm, label=name)
@@ -252,6 +252,10 @@ def grid(tid):
         pol = ["FC[0]", "FRPE-Med[psi x1]", "HYB[FC0+Med,rho=0.25,rc=5]"]
         return [(p, 64, 2, "rbf", T, C, 0.5, "plateau_target", s) for T in (50000, 200000) for C in (8, 64)
                 for p in pol for s in range(10)]
+    if tid == "F20":   # D21 audit finding: certifier with full-horizon budget (no premature finalise); pairs with F16
+        pol = ["HYB[FC0+Med,rho=0.25,rc=5,cf=1]", "HYB[FC0+Med,rho=0.25,rc=1,ra=5,cf=1]"]
+        cells = [(50000, 0), (50000, 8), (50000, 64), (200000, 8)]
+        return [(p, 32, 1, "rbf", T, C, 0.5, "plateau_target", s) for (T, C) in cells for p in pol for s in range(10)]
     raise KeyError(tid)
 
 
@@ -329,6 +333,7 @@ HYP = {
     "F17": "D17/D18 (frozen before the run): some (rc, ra) or donation variant reaches clean ratio <= 2 vs FC[0] at T = 5e4 AND corrupted-cell CI upper <= 1.0 in every corrupted cell (FC[0] rows: F16 seeds 0-9). Diagnostic: D15 alarm fires late or never in a large share of corrupted seeds.",
     "F18": "D19 (frozen before the run): with 60 seeds total (F16 seeds 0-29 + 30-59), D15 / FC[0] at rbf T = 2e5, C = 8 has CI upper <= 1.5; also report the median ratio and P(policy < FC[0]).",
     "F19": "D20 exploratory (frozen before the run): at d = 2, K = 64, FRPE-Med and the rc = 5 hybrid keep the d = 1 ordering: hybrid rc = 5 / FC[0] < 1 in corrupted cells at T = 2e5, and FRPE-Med coverage = 1.0.",
+    "F20": "D21 (frozen before the run): full-horizon certifier budget (cf=1) lowers corrupted-cell regret of the rc=5 and D15 hybrids vs the same hybrids in F16 (seeds 0-9), at a clean cost <= 1.2x of the same hybrid.",
     "F10": "Long-horizon mechanism diagnostic (T = 1e4, 5e4; K = 32): once n_min grows, FRPE[C,KNOWN-CAP] beats FC[0] under in-plateau corruption (C = 8, 64) and its clean regret approaches the best clean baseline.",
 }
 
