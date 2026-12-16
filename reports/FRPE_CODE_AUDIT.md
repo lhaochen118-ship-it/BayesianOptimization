@@ -179,6 +179,7 @@ This round used a different method from round 4. Instead of re-reading the prose
     - That is 1 of the 50 overlapping F16/F17 runs, and the difference is 1.3%.
     - The likely cause is floating-point or BLAS differences between Kaggle and local machines, which change a near-tie decision. This has not been verified.
     - No conclusion depends on it, but bit-for-bit reproducibility across machines is **not** guaranteed.
+    - **Follow-up (measured).** The F16/F17 pair comes from Kaggle shards (392.60) vs local shard 6/7 and F20 (397.75). `experiments/frpe_aux/repro_check.py` re-ran locally 82 Kaggle F16 runs (rbf, 5e4, seeds 0–7). 79 are identical and 3 differ by 0.7–1.3%, all in clean cells (`results/FRPE/F16_local_rerun_check.csv`).
 
 Checked and correct in this round (recomputed):
 - the F1 / F2 / F4 / F5 / F6 / F10 / F11 / F12 / F13 / F15 / F16 / F18 / F19 tables;
@@ -187,3 +188,15 @@ Checked and correct in this round (recomputed):
 - S0 (3.4e-13) and S2 (49,770 cases, max ratio 0.70);
 - the status counts (30 tests);
 - seed and run counts in every F status.json (the S tests count checks, not rows, by design).
+
+### Round-5 completeness pass (reproducibility and paper material)
+- **Added:**
+  - `requirements.txt` with exact versions;
+  - `reports/FRPE_REPRODUCE.md` (commands per test, grid derived from the raw rows, seeds, schema, cross-machine check);
+  - `reports/FRPE_PAPER_CLAIMS_LEDGER.md`;
+  - three FRPE figures;
+  - `experiments/frpe_aux/t1_vacuity.py`. Before this, the T1 vacuity file had no generating script. The script reproduces the saved rows exactly up to T = 1e5 (checked).
+- **Removed irrelevant content:**
+  - the tracked `progress_6of7.txt` files (`.gitignore` now covers `progress*.txt`);
+  - dangling `progress` entries in the `artifacts` lists of 19 status files;
+  - personal Kaggle account names in `results/J0/config.yaml` (replaced by "account A/B").

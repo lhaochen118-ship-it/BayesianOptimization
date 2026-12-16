@@ -250,6 +250,8 @@ Coverage was 1.0 in every cell.
 
 ## 7. Experiments and infrastructure (how to reproduce)
 
+Full guide, with environment, commands per test, the grid table, seeds, output schema and the cross-machine check: `reports/FRPE_REPRODUCE.md`. Summary:
+
 - **Engine.** `experiments/frpe_finite_screen.py <TID> <nproc>`. Sharded:
   `... <TID> 4 shard=i/n`, which writes `results/FRPE/<TID>/shards/`. Merge: `... <TID> merge`.
 - **Lock-out.** `experiments/frpe_lockout.py`. **Smoke.** `experiments/frpe_smoke.py S#`.
@@ -320,6 +322,8 @@ Priority order, as I judge it:
 ## 11. File map (FRPE line)
 
 - `reports/FRPE_COMPLETE_HANDOFF.md`: this file.
+- `reports/FRPE_REPRODUCE.md`: environment (`requirements.txt`), commands to re-run or verify every test, grid, seeds, output schema, cross-machine reproducibility.
+- `reports/FRPE_PAPER_CLAIMS_LEDGER.md`: claims supported / not supported, with evidence and caveats; paper outline; FRPE figures (`reports/paper_figures/frpe_fig1..3`).
 - `reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md`: gate decisions, scoreboard, code mapping, deviations.
 - `reports/FRPE_ROOT_CAUSE_AND_FIX.md`: diagnosis, fixes, F11–F20 tables, per-seed caveat.
 - `reports/FRPE_NEXT_DIRECTIONS.md`: D1–D27 status and frozen rules.
@@ -328,3 +332,5 @@ Priority order, as I judge it:
 - `reports/FRPE_CODE_AUDIT.md`: audit under the graded-verdict rule.
 - `OPERATING_RULES.md` §5–§6: owner rules.
 - `results/FRPE/S0..S8, F0..F20`: per-test artifacts (raw, aggregate, status, report).
+- Derived files: `results/FRPE/F16/paired_ratios.csv`, `F20/paired_ratios.csv`, `batch3_paired_ratios.csv`, `per_seed_view.csv`, `T1_vacuity_check.txt`, `D15_sanity_3seeds.txt`, `F16_local_rerun_check.csv`.
+- Scripts: `experiments/frpe_finite_screen.py`, `frpe_smoke.py`, `frpe_lockout.py`, `frpe_lower_bound.py`, and `experiments/frpe_aux/` (evaluation, audit, verification, figures, T1 vacuity, reproducibility check).

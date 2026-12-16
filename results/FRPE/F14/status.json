@@ -8,7 +8,6 @@
  "artifacts": [
   "results/FRPE/F14/aggregate_results.json",
   "results/FRPE/F14/config.json",
-  "results/FRPE/F14/progress.txt",
   "results/FRPE/F14/raw_results.csv",
   "results/FRPE/F14/test_report.md"
  ],

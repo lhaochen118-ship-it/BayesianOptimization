@@ -1,0 +1,15 @@
+# Versions used for the local runs (Python 3.13.18, Linux, CPU only).
+# Kaggle shards used Kaggle's preinstalled numpy/scipy/pandas/torch plus `pip install botorch gpytorch pyyaml`
+# (unpinned); see reports/FRPE_REPRODUCE.md section "Cross-machine reproducibility".
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+tabulate==0.10.0      # pandas.to_markdown in test reports
+matplotlib==3.11.2    # figures
+PyYAML==6.0.3
+pytest==9.1.1
+torch==2.15.0         # only phase-1 / spec-v2 code and the S0 upstream cross-check
+botorch==0.18.1       # only phase-1 / spec-v2 code
+gpytorch==1.15.2      # only phase-1 / spec-v2 code
+# Upstream RCGP (read-only reference, never modified): https://github.com/EZZERG/RCGP @ 68bd978dfe4de28aed02184efc64ea343cfa9afc
+#   needed only for FRPE smoke test S0 and spec-v2 J0: export RCGP_ROOT=<checkout>; its own env via `uv sync`.

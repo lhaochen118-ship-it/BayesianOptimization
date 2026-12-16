@@ -10,6 +10,7 @@ THEORY (request "prove RCGP-UCB with T_c=0 is robust"): reports/RCGP_TC0_ROBUSTN
 
 FRPE-RCGP (spec v3, handoff_v3/, 2026-12-15 .. 12-16)
   START HERE (complete handoff of the whole FRPE line): reports/FRPE_COMPLETE_HANDOFF.md
+  Reproduce / verify: reports/FRPE_REPRODUCE.md (+ requirements.txt)   Paper claims: reports/FRPE_PAPER_CLAIMS_LEDGER.md
   Gate log: reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md (gate decisions, scoreboard, code mapping, deviations)
   Root cause + fixes + F11-F20 + per-seed caveat: reports/FRPE_ROOT_CAUSE_AND_FIX.md   Code audit: reports/FRPE_CODE_AUDIT.md
   Headline: FRPE-Med beats FC[0] 2.6-3.7x at T=5e5, C=64 on rbf and Matern (30 seeds, F16 H1 PASS);
