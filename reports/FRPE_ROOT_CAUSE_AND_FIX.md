@@ -130,4 +130,40 @@ Status of the content:
    - The fair headline is not "FRPE beats FC[0]" but "FC[0] is not robust; certified robustness costs about
      2–8× average-case regret at T ≤ 5·10⁴ against non-worst-case adversaries".
 
-<!-- F11_SECTION -->
+## 4. F11: 10-seed screen of FRPE-Med (240 runs, same cells and seeds as F10)
+
+Mean cumulative regret, K = 32 rbf, r = 0.5 plateau-target:
+
+| policy | T=1e4 C=0 | C=8 | C=64 | T=5e4 C=0 | C=8 | C=64 |
+|---|---|---|---|---|---|---|
+| FC[0] | 93 | 777 | 1146 | 179 | 1911 | 5371 |
+| GP-UCB | 90 | 896 | 1173 | 168 | 3222 | 5490 |
+| FRPE[C,KNOWN-CAP] (F10) | 1099 | 6640 | 6751 | 2179 | 15680 | 27333 |
+| **FRPE-Med[KNOWN-CAP]** | 893 | 2743 | 5158 | 1572 | 4843 | 10708 |
+| RGP-PE[C,practical] (F10) | 2865 | 3372 | 5625 | 12049 | 15413 | 25674 |
+
+- FRPE-Med keeps **coverage 1.0 in every cell**. It cuts FRPE's regret by 2.4–3.2× in corrupted cells and beats
+  RGP-PE everywhere.
+- Paired ratio FRPE-Med / FC[0]: 3.5 and 4.5 at T = 1e4; 2.5 and **2.0** at T = 5e4 (C = 8, 64). All CIs are > 1,
+  so this is a FAIL under the frozen F1 rule.
+- **The ratio is falling with T.** Under the attack, FC[0] grows almost linearly (×4.7 for ×5 in T at C = 64);
+  FRPE-Med grows ×2.1.
+- Extrapolating the ratio as ∝ T^{-1/2} predicts a crossover near T ≈ 2·10⁵. That prediction is being tested
+  in **F13** (T = 2·10⁵, 5·10⁵).
+- ψ×8 changes nothing: the cap-tied floor dominates the repeats.
+
+## 5. Theory that explains the certification cost (D5, `FRPE_D2_D5_THEORY.md`, SELF_AUDITED_ONLY)
+
+- Under count-C corruption, any algorithm, deterministic or randomised, satisfies
+  R_T ≥ (C/8)·sup_ε ε·M(ε). For K independent arms this is Ω(K·C·B).
+- The adversary just silences every query of the true bump, staying inside the plateau.
+- So the "certification price" FRPE-Med pays early (≈ |S|·2C pulls of possibly bad arms) is **unavoidable in the
+  worst case**, up to log factors.
+- FC[0] avoids it on the F-test adversary only because that adversary is not worst-case. On the worst-case
+  (lock-out) adversary, FC[0] pays linear regret (F12).
+- D2 also shows two things:
+  - adaptivity to an unknown C is impossible when the adversary sees x_t;
+  - charging only the true C_h, instead of C_cap, is impossible as well.
+- So FRPE's need for a known cap is not a weakness of this algorithm. It is a property of the model.
+
+<!-- F13_SECTION -->

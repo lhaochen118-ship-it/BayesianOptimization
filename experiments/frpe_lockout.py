@@ -23,13 +23,14 @@ from bo_research.budget_free.algorithm import FCRCGPUCB  # noqa: E402
 from bo_research.budget_free.rcgp_theory_config import RCGPTheory  # noqa: E402
 from bo_research.frpe import FRPERCGP  # noqa: E402
 from bo_research.frpe.median_variant import FRPEMedian  # noqa: E402
+from bo_research.frpe.hybrid import HybridFCCert  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "results", "FRPE", "F12")
 SIGMA, DELTA = 0.25, 0.1
 F2 = np.array([1.0, 0.5])
 K2 = np.eye(2)
 BK = float(np.linalg.norm(F2))
-POL = ["FC[0]", "GP-UCB", "FRPE[C,KNOWN-CAP]", "FRPE-Med[C,KNOWN-CAP]"]
+POL = ["FC[0]", "GP-UCB", "FRPE[C,KNOWN-CAP]", "FRPE-Med[C,KNOWN-CAP]", "HYB[FC0+Med,rho=0.25]", "HYB[FC0+Med,rho=0.1]"]
 
 
 def make(name, T, n, rng):
@@ -41,6 +42,10 @@ def make(name, T, n, rng):
         return FRPERCGP(K2, SIGMA, T, rng, DELTA, Bk=BK, C_cap=n, label=name)
     if name == "FRPE-Med[C,KNOWN-CAP]":
         return FRPEMedian(K2, SIGMA, T, rng, DELTA, Bk=BK, C_cap=n, label=name)
+    if name.startswith("HYB"):
+        rho = float(name.split("rho=")[1].rstrip("]"))
+        fc = FCRCGPUCB(K2, SIGMA, T, rng, DELTA, RCGPTheory(2, 1.0, SIGMA, T, DELTA), 0, "zero")
+        return HybridFCCert(K2, SIGMA, T, rng, fc, DELTA, Bk=BK, C_cap=n, rho=rho, label=name)
     raise KeyError(name)
 
 

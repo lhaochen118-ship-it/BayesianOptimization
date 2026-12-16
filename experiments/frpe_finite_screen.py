@@ -25,6 +25,7 @@ from bo_research.core.finite_gp import gamma_greedy_upper, kernel, make_arms  # 
 from bo_research.corruption.freq_env import (ADVERSARIES, AddDistributionAware, FiniteEnv,  # noqa: E402
                                              NoAdversary, stream)
 from bo_research.frpe.median_variant import FRPEMedian
+from bo_research.frpe.hybrid import HybridFCCert
 from bo_research.frpe import FRPERCGP  # noqa: E402
 from bo_research.frpe.algorithm import plateau  # noqa: E402
 from bo_research.frpe.budget_cap import c_cap  # noqa: E402
@@ -96,6 +97,10 @@ def make_policy(name, Km, T, C, seed, g):
         return FRPERCGP(Km, SIGMA, T, rng, DELTA, Bk=BK, C_cap=c_cap(T, g, k.Z_rep, BK, BK, SIGMA), gamma_T=g, label=name)
     if name == "FRPE[C,practical]":
         return FRPERCGP(Km, SIGMA, T, rng, DELTA, Bk=BK, C_cap=C, gamma_T=g, width="practical", label=name)
+    if name.startswith("HYB"):        # D11 hybrid (EXPLORATORY): FC[0] restricted to an FRPE-Med certified set
+        rho = float(name.split("rho=")[1].rstrip("]"))
+        fc = FCRCGPUCB(Km, SIGMA, T, rng, DELTA, fc_theory(Km.shape[0], T, L, c), 0, "zero")
+        return HybridFCCert(Km, SIGMA, T, rng, fc, DELTA, Bk=BK, C_cap=C, gamma_T=g, rho=rho, label=name)
     if name.startswith("FRPE-Med"):   # D10 fix (reports/FRPE_ROOT_CAUSE_AND_FIX.md); psi multiplier in name
         pm = float(name.split("psi x")[1].rstrip("]")) if "psi x" in name else 1.0
         return FRPEMedian(Km, SIGMA, T, rng, DELTA, Bk=BK, C_cap=C, gamma_T=g, psi_mult=pm, label=name)
@@ -213,6 +218,10 @@ def grid(tid):
         pol = ["FC[0]", "GP-UCB", "FRPE-Med[psi x1]"]
         cells = [(200000, 8), (200000, 64), (500000, 64)]
         return [(p, 32, 1, "rbf", T, C, 0.5, "plateau_target", s) for (T, C) in cells for p in pol for s in range(10)]
+    if tid == "F14":   # D11 hybrid on the F10/F11 cells (EXPLORATORY)
+        pol = ["HYB[FC0+Med,rho=0.25]", "HYB[FC0+Med,rho=0.1]"]
+        return [(p, 32, 1, "rbf", T, C, 0.5, "plateau_target", s) for T in (10000, 50000) for C in (0, 8, 64)
+                for p in pol for s in range(10)]
     raise KeyError(tid)
 
 
@@ -284,6 +293,7 @@ HYP = {
     "F9": "Runtime/numerical scaling with K: time and failure rate logged.",
     "F11": "Root-cause fix (D10): replacing the P-IMQ weighted mean by the per-arm median with an exact order-statistics width shrinks the corruption constant from Z_rep ~ 25 to ~ 2, so FRPE-Med keeps coverage and beats FRPE[C,KNOWN-CAP] in corrupted cells; whether it beats FC[0] is the open question.",
     "F13": "Crossover (predicted from F10/F11 before the run): at C = 64 and T >= 2e5 FRPE-Med[KNOWN-CAP] has lower regret than FC[0] (paired 95% CI < 1), because FC[0] grows ~linearly under the plateau-target attack while FRPE-Med grows ~sqrt(T).",
+    "F14": "D11 hybrid (FC[0] restricted to an FRPE-Med certified active set, certifier on a fraction rho of rounds): regret within 1.5x of FC[0] on the F10/F11 cells (compare with results/FRPE/F10-F11 rows, same seeds), while F12 shows lock-out escape.",
     "F10": "Long-horizon mechanism diagnostic (T = 1e4, 5e4; K = 32): once n_min grows, FRPE[C,KNOWN-CAP] beats FC[0] under in-plateau corruption (C = 8, 64) and its clean regret approaches the best clean baseline.",
 }
 

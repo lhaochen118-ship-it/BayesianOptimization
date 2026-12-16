@@ -1,5 +1,48 @@
 # FRPE-RCGP — next directions (ready to run in batch in the next session)
 
+## Status after the batch run of 2026-12-16
+
+| Item | Status | Result / file |
+|---|---|---|
+| D1 R1 audit | **DONE: CONFIRMED-WITH-CAVEATS** (single independent agent) | `reports/R1_RGPPE_TIGHTENING_NOTE.md`: Cγ·log T holds if RGP-PE eliminates with the grouped width. It also found an error in RGP-PE's Eq. 10/50 (λ where √λ is needed; the bound as printed is violated for λ > 1). No prior Cγ result among 14 citing papers |
+| D2 remove H | **PARTIAL** | `FRPE_D2_D5_THEORY.md`. H removed for polynomial γ (Matérn); SE still OPEN. Charging only C_h: NEGATIVE. Adapting to unknown C under FREQ: NEGATIVE (impossible) |
+| D3 practical constants | superseded by D10 | — |
+| D4 long horizon | F10 FAIL; continued as F11 and F13 | `results/FRPE/F10, F11, F13` |
+| D5 γ-dependent lower bound | **PARTIAL (proved for packings)** | R_T ≥ (C/8) sup ε M(ε): Ω(K C B) for independent arms; SE γ-dependence OPEN. Also corrected our wrong Cai–Scarlett transfer claim |
+| D6 continuous domain | **PROVED** for SE and Matérn ν > 1; PARTIAL for ν ≤ 1 | `FRPE_D6_D8_THEORY.md` |
+| D7 multi-cap | NOT RUN | gated, and pointless under FREQ given D2's impossibility result |
+| D8 value-adaptive | P2 as stated: **NEGATIVE** (counterexample); repaired T1: **PROVED** with Z_VA ≤ 2Z | `FRPE_D6_D8_THEORY.md`. FRPE-Med is value-adaptive-proof by construction |
+| D9 long-horizon ablations | NOT RUN | low value: F11 already isolates the median and the floor |
+| D10 shrink Z_rep | **DONE: FRPE-Med** (median + exact order statistics + cap-tied floor) | `src/bo_research/frpe/median_variant.py`, `FRPE_ROOT_CAUSE_AND_FIX.md`. 2.4–3.2× better than FRPE, coverage 1.0; still 2–4.5× worse than FC[0] at T ≤ 5e4 (ratio falling) |
+| F12 lock-out | **PASS** | FC[0] and GP-UCB regret/T = 0.5 (linear); FRPE and FRPE-Med ≈ 0.005 at T = 5e4 |
+
+## New directions (added 2026-12-16)
+
+### D11 [RUN] Hybrid "FC[0] + certified safety net"
+
+- Run FC[0] restricted to the certified active set A_h. Interleave FRPE-Med certification epochs, using their
+  own fixed-design data only, on a fraction ρ_h of the rounds.
+- Worst-case regret is ≤ (1 + 1/ρ)·FRPE-Med regret, so it escapes the lock-out.
+- Average-case regret is about FC[0] on A plus the certification price.
+- Caveat from D5: the certification price Ω(K·C·B) cannot be avoided in the worst case. So the hybrid can only
+  beat FRPE-Med, not FC[0], on benign adversaries.
+- PASS: F12 escaped AND ratio to FC[0] ≤ 1.5 on F11 cells.
+
+### D12 [THEORY] Gap-proportional sampling inside epochs
+
+- The design would depend only on the previous epoch's fixed estimates, which keeps the fixed-design argument.
+- Goal: remove cause C, the uniform play over near-optimal arms.
+
+### D13 [THEORY] Tight bound on the certification price for SE kernels
+
+- D5 is open for SE: Ω(C·B) vs Z·C·γ·H.
+
+### D14 [RUN] Per-arm cumulative-median intervals
+
+- Use the noise-tape argument with a union over n ≤ T, intersected with the epoch-local intervals.
+- This is valid; the expected gain is moderate.
+
+
 Date: 2026-12-15.
 
 Owner rule: the next session runs these in batch, without stopping to ask. Ask the owner only about environment
