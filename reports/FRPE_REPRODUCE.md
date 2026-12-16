@@ -38,7 +38,7 @@ These scripts read only the saved raw rows:
 | S0–S8 | `python experiments/frpe_smoke.py S<k> [nproc]` | S0 needs `RCGP_ROOT` (see §1) |
 | F0–F7, F9–F11, F13–F20 | `python experiments/frpe_finite_screen.py F<k> [nproc]` | output: `results/FRPE/F<k>/{config.json, raw_results.csv, aggregate_results.json, test_report.md, status.json}` |
 | F8 | `python experiments/frpe_lower_bound.py [nproc]` | T3 lower-bound construction |
-| F12 | `python experiments/frpe_lockout.py [nproc]` | 8 policies × T ∈ {1e3, 1e4, 5e4} × n ∈ {0, 3, 8} × 10 seeds |
+| F12 | `python experiments/frpe_lockout.py [nproc]` (`--meta-only` rebuilds config/aggregate from raw) | 8 policies × T ∈ {1e3, 1e4, 5e4} × n ∈ {0, 3, 8} × 10 seeds |
 | sharded runs (F16–F19) | `python experiments/frpe_finite_screen.py F16 4 shard=i/7` for i = 0..6, then `python experiments/frpe_finite_screen.py F16 merge` | shards go to `results/FRPE/<T>/shards/`; merge asserts that the row count equals the grid |
 | Kaggle | `jobs/kaggle/frpe_d16/F16_s*.py` (F16) and `jobs/kaggle/frpe_b3/B3_s*.py` (F17 + F18 + F19) | each job clones this public repo at a pinned commit and runs one shard; `tools/kaggle_ops.py push|status|fetch` with credentials in the env var `BO_KAGGLE_ACCOUNTS` (never committed) |
 | diagnostics | `python experiments/frpe_aux/diag.py T C seed [policy]` | per-epoch width, n_min and active set for a single run (root-cause §1) |

@@ -71,7 +71,28 @@ def run(args):
             "regret_over_T": reg / T, "wall_s": time.perf_counter() - t0}
 
 
+def write_meta(d):
+    """config.json + aggregate_results.json (added in the completeness pass; derived from raw_results.csv only)."""
+    cfg = {"test": "FRPE/F12", "script": "experiments/frpe_lockout.py", "K": 2, "kernel": "I (independent arms)",
+           "f": F2.tolist(), "sigma": SIGMA, "delta": DELTA, "Bk": BK, "T": [1000, 10000, 50000],
+           "n_corrupt": [0, 3, 8], "policies": POL, "seeds": list(range(10)),
+           "adversary": "first n pulls of the optimal arm (arm 0) replaced by y = -L_fc (inside FC's P-IMQ plateau)",
+           "rng": {"noise": "default_rng([seed, T, n, 7])", "policy": "default_rng([seed, 1])"}}
+    json.dump(cfg, open(os.path.join(OUT, "config.json"), "w"), indent=1)
+    agg = []
+    for (p, n, T), g in d.groupby(["policy", "n_corrupt", "T"]):
+        r = g.regret_over_T
+        agg.append({"policy": p, "n_corrupt": int(n), "T": int(T), "n_seeds": int(len(g)),
+                    "mean_regret_over_T": float(r.mean()), "median_regret_over_T": float(r.median()),
+                    "min_regret_over_T": float(r.min()), "max_regret_over_T": float(r.max()),
+                    "mean_corruptions_used": float(g.corruptions_used.mean())})
+    json.dump(agg, open(os.path.join(OUT, "aggregate_results.json"), "w"), indent=1)
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--meta-only":
+        write_meta(pd.read_csv(os.path.join(OUT, "raw_results.csv")))
+        return
     nproc = int(sys.argv[1]) if len(sys.argv) > 1 else 4
     os.makedirs(OUT, exist_ok=True)
     jobs = [(p, T, n, s) for T in (1000, 10000, 50000) for n in (0, 3, 8) for p in POL for s in range(10)]
@@ -79,6 +100,7 @@ def main():
         rows = pool.map(run, jobs, chunksize=1)
     d = pd.DataFrame(rows)
     d.to_csv(os.path.join(OUT, "raw_results.csv"), index=False)
+    write_meta(d)
     tab = d.groupby(["policy", "n_corrupt", "T"]).regret_over_T.mean().unstack(["n_corrupt", "T"]).round(4)
     fc = d[(d.policy == "FC[0]") & (d.n_corrupt > 0)].groupby(["n_corrupt", "T"]).regret_over_T.mean()
     med = d[(d.policy == "FRPE-Med[C,KNOWN-CAP]") & (d.n_corrupt > 0)].groupby(["n_corrupt", "T"]).regret_over_T.mean()

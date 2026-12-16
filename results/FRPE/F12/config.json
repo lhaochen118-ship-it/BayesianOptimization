@@ -1,0 +1,50 @@
+{
+ "test": "FRPE/F12",
+ "script": "experiments/frpe_lockout.py",
+ "K": 2,
+ "kernel": "I (independent arms)",
+ "f": [
+  1.0,
+  0.5
+ ],
+ "sigma": 0.25,
+ "delta": 0.1,
+ "Bk": 1.118033988749895,
+ "T": [
+  1000,
+  10000,
+  50000
+ ],
+ "n_corrupt": [
+  0,
+  3,
+  8
+ ],
+ "policies": [
+  "FC[0]",
+  "GP-UCB",
+  "FRPE[C,KNOWN-CAP]",
+  "FRPE-Med[C,KNOWN-CAP]",
+  "HYB[FC0+Med,rho=0.25]",
+  "HYB[FC0+Med,rho=0.1]",
+  "HYB[FC0+Med,rho=0.25,rc=5]",
+  "HYB[FC0+Med,rho=0.25,rc=1,ra=5]"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "adversary": "first n pulls of the optimal arm (arm 0) replaced by y = -L_fc (inside FC's P-IMQ plateau)",
+ "rng": {
+  "noise": "default_rng([seed, T, n, 7])",
+  "policy": "default_rng([seed, 1])"
+ }
+}
