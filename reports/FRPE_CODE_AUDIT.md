@@ -27,8 +27,12 @@ Example: rc = 5, T = 2e4. The certifier used 714 of its 1414 pulls.
 
 Fix (D21, flag `cf=1`): build the certifier with the full horizon T as budget, keeping the same share schedule.
 This is valid because the guarantee holds for any horizon ≥ its pulls.
-- Quick check at T = 2e4, C = 8: regret 2164 → 1553.
-- Grid F20 is running.
+- Single-seed quick check at T = 2e4, C = 8: regret 2164 → 1553.
+- **F20 (80 runs, 10 seeds) did NOT confirm this.** cf = 1 is neutral to slightly worse (1.03–1.14× the same
+  hybrid). The single-seed number does not generalise.
+- The finalisation issue is real, but it is not what limits performance.
+- The real limit: within the hybrid's budget the certifier eliminates very little. Its final active set is 8–32
+  of 32 arms after ≤ 5 epochs.
 
 ## Conclusion for the earlier frozen-rule FAILs (F1, F2, F10, F11)
 

@@ -309,3 +309,29 @@ Updated bottom line:
 - At long horizons (T ≥ 2e5) with a large corruption budget, FRPE-Med is the best method tested.
 - A certified hybrid with rc = 5 is the best all-round choice when corruption is present.
 - No method matches FC[0] in a clean world: D5's certification price is real.
+
+## 11. Batch 3, part 1: F20 (D21) and the alarm diagnostic (2026-12-16)
+
+F20: full-horizon certifier budget (cf = 1), rbf, 10 seeds, paired with F16 seeds 0–9.
+
+| T | C | rc = 5, cf vs no-cf | rc = 5, cf vs FC[0] | D15, cf vs no-cf | D15, cf vs FC[0] |
+|---|---|---|---|---|---|
+| 5e4 | 0 | 1.03 [1.01, 1.06] | 3.32 | 1.03 | 2.12 |
+| 5e4 | 8 | 1.05 [1.03, 1.08] | 1.01 | 1.00 | 0.81 |
+| 5e4 | 64 | 1.14 [0.96, 1.36] | 0.89 | 1.00 | 0.91 |
+| 2e5 | 8 | 1.04 [1.03, 1.05] | 0.71 | 1.00 | 1.13 |
+
+Verdict: **WEAK-NEG (no gain)**. A full-horizon budget does not help; the single-seed audit check did not
+generalise.
+
+**Diagnostic finding (important).** In the hybrids, the certifier barely eliminates anything:
+- its final active set is 8–32 of 32 arms after ≤ 5 epochs;
+- the D15 alarm fired in **0 of 40** F20 runs, and in 0–14% of the F17 local-shard runs (only at C = 64).
+
+So D15 ≈ a plain rc = 1 hybrid, and its "clean premium reduction" is simply a smaller certification share.
+
+Consequence (new hypothesis H-FX). The hybrid's gains in corrupted cells probably come from the certifier's
+**forced, predeclared exploration data being fed to FC[0]**, which breaks FC[0]'s lock-in. They probably do not
+come from certified restriction of the action set.
+- If true, the certificate is a by-product; the mechanism is structured forced exploration.
+- This must be tested with a control (D24) before any claim about the hybrid.

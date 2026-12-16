@@ -1,0 +1,31 @@
+{
+ "test_id": "FRPE/F20",
+ "status": "WEAK-NEG (no gain; neutral to slightly worse)",
+ "hypothesis": "D21 (frozen before the run): full-horizon certifier budget (cf=1) lowers corrupted-cell regret of the rc=5 and D15 hybrids vs the same hybrids in F16 (seeds 0-9), at a clean cost <= 1.2x of the same hybrid.",
+ "seeds": 10,
+ "total_runs": 80,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/F20/aggregate_results.json",
+  "results/FRPE/F20/config.json",
+  "results/FRPE/F20/progress.txt",
+  "results/FRPE/F20/raw_results.csv",
+  "results/FRPE/F20/test_report.md",
+  "results/FRPE/F20/paired_ratios.csv"
+ ],
+ "limitations": [
+  "Finite arms, d = 1 unless stated; T <= 1000; sigma = 0.25, ||f||_k = 1.5.",
+  "RGP-PE uses upstream practical defaults (beta = 4, b = 0.1, psi = 0.5) with C = count: its theory is for ADD."
+ ],
+ "next_jobs_allowed": [
+  "see reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md"
+ ],
+ "commit": "1dcfe4d12d216ce727e3381167bb50499b9e75ea",
+ "timestamp_utc": "2026-12-16T05:33:22.741492+00:00",
+ "model": "FREQ (primary: query-adaptive plateau-target), see config",
+ "primary_metric": "cumulative regret; paired ratio vs FC[0]; clean ratio vs best clean",
+ "pass_rule": "descriptive (no gate)",
+ "label": "EXPLORATORY (screening)",
+ "frozen_rule_status": "FAIL (rule not met)",
+ "status_note": "Paired vs the same hybrid without cf (F16 rbf seeds 0-9): rc=5,cf=1 ratio 1.03-1.14 (CI mostly just above 1); D15,cf=1 exactly 1.000 in corrupted cells (its certifier never reached finalisation) and 1.025 clean. The single-seed audit check (T=2e4, seed 3: 2164 -> 1553) did not generalise. Diagnostic by-product: D15 alarm fired in 0/40 runs (all cells incl. C=64); certifier final active set 8-32 of 32 arms. Not FAIL under OPERATING_RULES s.6 (not strongly negative; minor engineering variant). Follow-ups: D24 (forced-exploration control), D25 (sensitive alarm)."
+}

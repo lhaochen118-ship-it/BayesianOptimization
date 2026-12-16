@@ -74,7 +74,7 @@ each `results/FRPE/<T>/status.json`.
 | F17 | D17/D18: some (rc, ra) or donation variant reaches clean ≤ 2 AND every corrupted CI upper ≤ 1.0 | RUNNING (batch 3) |
 | F18 | D19: 60 seeds total, D15 / FC[0] at rbf 2e5 C = 8 has CI upper ≤ 1.5 | RUNNING |
 | F19 | D20: at d = 2, K = 64, the hybrid with rc = 5 beats FC[0] at 2e5 in corrupted cells; FRPE-Med coverage 1.0 | RUNNING |
-| F20 | D21: a full-horizon certifier budget (cf = 1) lowers hybrid corrupted regret, at clean cost ≤ 1.2× | RUNNING (local) |
+| F20 | D21: a full-horizon certifier budget (cf = 1) lowers hybrid corrupted regret, at clean cost ≤ 1.2× | WEAK-NEG [FAIL]: no gain (1.03–1.14×). By-product: D15 alarm fired 0/40; certifier final active set 8–32/32 (§5 finding 11) |
 
 Counts on the graded scale (finished tests only):
 - PASS 17: S0–S8, F0, F3, F7, F8, F9, F12, F16-H1, F12-D15.
@@ -168,8 +168,8 @@ Coverage was 1.0 in every cell.
 4. **D15's alarm often never fires** (seed 0, rbf, 5e4, C = 8: alarm_t = −1). The certifier then stays at the slow
    rc = 1 share. This is the main suspect for D15 < rc = 5 (D17).
 5. **Audit finding (D21).** With budget ≈ 2·rc·√T, the hybrid certifier finalises early and freezes its active set,
-   leaving about half its budget unused (714 / 1414 at T = 2e4). With a full-horizon budget, regret went from 2164
-   to 1553 on the test cell.
+   leaving about half its budget unused (714 / 1414 at T = 2e4). A full-horizon budget improved one seed
+   (2164 → 1553) but **not** the 10-seed grid F20 (1.03–1.14×). So finalisation is not the bottleneck.
 6. **The FC[0] baseline is heavy-tailed at small C** (rbf 2e5 C = 8: CI [0.32, 2.84] for the ratio). Small-C cells
    need more seeds or median-based summaries (D19).
 7. **Practical (non-theory) widths are not valid confidence sets.** Clean coverage was 0.1–0.2. A "near tie" with
@@ -178,6 +178,20 @@ Coverage was 1.0 in every cell.
    comes from the median and floor fix, not from T1's constants.
 9. **Budget-free cap = 0 for T ≤ 1e4.** T2 is a valid statement that is useless at feasible T.
 10. **Phased-elimination methods (FRPE, RGP-PE) both lose at short T.** RGP-PE is the worst (F10: 2865–25674).
+11. **Inside the hybrids, the certifier barely eliminates** (final active set 8–32 of 32 arms, ≤ 5 epochs). The
+    D15 alarm almost never fires: 0/40 in F20, and 0–14% in F17 local runs, only at C = 64.
+    - Hypothesis H-FX: the hybrid's corrupted-cell gains come from forced exploration data feeding FC[0], not from
+      certified restriction. Control D24 is the top priority.
+    - D15 is effectively a plain rc = 1 hybrid.
+
+### Adversary definitions (code: `src/bo_research/corruption/freq_env.py`)
+- `plateau_target` (primary, query-adaptive). It sees the past and x_t, not ε_t.
+  - On top-decile arms, while budget remains, it sets y_t = −r·L + ε_t.
+  - r = 0.5 puts the value inside the P-IMQ plateau, where RCGP cannot see it.
+- `plateau_target_oblivious`: C rounds fixed in advance.
+- `plateau_target_value` (stress test, sees ε_t): corrupts only when ε_t > 0.
+- `add`: Fast-Slow distribution-aware ADD model.
+- The lock-out test (F12) uses y = −L_fc on the first n pulls of the best arm.
 
 ## 6. Errors made and fixed (complete list for the FRPE line)
 
@@ -219,7 +233,7 @@ Coverage was 1.0 in every cell.
 | F17 (400 runs) | D17 rc/ra sweep plus alarm diagnostics; D18 donation | 6 Kaggle shards + local shard 6/7 | local shard done; Kaggle running |
 | F18 (120 runs) | D19 60 seeds | same | same |
 | F19 (120 runs) | D20 d = 2 | same | same |
-| F20 (80 runs) | D21 full-horizon certifier | local | running |
+| F20 (80 runs) | D21 full-horizon certifier | local | **done**: WEAK-NEG (no gain) |
 
 The final verdicts will be added to `FRPE_ROOT_CAUSE_AND_FIX.md`, `FRPE_NEXT_DIRECTIONS.md`, the handoff
 scoreboard and this file (§2).
@@ -228,6 +242,8 @@ scoreboard and this file (§2).
 
 Priority order, as I judge it:
 
+0. **D24 control: forced exploration vs certification** (decides what the hybrid really is). Then D25, a
+   sensitive timing-only alarm.
 1. **D21 + D17 + D18 combined.**
    - Take the best hybrid schedule from F17 and F20, plus a full-horizon certifier.
    - Confirm with 30 seeds on 2 kernels (Kaggle).

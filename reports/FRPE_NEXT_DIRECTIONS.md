@@ -18,6 +18,7 @@
 | F13 crossover | **PARTIAL**: FRPE-Med beats FC[0] 3.2× at T = 5e5, C = 64 (CI [0.23, 0.46]); borderline at 2e5 | `results/FRPE/F13` |
 | F12 lock-out | **PASS** | FC[0] and GP-UCB regret/T = 0.5 (linear); FRPE and FRPE-Med ≈ 0.005 at T = 5e4 |
 | D15 triggered hybrid | **PARTIAL**: clean premium 1.65–2.3× (was 3.2×); F12 PASS for T ≥ 1e4 (still locked out at T = 1e3, n = 8); F16 H2 FAIL (rbf 2e5 C=8 CI upper 2.84; rbf clean 2.31 > 2) | FRPE_ROOT_CAUSE_AND_FIX §9, §9b, §10 |
+| D21 full-horizon certifier (F20) | **WEAK-NEG (no gain)**: 1.03–1.14× the same hybrid; finalisation is not the bottleneck. By-product: D15 alarm fired 0/40 | FRPE_ROOT_CAUSE_AND_FIX §11 |
 | D16 30-seed confirmation | **PARTIAL (H1 PASS, H2 FAIL)**: FRPE-Med/FC[0] at 5e5, C=64 = 0.27 (rbf), 0.38 (Matérn), CIs < 1; constant-schedule hybrid rc=5 best in corrupted cells (0.19–0.80×) | `results/FRPE/F16`, FRPE_ROOT_CAUSE_AND_FIX §10 |
 
 ## New directions (added 2026-12-16)
@@ -89,6 +90,26 @@
 ### D23 [RUN] Confirmation of the best combined hybrid
 - Best (rc, ra, dn, cf) from F17 and F20; 30 seeds; rbf + Matérn; cells as in F16; Kaggle.
 - PASS: corrupted ≤ 0.8× FC[0] (CI upper < 1) in ≥ 4 of 6 corrupted cells AND clean ≤ 2×.
+
+### D24 [RUN, HIGH PRIORITY] Control: is the hybrid's gain forced exploration or certification?
+- F20 and F17 show the certifier eliminates very little (active 8–32 of 32) and the D15 alarm almost never fires.
+- Control policies, same seeds as F16:
+  - (a) FC[0] + the same certifier pull schedule, *without* restricting FC[0] to the active set;
+  - (b) FC[0] + uniform forced exploration at the same share;
+  - (c) the hybrid as is.
+- Cells: F16 rbf cells, 10 seeds.
+- Rule:
+  - if (a) ≈ (c) (CI of the ratio contains 1 in every corrupted cell), the mechanism is forced exploration;
+  - if (c) < (a), restriction matters.
+- Either outcome is informative: no FAIL possible, only a mechanism verdict.
+
+### D25 [RUN] A sensitive alarm (timing only, so any statistic is allowed)
+- The alarm only changes *when* certifier queries happen, so it need not be a valid test.
+- Candidates:
+  - FC[0]'s own P-IMQ weight deficit on the played arm;
+  - disagreement between the per-arm median and the FC[0] mean at a 1σ level;
+  - a CUSUM on residuals of the played arm.
+- PASS: the alarm fires in ≥ 80% of C = 64 runs and ≤ 10% of clean runs, and the clean ratio is ≤ 2.
 
 ### D12 [THEORY] Gap-proportional sampling inside epochs
 
