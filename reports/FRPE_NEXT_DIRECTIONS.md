@@ -14,6 +14,8 @@
 | D8 value-adaptive | P2 as stated: **NEGATIVE** (counterexample); repaired T1: **PROVED** with Z_VA ≤ 2Z | `FRPE_D6_D8_THEORY.md`. FRPE-Med is value-adaptive-proof by construction |
 | D9 long-horizon ablations | NOT RUN | low value: F11 already isolates the median and the floor |
 | D10 shrink Z_rep | **DONE: FRPE-Med** (median + exact order statistics + cap-tied floor) | `src/bo_research/frpe/median_variant.py`, `FRPE_ROOT_CAUSE_AND_FIX.md`. 2.4–3.2× better than FRPE, coverage 1.0; still 2–4.5× worse than FC[0] at T ≤ 5e4 (ratio falling) |
+| D11 hybrid | **DONE (F14, F15)**: the decaying-share hybrid matches FC[0] in corrupted cells at T = 5e4 (0.78–0.97×, CI includes 1), escapes the lock-out at every T; clean premium ≈ 3.2× | `src/bo_research/frpe/hybrid.py`, FRPE_ROOT_CAUSE_AND_FIX §8 |
+| F13 crossover | **PARTIAL**: FRPE-Med beats FC[0] 3.2× at T = 5e5, C = 64 (CI [0.23, 0.46]); borderline at 2e5 | `results/FRPE/F13` |
 | F12 lock-out | **PASS** | FC[0] and GP-UCB regret/T = 0.5 (linear); FRPE and FRPE-Med ≈ 0.005 at T = 5e4 |
 
 ## New directions (added 2026-12-16)
@@ -27,6 +29,22 @@
 - Caveat from D5: the certification price Ω(K·C·B) cannot be avoided in the worst case. So the hybrid can only
   beat FRPE-Med, not FC[0], on benign adversaries.
 - PASS: F12 escaped AND ratio to FC[0] ≤ 1.5 on F11 cells.
+
+### D15 [RUN + THEORY] Cut the hybrid's clean premium (≈ 3.2×)
+
+- (a) Make the certification share data-triggered: certify at the minimal rate, and raise ρ only when the
+  certified intervals disagree with FC[0]'s posterior.
+  - Disagreement is computed on certifier data only, so its validity is untouched.
+  - It is a valid one-sided test: in a clean world disagreement is rare.
+- (b) Certify only the arms FC[0] actually plays, plus their kernel neighbours, rather than the whole active set.
+- (c) A regret theorem for the hybrid: worst case ≤ (1/ρ̄)·FRPE-Med plus the FC[0] terms.
+- PASS: clean ratio ≤ 1.5, corrupted cells ≤ 1.0×, and F12 escaped.
+
+### D16 [RUN] Long-horizon confirmation of the hybrid and of FRPE-Med
+
+- Run 30 seeds at T ∈ {2e5, 5e5}, C ∈ {8, 64}, plus a second kernel family (Matérn-3/2) and d = 2.
+- This turns F13 / F15 into a confirmatory result, Wave-4 style.
+- About 1 h locally with 4 cores per 100 long runs. Use Kaggle (3 accounts, sharded) for 30 seeds.
 
 ### D12 [THEORY] Gap-proportional sampling inside epochs
 

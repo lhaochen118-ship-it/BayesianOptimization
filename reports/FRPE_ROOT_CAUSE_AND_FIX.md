@@ -209,3 +209,29 @@ Paired ratio FRPE-Med / FC[0], with 95% CI:
 - Cause C, the uniform play inside phased elimination, is still unfixed.
 - The D11 hybrid is being screened in F14, with F12 re-run to include the hybrid.
 
+
+## 8. D11 hybrid: FC[0] restricted to an FRPE-Med certified active set (F14, F15, F12; 10 seeds; EXPLORATORY)
+
+Paired ratio hybrid / FC[0], with 95% bootstrap CI, on the F10/F11 cells:
+
+| variant | T=1e4 C=0 | C=8 | C=64 | T=5e4 C=0 | C=8 | C=64 |
+|---|---|---|---|---|---|---|
+| ρ = 0.25 | 5.62 | 2.27 | 2.25 | 5.27 | 1.76 | 1.28 |
+| ρ = 0.1 | 3.34 | 1.31 [0.86, 2.15] | 1.19 [0.91, 1.58] | 4.39 | 1.28 [0.82, 2.65] | 0.94 [0.65, 1.36] |
+| **ρ_t = min(0.25, 5/√t)** | 3.17 | 1.27 [0.82, 2.12] | 1.20 [0.89, 1.65] | 3.21 | **0.97** [0.61, 2.07] | **0.78** [0.50, 1.11] |
+
+Lock-out (F12), regret / T at T = 1e3 / 1e4 / 5e4:
+
+| variant | n = 3 | n = 8 |
+|---|---|---|
+| ρ_t = min(0.25, 5/√t) | 0.087 / 0.018 / 0.0051 | 0.154 / 0.032 / 0.0104 |
+| ρ = 0.1 | 0.4995 / 0.0225 / 0.0067 | 0.4995 / 0.053 / 0.014 |
+| FC[0], GP-UCB | 0.5 / 0.5 / 0.5 | 0.5 / 0.5 / 0.5 |
+
+What this shows:
+- **The decaying-share hybrid is the best compromise found.** In corrupted cells at T = 5·10⁴ it is as good as
+  FC[0] on average (0.78–0.97×; CIs include 1). It escapes the lock-out at every horizon tested.
+- **The remaining cost is the clean-regime premium of about 3.2×.** This is the price of certification rounds
+  when nothing is corrupted.
+- D5 says some certification price is unavoidable against a worst-case count-C adversary. Whether it must be paid
+  when the world is actually clean is open: see D15 in `FRPE_NEXT_DIRECTIONS.md`.
