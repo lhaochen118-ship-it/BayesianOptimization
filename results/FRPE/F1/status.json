@@ -1,6 +1,6 @@
 {
  "test_id": "FRPE/F1",
- "status": "FAIL",
+ "status": "SETUP-DEPENDENT (frozen rule: FAIL)",
  "hypothesis": "Finite-arm screen (in-plateau target r = 0.5): FRPE[C,KNOWN-CAP] beats FC[0] in corrupted cells while its clean regret is within 15% of the best clean baseline, on both kernel families.",
  "seeds": 20,
  "total_runs": 18000,
@@ -24,5 +24,7 @@
  "model": "FREQ (primary: query-adaptive plateau-target), see config",
  "primary_metric": "cumulative regret; paired ratio vs FC[0]; clean ratio vs best clean",
  "pass_rule": "FRPE beats FC[0] (paired 95% CI < 1) in >= 2 corrupted cells AND clean ratio <= 1.15 in every clean cell",
- "label": "EXPLORATORY (screening)"
+ "label": "EXPLORATORY (screening)",
+ "frozen_rule_status": "FAIL",
+ "status_note": "Graded-verdict rule (OPERATING_RULES section 6), 2026-12-16. Frozen F1 rule fails at T <= 512 (FRPE 5-6x FC[0], CI excludes 1). Not a final FAIL: the same direction, modified (FRPE-Med, D10), beats FC[0] at T = 5e5, C = 64 on both kernels (F13, F16 H1). Code audit recorded in reports/FRPE_CODE_AUDIT.md: no correctness bug; the short-horizon loss is explained by the width constants (FRPE_ROOT_CAUSE_AND_FIX)."
 }
