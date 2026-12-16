@@ -235,3 +235,27 @@ What this shows:
   when nothing is corrupted.
 - D5 says some certification price is unavoidable against a worst-case count-C adversary. Whether it must be paid
   when the world is actually clean is open: see D15 in `FRPE_NEXT_DIRECTIONS.md`.
+
+## 9. D15: triggered certification (`hybrid.py`, `rho_c_alarm`) — 3-seed sanity screen, T = 1e4
+
+The hybrid certifies at a low share ρ_t = min(0.25, rc/√t). It switches, stickily, to ra/√t as soon as a
+completed certifier epoch's valid intervals [LCB, UCB] exclude FC[0]'s posterior mean on some certified arm.
+
+Why this keeps validity:
+- Only the *timing* of the certifier's predeclared queries changes.
+- Their order and their data are untouched, so the certifier's guarantee is unchanged.
+- In a clean world, disagreement is rare because FC[0]'s mean is accurate, so the premium stays low.
+
+Results (3 seeds, sanity only; the confirmation is F16):
+
+| variant | K=32 clean | C=8 | C=64 | lock-out n=0 (regret/T) | lock-out n=8 (regret/T) |
+|---|---|---|---|---|---|
+| FC[0] (F10, 10 seeds) | 93 | 777 | 1146 | 0.0005 | 0.5 |
+| hybrid rc = 5 (no trigger) | 294 | 1111 | 1663 | 0.002 | 0.032 |
+| **hybrid rc = 1, ra = 5 (D15)** | **181** | **780** | 1315 | 0.002 | 0.060 |
+| hybrid rc = 0.5, ra = 5 | 144 | 823 | 1525 | 0.002 | 0.178 |
+
+- With rc = 1 and ra = 5, the clean premium falls from ≈ 3.2× to ≈ 1.9×.
+- Corrupted cells stay ≈ FC[0], and the lock-out is still escaped, though more slowly (0.06 at T = 1e4).
+- Lowering rc further trades lock-out speed for clean efficiency.
+- This variant enters the F16 confirmation.
