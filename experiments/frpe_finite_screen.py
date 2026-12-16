@@ -408,7 +408,7 @@ if __name__ == "__main__":
               "F2": "same as F1 on r in {0.1, 0.9}", "F0": "GP-UCB R(512)/R(256) < 2, no failures",
               "F3": "all regrets finite, no failures", "F7": "every covered cell keeps coverage",
               "F9": "no failures"}.get(tid, "descriptive (no gate)"),
-             ["Finite arms, d = 1 unless stated; T <= 1000; sigma = 0.25, ||f||_k = 1.5.",
+             [f"Finite arms; d in {sorted(d.d.unique().tolist())}, K in {sorted(d.K.unique().tolist())}, T in {sorted(d["T"].unique().tolist())} (from the run rows); sigma = 0.25, ||f||_k = 1.5.",
               "RGP-PE uses upstream practical defaults (beta = 4, b = 0.1, psi = 0.5) with C = count: its theory is for ADD."],
              ["see reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md"], agg, "\n".join(body), label=LBL)
     with open(os.path.join(out, "progress.txt"), "w") as fh:

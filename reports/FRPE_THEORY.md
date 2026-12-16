@@ -208,8 +208,11 @@ H = ⌈log₂ T⌉ factor that comes from using the public cap in every epoch.
 
 **Practical caveat (a negative result).** The explicit constants in (T1) make the bound vacuous (R_T/T > 2B) for
 every T ≲ 10⁸ at σ = 0.25, B_k = 1.5 (`budget_cap.t1_terms`). In the algorithm itself:
-- at T ≤ 512, n_min ≤ 3;
-- the theory width (β_h + Δ_h) ≈ 25–30 eliminates nothing.
+- at T ≤ 512 the last-epoch n_min has median 1 and 90th percentile 2 (max 63, in clean T = 512 runs only);
+- the theory width (β_h + Δ_h) is 6.8–10.4 in clean cells and 21–202 for C = 1–8, so few arms are eliminated
+  (final active ≈ 44 of 64 in F7).
+- These two lines were re-measured from F1 on 2026-12-16. An earlier version said "n_min ≤ 3" and "width
+  ≈ 25–30 eliminates nothing".
 
 So FRPE with theory constants degenerates to near-uniform exploration at the horizons in the spec grid. The
 empirical tests (F-series) quantify this.

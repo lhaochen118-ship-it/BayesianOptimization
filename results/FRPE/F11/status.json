@@ -1,6 +1,6 @@
 {
  "test_id": "FRPE/F11",
- "status": "WEAK-NEG -> VARIANTS / SETUP-DEPENDENT (frozen rule: FAIL)",
+ "status": "WEAK-NEG (frozen rule: FAIL; direction recovered at T=5e5, see F13/F16)",
  "hypothesis": "Root-cause fix (D10): replacing the P-IMQ weighted mean by the per-arm median with an exact order-statistics width shrinks the corruption constant from Z_rep ~ 25 to ~ 2, so FRPE-Med keeps coverage and beats FRPE[C,KNOWN-CAP] in corrupted cells; whether it beats FC[0] is the open question.",
  "seeds": 10,
  "total_runs": 240,
@@ -13,7 +13,7 @@
   "results/FRPE/F11/test_report.md"
  ],
  "limitations": [
-  "Finite arms, d = 1 unless stated; T <= 1000; sigma = 0.25, ||f||_k = 1.5.",
+  "Finite arms; d in [1], K in [32], T in [10000, 50000] (from the run rows); sigma = 0.25, ||f||_k = 1.5. [Corrected 2026-12-16: the earlier text 'd = 1 unless stated; T <= 1000' was a stale template.]",
   "RGP-PE uses upstream practical defaults (beta = 4, b = 0.1, psi = 0.5) with C = count: its theory is for ADD."
  ],
  "next_jobs_allowed": [

@@ -44,6 +44,12 @@ All proofs are **SELF_AUDITED_ONLY** unless marked otherwise. Branch: `claude/da
 7. "Put ALL results, negative and positive, on the repo: hypotheses, reasoning, directions, next work, findings,
    experiments. Nothing useful may be missing. Re-read your own records, don't rely on memory. So that another
    chat can evaluate and propose next directions." That is this file.
+8. "Check again whether anything is missing. Why are you so unreliable? Every check turns up a new error." Asked
+   4 times.
+   - Rounds 2–4 were done by script (`experiments/frpe_aux/`) and by full re-reading. They are logged in
+     `FRPE_CODE_AUDIT.md`.
+   - Root cause of the repeated errors: numbers were written from memory or from earlier runs and never
+     re-derived from the current data. Statements were also not refreshed when later results superseded them.
 
 ## 2. Hypotheses: complete list with outcomes
 
@@ -58,8 +64,8 @@ each `results/FRPE/<T>/status.json`.
 | F2 | Same for r ∈ {0.1, 0.9} | SETUP-DEPENDENT [FAIL]. 4,800 runs, same pattern |
 | F3 | Magnitude stress r up to 1e8: finite, not worse than FC[0] | PASS |
 | F4 | Adversary-information matrix | INCONCLUSIVE (descriptive). FRPE insensitive to adversary type (215.4 vs 215.6) |
-| F5 | Ablations isolate mechanisms | INCONCLUSIVE (descriptive). Removing P-IMQ at r = 1e4: 215 → 392. Removing repeats or rare switching: 197 → 332 |
-| F6 | d ∈ {1, 2, 6} scaling | INCONCLUSIVE. Only near-tie: d = 6, T = 1000, FRPE[practical] 326 vs FC[0] 343 |
+| F5 | Ablations isolate mechanisms | INCONCLUSIVE (descriptive). Removing P-IMQ at r = 1e4: 215 → 392. Removing repeats or rare switching: 197 → 332 (mean of the two r = 0.5 cells; per cell 179 / 215 → 302–304 / 360–361) |
+| F6 | d ∈ {1, 2, 6} scaling | INCONCLUSIVE. d = 6, T = 1000: FRPE[practical] 326 vs FC[0] 343 (mean over C). Per cell: C = 0, 282 vs 341 (practical better, but its width is invalid); C = 4, 371 vs 346. Elsewhere FC[0] better or tied |
 | F7 | Budget-free cap keeps coverage in covered cells | PASS, but trivially: cap = 0 for T ≤ 1e4. Uncovered cells lose coverage (0.43–0.48) |
 | F8 | FREQ lower bound Ω(CΔ) | PASS (1,440 runs) |
 | F9 | Runtime scaling | PASS |
@@ -74,7 +80,7 @@ each `results/FRPE/<T>/status.json`.
 | F17 | D17/D18: some (rc, ra) or donation variant reaches clean ≤ 2 AND every corrupted CI upper ≤ 1.0 | WEAK-NEG [FAIL]. Best clean 2.06; corrupted CI uppers > 1 at T ≤ 2e5; all variants beat FC[0] at 5e5 C = 64 (0.33–0.65). Diagnostic confirmed: alarm 0% at C ≤ 8, 0–30% at C = 64 (0% at T = 5e4 for rc = 1); donation almost never triggers |
 | F18 | D19: 60 seeds total, D15 / FC[0] at rbf 2e5 C = 8 has CI upper ≤ 1.5 | WEAK-NEG [FAIL]. 0.92 [0.50, 1.63]. Per-seed: median ratio 1.87, P(better) 0.25. rc = 5: 0.41 by mean but median 2.99 |
 | F19 | D20: at d = 2, K = 64, the hybrid with rc = 5 beats FC[0] at 2e5 in corrupted cells; FRPE-Med coverage 1.0 | **PASS**. 0.18–0.44 in all 4 corrupted cells (CI < 1; median 0.29–0.54; P(better) 0.7–0.8); coverage 1.0 |
-| F20 | D21: a full-horizon certifier budget (cf = 1) lowers hybrid corrupted regret, at clean cost ≤ 1.2× | WEAK-NEG [FAIL]: no gain (1.03–1.14×). By-product: D15 alarm fired 0/40; certifier final active set 8–32/32 (§5 finding 11) |
+| F20 | D21: a full-horizon certifier budget (cf = 1) lowers hybrid corrupted regret, at clean cost ≤ 1.2× | WEAK-NEG [FAIL]: no gain (1.03–1.14×). By-product: D15 alarm fired 0/40; certifier final active set 4–32/32 (§5 finding 11) |
 
 Counts on the graded scale: 30 finished tests, verified by script against `results/FRPE/*/status.json`.
 - PASS 16: S0–S8, F0, F3, F7 (trivial), F8, F9, F12, F19. The D15 rows of F12 are a re-run of F12, not a separate
@@ -85,7 +91,8 @@ Counts on the graded scale: 30 finished tests, verified by script against `resul
 - INCONCLUSIVE 5: F4, F5, F6, F14, F15.
 - **FAIL 0.**
 - Correction: earlier chat replies said "15 PASS" for the first FRPE run (the true count was 14) and "17 PASS" after
-  re-grading (the true count is 15). Both were counting errors; the counts above are recomputed.
+  re-grading (the true count at that time was 15; it is 16 now that F19 has passed). Both were counting errors;
+  the counts above are recomputed.
 
 ## 3. Theory: what is proved and what is open
 
@@ -102,7 +109,7 @@ Counts on the graded scale: 30 finished tests, verified by script against `resul
 
 ## 4. Reasoning chain: why FRPE lost and what fixed it
 
-Full text: `FRPE_ROOT_CAUSE_AND_FIX.md` §1–§10.
+Full text: `FRPE_ROOT_CAUSE_AND_FIX.md` §1–§12.
 
 1. **Cause A: the robustness constant is in plateau units.**
    - The P-IMQ influence of an in-plateau value is bounded by the plateau L ≈ B + σ√(2 log(4T/δ)), not by σ.
@@ -111,18 +118,20 @@ Full text: `FRPE_ROOT_CAUSE_AND_FIX.md` §1–§10.
    - **Fix (D10, FRPE-Med):** use the per-arm median. c replacements move it by at most c ranks, about
      2c/√n in σ units, so Z ≈ 2.
 2. **Cause B: the early epochs cannot certify anything.**
-   - With ψ = ln η/(2γ) tiny, n ≈ 0.005·l repeats per arm.
+   - With ψ = ln η/(2γ) tiny (0.0049–0.0061), n ≈ 0.005·l repeats per arm.
    - An arm with ≤ 2C samples can be fully hijacked, so for arbitrary magnitudes no estimator can certify it.
    - **Fix:** a repeat floor, the smallest odd n with ½ + τ_n + sp_{C,n} ≤ 0.9. It costs O(Cγ log T), the same
      order as T1.
 3. **Cause C: phased elimination is structurally wasteful.**
-   - It plays 4–7 near-optimal arms uniformly, so even clean regret is about 7× GP-UCB.
+   - It plays 4–7 near-optimal arms uniformly, so even clean regret is about 7× GP-UCB (single seed, T = 1e4:
+     631 vs ≈ 90). The F10 10-seed means give 12× (1099 vs 90).
    - **Not fixed.** Partial answer: the hybrid (D11), where FC[0] exploits inside the certified set.
    - D12 (gap-proportional design) is open.
 4. **Unavoidable price.** D5 shows a certification price Ω(K·C·B) in the worst case. So no certified method can
    match FC[0] in a clean world. The hybrid can only shrink the premium.
-5. **Empirical consequence.** FRPE-Med regret grows about √T while FC[0] grows about linearly under the
-   plateau-target attack. Predicted crossover ≈ 2e5–5e5 at C = 64, confirmed in F13 and F16.
+5. **Empirical consequence.** FRPE-Med regret grows sublinearly (×2.1 from 1e4 to 5e4; nearly flat from 2e5 to
+   5e5: 15221 → 16510), while FC[0] grows about linearly under the plateau-target attack (≈ 0.105 per round at
+   C = 64). Predicted crossover ≈ 2e5–5e5 at C = 64, confirmed in F13 and F16.
 
 ### Key tables
 
@@ -156,7 +165,9 @@ Coverage was 1.0 in every cell.
 `results/FRPE/F16/paired_ratios.csv`.
 - FRPE-Med wins at 5e5 / C = 64 on both kernels (0.27, 0.38).
 - It loses at 5e4: clean 4.7–10.2×, corrupted 1.1–2.4×.
-- The rc = 5 hybrid is best in corrupted cells, at 0.19–0.80×.
+- The rc = 5 hybrid is 0.19–0.80× FC[0] in every corrupted cell by mean. It is not the best everywhere: at 5e5,
+  C = 64, FRPE-Med is better on rbf (0.27 vs 0.40) and equal on Matérn (0.38 vs 0.38). In rbf C = 8 cells the
+  hybrid's advantage holds only by mean (per-seed median ≈ 3; finding 12).
 
 ## 5. Findings worth keeping (positive and negative)
 
@@ -176,14 +187,14 @@ Coverage was 1.0 in every cell.
    (2164 → 1553) but **not** the 10-seed grid F20 (1.03–1.14×). So finalisation is not the bottleneck.
 6. **The FC[0] baseline is heavy-tailed at small C** (rbf 2e5 C = 8: CI [0.32, 2.84] for the ratio). Small-C cells
    need more seeds or median-based summaries (D19).
-7. **Practical (non-theory) widths are not valid confidence sets.** Clean coverage was 0.1–0.2. A "near tie" with
+7. **Practical (non-theory) widths are not valid confidence sets.** Clean coverage was 0.15 (F10, pooled). A "near tie" with
    an invalid width is not a result.
 8. **T1's constants are vacuous for T ≲ 1e8.** The Cγ rate advantage is asymptotic only. The empirical crossover
    comes from the median and floor fix, not from T1's constants.
 9. **Budget-free cap = 0 for T ≤ 1e4.** T2 is a valid statement that is useless at feasible T.
 10. **Phased-elimination methods (FRPE, RGP-PE) both lose at short T.** RGP-PE is the worst (F10: 2865–25674).
 11. **Inside the hybrids, the certifier barely eliminates** (F20: final active set 4–32 of 32 arms, at most 10 certifier epochs). The
-    D15 alarm almost never fires: 0/40 in F20, and 0–14% in F17 local runs, only at C = 64.
+    D15 alarm almost never fires: 0/40 in F20; in the full F17 (400 runs), 0% at C ≤ 8 and 0–30% at C = 64.
     - Hypothesis H-FX: the hybrid's corrupted-cell gains come from forced exploration data feeding FC[0], not from
       certified restriction. Control D24 is the top priority.
     - D15 is effectively a plain rc = 1 hybrid.
@@ -245,6 +256,8 @@ Coverage was 1.0 in every cell.
   - Job scripts: `jobs/kaggle/frpe_d16/`, `jobs/kaggle/frpe_b3/`.
   - The template clones this public repo at a pinned commit.
   - The F16 shards took 4,084–6,979 s each on 4 cores (~206 runs each). The local shard took 1,818 s.
+  - The batch-3 shards (F17 + F18 + F19 in one job) took 1,842–2,891 s each. The local shard 6/7 took
+    570 + 131 + 62 s. F20 ran locally in 273 s.
 - **Runs in this line.** F1 18,000; F2 4,800; F16 1,440; F12 720; plus smaller tests. Every test's run count is in
   its `status.json`.
 - **Statistics.** Paired seeds; ratio of means with paired bootstrap 95% CI (2000 resamples).
@@ -258,8 +271,8 @@ Coverage was 1.0 in every cell.
 | F19 (120 runs) | D20 d = 2 | same | **done**: PASS |
 | F20 (80 runs) | D21 full-horizon certifier | local | **done**: WEAK-NEG (no gain) |
 
-The final verdicts will be added to `FRPE_ROOT_CAUSE_AND_FIX.md`, `FRPE_NEXT_DIRECTIONS.md`, the handoff
-scoreboard and this file (§2).
+Verdicts are recorded in `FRPE_ROOT_CAUSE_AND_FIX.md` §11–§12, `FRPE_NEXT_DIRECTIONS.md`, the scoreboard in
+`FRPE_RESEARCH_LOG_AND_HANDOFF.md` and §2 above.
 
 ## 9. Next directions (ready to run; details and frozen rules in `FRPE_NEXT_DIRECTIONS.md`)
 
@@ -267,14 +280,15 @@ Priority order, as I judge it:
 
 0. **D24 control: forced exploration vs certification** (decides what the hybrid really is). Then D25, a
    sensitive timing-only alarm.
-1. **D21 + D17 + D18 combined.**
-   - Take the best hybrid schedule from F17 and F20, plus a full-horizon certifier.
-   - Confirm with 30 seeds on 2 kernels (Kaggle).
-   - Target: corrupted ≤ 0.8× FC[0] AND clean ≤ 2×.
+1. **D26 + D27.** Re-state the hybrid's frozen rules on mean, median and CVaR_90. Test variants that keep the tail
+   insurance but cut the typical-case cost at small C.
+   - The earlier plan "D21 + D17 + D18 combined" is dropped: D21 gave no gain (F20) and D18 never triggers (F17).
+   - The best schedule so far depends on the horizon: rc = 1–2 for clean cost (2.1–2.5×), rc = 5 for long-T
+     gains (0.33×).
 2. **D12 gap-proportional design inside epochs** (attacks cause C). Theory plus run.
 3. **D15c: a regret theorem for the hybrid.** Worst case ≤ (1/ρ̄)·FRPE-Med + FC[0] terms. Needed for any paper
    claim.
-4. **D20 continuous / d = 2** (Wave 3, exploratory). D6 has the proof.
+4. **Continuous domain** (Wave 3, exploratory). The d = 2 finite screen D20 / F19 PASSED. D6 has the proof.
 5. **D13 SE lower bound; D2 H-removal for SE.**
 6. **D14 cumulative-median intervals** (moderate gain).
 7. **New variant ideas** (WEAK-NEG rule: ≥ 2 variants per mildly negative direction):
@@ -302,8 +316,8 @@ Priority order, as I judge it:
 
 - `reports/FRPE_COMPLETE_HANDOFF.md`: this file.
 - `reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md`: gate decisions, scoreboard, code mapping, deviations.
-- `reports/FRPE_ROOT_CAUSE_AND_FIX.md`: diagnosis, fixes, F11–F16 tables.
-- `reports/FRPE_NEXT_DIRECTIONS.md`: D1–D21 status and frozen rules.
+- `reports/FRPE_ROOT_CAUSE_AND_FIX.md`: diagnosis, fixes, F11–F20 tables, per-seed caveat.
+- `reports/FRPE_NEXT_DIRECTIONS.md`: D1–D27 status and frozen rules.
 - `reports/FRPE_THEORY.md`, `FRPE_PRIOR_ART.md`, `FRPE_D2_D5_THEORY.md`, `FRPE_D6_D8_THEORY.md`,
   `R1_RGPPE_TIGHTENING_NOTE.md`: theory.
 - `reports/FRPE_CODE_AUDIT.md`: audit under the graded-verdict rule.

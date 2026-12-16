@@ -1,4 +1,7 @@
-# FRPE-RCGP — research log and handoff (spec `handoff_v3/`, run 2026-12-15)
+# FRPE-RCGP — research log and handoff (spec `handoff_v3/`, run 2026-12-15, extended to 2026-12-16)
+
+**Start with `reports/FRPE_COMPLETE_HANDOFF.md`**: the whole FRPE line in one file. This log keeps the gate
+decisions, the scoreboard, the code mapping and the deviations.
 
 Branch: `claude/dazzling-hawking-e8usvk`.
 
@@ -41,22 +44,24 @@ All numbers come from `results/FRPE/<test>/`, each with `config.json`, `raw_resu
 | F8 FREQ lower bound | PASS | count ≤ C always; first-C actions identical across instances; max_j regret ≥ CΔ/2 in every cell (1,440 runs) |
 | F9 runtime | PASS | no failures as K grows |
 | F10 long horizon (extra) | **SETUP-DEPENDENT** (frozen rule: FAIL) | FRPE / FC[0] = 5.1–8.5 in corrupted cells, 11.8–12.2 in clean cells, at T = 1e4 and 5e4 (see below) |
-| **F11** FRPE-Med screen (batch 2026-12-16) | WEAK-NEG → VARIANTS (frozen F1 rule: FAIL) | FRPE-Med / FC[0] = 3.5, 4.5 (T = 1e4); 2.5, 2.0 (T = 5e4). 2.4–3.2× better than FRPE; coverage 1.0 |
-| **F12** lock-out stress | **PASS** | FC[0] and GP-UCB regret/T = 0.5; FRPE, FRPE-Med and the hybrids ≈ 0.005–0.014 at T = 5e4 |
+| **F11** FRPE-Med screen (batch 2026-12-16) | WEAK-NEG → VARIANTS (frozen F1 rule: FAIL) | FRPE-Med / FC[0] = 3.5, 4.5 (T = 1e4); 2.5, 2.0 (T = 5e4). 1.3–3.2× better than FRPE in corrupted cells, 1.2–1.4× in clean cells; coverage 1.0 |
+| **F12** lock-out stress | **PASS** | FC[0] and GP-UCB regret/T = 0.5; FRPE, FRPE-Med and the hybrids 0.0035–0.0141 at T = 5e4 (n ∈ {3, 8}) |
 | **F13** crossover | **PARTIAL** | C = 64: FRPE-Med / FC[0] = 0.73 [0.52, 1.04] at T = 2e5; **0.31 [0.23, 0.46] at T = 5e5** |
 | **F14** hybrid, constant ρ | INCONCLUSIVE | ρ = 0.1: corrupted cells 0.94–1.31× FC[0] (CI includes 1); clean 3.3–4.4× |
 | **F15** hybrid, decaying ρ (rc = 5) | INCONCLUSIVE | T = 5e4: C = 8 0.97×, C = 64 0.78× [0.50, 1.11]; clean 3.2× |
 | **F16** 30-seed confirmation (rbf + Matérn-3/2, 1440 runs) | **PARTIAL** | H1 PASS: FRPE-Med / FC[0] at 5e5, C = 64 = 0.27 [0.20, 0.38] (rbf), 0.38 [0.28, 0.52] (Matérn). H2 WEAK-NEG → variants F17/F18/F20: D15 rbf clean 2.31 > 2, rbf 2e5 C = 8 CI upper 2.84. Hybrid rc = 5: 0.19–0.80× in corrupted cells |
-| **F20** D21 full-horizon certifier (80 runs) | WEAK-NEG (no gain) | 1.03–1.14× the same hybrid; D15 alarm fired 0/40; certifier active set 8–32/32 → control D24 |
+| **F20** D21 full-horizon certifier (80 runs) | WEAK-NEG (no gain) | 1.03–1.14× the same hybrid; D15 alarm fired 0/40; certifier active set 4–32/32 → control D24 |
 | **F17** D17 sweep + D18 donation (400 runs) | WEAK-NEG | No variant meets clean ≤ 2 AND corrupted CI upper ≤ 1; all beat FC[0] at 5e5 (0.33–0.65); alarm 0% at C ≤ 8 |
 | **F18** D19, 60 seeds (120 + 120 runs) | WEAK-NEG | D15 0.92 [0.50, 1.63]; per-seed median 1.87, P(better) 0.25 (FC[0] heavy tail) |
 | **F19** d = 2, K = 64 (120 runs) | **PASS** | hybrid rc = 5: 0.18–0.44 in every corrupted cell (CI < 1, median < 1); FRPE-Med coverage 1.0 |
 
 **Coverage under KNOWN-CAP is 1.0 in every F1 cell.** The theorem's confidence statement is not contradicted
 anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
-- the theory width β_h + Δ_h ≈ 9–30;
-- n_min ≤ ~6;
-- so few arms are eliminated (final active ≈ 44 of K in F7), and FRPE plays near-uniformly over a large set.
+- the theory width β_h + Δ_h at the last epoch is 6.8–10.4 in clean cells and grows with C: median 31.5 (C = 1),
+  55 (C = 2), 103 (C = 4), 198 (C = 8). An earlier version said "≈ 9–30", which was wrong for C ≥ 2;
+- n_min has median 1 and 90th percentile 2. The maximum is 63, reached only in clean T = 512 runs after the active
+  set shrank. An earlier version said "≤ ~6";
+- so few arms are eliminated (final active ≈ 44 of K = 64 in F7), and FRPE plays near-uniformly over a large set.
 - The ORACLE variants of FC / A2 collapse the same way once C ≥ 1: their Ψ(C) inflation gives regret ≈ 220.
 
 ### Gate decisions
@@ -69,22 +74,27 @@ anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
 | G3 P2–P3 | PASS (self-audited) | proofs + S4–S6 |
 | G4 T1 known cap | PASS (self-audited); **constants vacuous for T ≲ 10⁸** | FRPE_THEORY |
 | G5 smoke S0–S8 | PASS | 9/9 |
-| G6 finite screen (empirical gate) | **FAIL** | F1, F2 fail the frozen rule; stop rule "dominated by FC[0] and RGP-PE in every intended regime" is met against FC[0]. FRPE ≈ RGP-PE (both phase-elimination methods lose at short T) |
-| G7 continuous (Wave 3) | **NOT RUN** | gated on G6 |
+| G6 finite screen (empirical gate) | **FAIL** under the frozen rule; SETUP-DEPENDENT on the graded scale (§6 of OPERATING_RULES): the certified variant wins at T = 5e5 (F13, F16) | F1, F2 fail the frozen rule; stop rule "dominated by FC[0] and RGP-PE in every intended regime" is met against FC[0]. FRPE ≈ RGP-PE (both phase-elimination methods lose at short T) |
+| G7 continuous (Wave 3) | **NOT RUN** (a finite d = 2 screen, F19, ran as EXPLORATORY and passed) | gated on G6 |
 | G8 budget-free (Wave 5) | PASS as a statement; vacuous | cap = 0 for T ≤ 10⁴ |
 | G9 lower bound | PASS (two-point Ω(C·B)); γ-dependent version open | T3 + F8 |
 | G10 confirmation (Wave 4), multi-cap T4, MABO M1–M5 | **NOT RUN** | gated on G6 (spec stop rules) |
 
 ### Count (all executed tests)
 
-- **PASS: 16**: S0–S8, F0, F3, F7 (trivial), F8, F9, F12, F19. Recount: an earlier version said 16 before F19
-  existed, a counting error. The theory gates
-  G2, G3 and G4 are counted separately.
-- **FAIL (graded scale, OPERATING_RULES §6): 0.** Under the frozen rules, 4 tests missed: F1, F2, F10, F11. They are re-graded as
-  SETUP-DEPENDENT (F1, F2, F10: negative at T ≤ 5e4, recovered at T ≥ 2e5 by FRPE-Med) and WEAK-NEG → VARIANTS (F11).
-  The frozen-rule outcome is kept in each `status.json` as `frozen_rule_status`. Code audit: `reports/FRPE_CODE_AUDIT.md`.
-- **PARTIAL: 2**: F13, F16.
+30 executed tests, recounted by script from `results/FRPE/*/status.json`:
+- **PASS: 16**: S0–S8, F0, F3, F7 (trivial), F8, F9, F12, F19.
+  - History: before batch 2 the true count was 14 (an earlier version said 15). Before F19 it was 15 (versions said
+    16 and 17).
+  - The theory gates G2, G3 and G4 are counted separately.
+- **PARTIAL: 2**: F13, F16 (H1 PASS, H2 WEAK-NEG).
+- **SETUP-DEPENDENT: 3**: F1, F2, F10. They are negative at T ≤ 5e4 and recovered at T = 5e5 by FRPE-Med.
+- **WEAK-NEG: 4**: F11, F17, F18, F20.
 - **INCONCLUSIVE: 5**: F4, F5, F6, F14, F15.
+- **FAIL (graded scale, OPERATING_RULES §6): 0.**
+  - Under the frozen rules these missed: F1, F2, F10, F11, F16-H2, F17, F18 and F20.
+  - The frozen-rule outcome is kept in each `status.json` as `frozen_rule_status`.
+  - Code audit: `reports/FRPE_CODE_AUDIT.md`.
 - The batch-2 theory items (D1, D2, D5, D6, D8) are listed in `FRPE_NEXT_DIRECTIONS.md`.
 - The root-cause analysis is in `FRPE_ROOT_CAUSE_AND_FIX.md`.
 - **NOT RUN: 3 groups**: Wave 3, Wave 4, M1–M5.

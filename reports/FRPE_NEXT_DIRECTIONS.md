@@ -1,5 +1,8 @@
 # FRPE-RCGP — next directions (ready to run in batch in the next session)
 
+**Next batch (priority):** D24 (mechanism control), D25 (sensitive alarm), D26 + D27 (median / CVaR rules and
+tail-insurance variants), D22 (variants and other adversaries), then D23 confirmation; theory D12, D15c, D13.
+
 ## Status after the batch run of 2026-12-16
 
 | Item | Status | Result / file |
@@ -7,27 +10,27 @@
 | D1 R1 audit | **DONE: CONFIRMED-WITH-CAVEATS** (single independent agent) | `reports/R1_RGPPE_TIGHTENING_NOTE.md`: Cγ·log T holds if RGP-PE eliminates with the grouped width. It also found an error in RGP-PE's Eq. 10/50 (λ where √λ is needed; the bound as printed is violated for λ > 1). No prior Cγ result among 14 citing papers |
 | D2 remove H | **PARTIAL** | `FRPE_D2_D5_THEORY.md`. H removed for polynomial γ (Matérn); SE still OPEN. Charging only C_h: NEGATIVE. Adapting to unknown C under FREQ: NEGATIVE (impossible) |
 | D3 practical constants | superseded by D10 | — |
-| D4 long horizon | F10 FAIL; continued as F11 and F13 | `results/FRPE/F10, F11, F13` |
+| D4 long horizon | F10 SETUP-DEPENDENT (frozen rule: FAIL); continued as F11, F13, F16 | `results/FRPE/F10, F11, F13` |
 | D5 γ-dependent lower bound | **PARTIAL (proved for packings)** | R_T ≥ (C/8) sup ε M(ε): Ω(K C B) for independent arms; SE γ-dependence OPEN. Also corrected our wrong Cai–Scarlett transfer claim |
 | D6 continuous domain | **PROVED** for SE and Matérn ν > 1; PARTIAL for ν ≤ 1 | `FRPE_D6_D8_THEORY.md` |
 | D7 multi-cap | NOT RUN | gated, and pointless under FREQ given D2's impossibility result |
 | D8 value-adaptive | P2 as stated: **NEGATIVE** (counterexample); repaired T1: **PROVED** with Z_VA ≤ 2Z | `FRPE_D6_D8_THEORY.md`. FRPE-Med is value-adaptive-proof by construction |
 | D9 long-horizon ablations | NOT RUN | low value: F11 already isolates the median and the floor |
 | D10 shrink Z_rep | **DONE: FRPE-Med** (median + exact order statistics + cap-tied floor) | `src/bo_research/frpe/median_variant.py`, `FRPE_ROOT_CAUSE_AND_FIX.md`. 1.3–3.2× better than FRPE in corrupted cells (1.2–1.4× clean), coverage 1.0; still 2–4.5× worse than FC[0] at T ≤ 5e4 (ratio falling) |
-| D11 hybrid | **DONE (F14, F15)**: the decaying-share hybrid matches FC[0] in corrupted cells at T = 5e4 (0.78–0.97×, CI includes 1), escapes the lock-out at every T; clean premium ≈ 3.2× | `src/bo_research/frpe/hybrid.py`, FRPE_ROOT_CAUSE_AND_FIX §8 |
+| D11 hybrid | **DONE (F14, F15). Its own PASS rule below ("ratio ≤ 1.5 on F11 cells") is NOT met: clean cells 3.2–5.6×.** The decaying-share hybrid matches FC[0] in corrupted cells at T = 5e4 (0.78–0.97×, CI includes 1), escapes the lock-out at every T; clean premium ≈ 3.2× | `src/bo_research/frpe/hybrid.py`, FRPE_ROOT_CAUSE_AND_FIX §8 |
 | F13 crossover | **PARTIAL**: FRPE-Med beats FC[0] 3.2× at T = 5e5, C = 64 (CI [0.23, 0.46]); borderline at 2e5 | `results/FRPE/F13` |
-| F12 lock-out | **PASS** | FC[0] and GP-UCB regret/T = 0.5 (linear); FRPE and FRPE-Med ≈ 0.005 at T = 5e4 |
-| D15 triggered hybrid | **PARTIAL**: clean premium 1.65–2.3× (was 3.2×); F12 PASS for T ≥ 1e4 (still locked out at T = 1e3, n = 8); F16 H2 FAIL (rbf 2e5 C=8 CI upper 2.84; rbf clean 2.31 > 2) | FRPE_ROOT_CAUSE_AND_FIX §9, §9b, §10 |
+| F12 lock-out | **PASS** | FC[0] and GP-UCB regret/T = 0.5 (linear); FRPE and FRPE-Med 0.0048–0.0091 at T = 5e4 (n = 3: ≈ 0.005; n = 8: ≈ 0.008–0.009) |
+| D15 triggered hybrid | **WEAK-NEG**: clean premium 1.65–2.3× (was 3.2×); F12 PASS for T ≥ 1e4 (still locked out at T = 1e3, n = 8); F16 H2 WEAK-NEG (rbf 2e5 C=8 CI upper 2.84; rbf clean 2.31 > 2). **Disclosure:** D15's own PASS rule below (clean ≤ 1.5, corrupted ≤ 1.0) is stricter than the F16-H2 rule (clean ≤ 2, CI upper ≤ 1.5) that was frozen later; D15 fails its original rule too. Also the alarm almost never fires (F17/F20), so D15 ≈ a plain rc = 1 hybrid | FRPE_ROOT_CAUSE_AND_FIX §9, §9b, §10 |
 | D21 full-horizon certifier (F20) | **WEAK-NEG (no gain)**: 1.03–1.14× the same hybrid; finalisation is not the bottleneck. By-product: D15 alarm fired 0/40 | FRPE_ROOT_CAUSE_AND_FIX §11 |
 | D17 rc/ra sweep + alarm diagnostic (F17) | **WEAK-NEG**; diagnostic CONFIRMED (alarm 0% at C ≤ 8) | FRPE_ROOT_CAUSE_AND_FIX §12 |
 | D18 donation (F17) | **WEAK-NEG / not exercised**: dn = 4 almost never triggers | §12 |
 | D19 60 seeds (F18) | **WEAK-NEG**: CI upper 1.63; per-seed median 1.87 → FC[0] heavy tail | §12 |
-| D20 d = 2 (F19) | **PASS** (EXPLORATORY) | §12 |
-| D16 30-seed confirmation | **PARTIAL (H1 PASS, H2 FAIL)**: FRPE-Med/FC[0] at 5e5, C=64 = 0.27 (rbf), 0.38 (Matérn), CIs < 1; constant-schedule hybrid rc=5 best in corrupted cells (0.19–0.80×) | `results/FRPE/F16`, FRPE_ROOT_CAUSE_AND_FIX §10 |
+| D20 d = 2 (F19) | **PASS** (EXPLORATORY). **Deviation:** D20 below says "discretised 16×16" (K = 256); F19 ran K = 64 random arms in [0,1]² for runtime. A 16×16 grid run is still open | §12 |
+| D16 30-seed confirmation | **PARTIAL (H1 PASS, H2 WEAK-NEG)**: FRPE-Med/FC[0] at 5e5, C=64 = 0.27 (rbf), 0.38 (Matérn), CIs < 1, also by per-seed median. The constant-schedule hybrid rc = 5 is 0.19–0.80× in corrupted cells by mean, but in rbf C = 8 only by mean (per-seed median ≈ 3) | `results/FRPE/F16`, FRPE_ROOT_CAUSE_AND_FIX §10 |
 
 ## New directions (added 2026-12-16)
 
-### D11 [RUN] Hybrid "FC[0] + certified safety net"
+### D11 [RUN] Hybrid "FC[0] + certified safety net" — DONE (F14, F15); own rule not met (see status table)
 
 - Run FC[0] restricted to the certified active set A_h. Interleave FRPE-Med certification epochs, using their
   own fixed-design data only, on a fraction ρ_h of the rounds.
@@ -37,7 +40,7 @@
   beat FRPE-Med, not FC[0], on benign adversaries.
 - PASS: F12 escaped AND ratio to FC[0] ≤ 1.5 on F11 cells.
 
-### D15 [RUN + THEORY] Cut the hybrid's clean premium (≈ 3.2×)
+### D15 [RUN + THEORY] Cut the hybrid's clean premium (≈ 3.2×) — (a) DONE: WEAK-NEG; (b) and (c) OPEN
 
 - (a) Make the certification share data-triggered: certify at the minimal rate, and raise ρ only when the
   certified intervals disagree with FC[0]'s posterior.
@@ -47,7 +50,7 @@
 - (c) A regret theorem for the hybrid: worst case ≤ (1/ρ̄)·FRPE-Med plus the FC[0] terms.
 - PASS: clean ratio ≤ 1.5, corrupted cells ≤ 1.0×, and F12 escaped.
 
-### D16 [RUN] Long-horizon confirmation of the hybrid and of FRPE-Med
+### D16 [RUN] Long-horizon confirmation of the hybrid and of FRPE-Med — DONE (F16; d = 2 part done as F19)
 
 - Run 30 seeds at T ∈ {2e5, 5e5}, C ∈ {8, 64}, plus a second kernel family (Matérn-3/2) and d = 2.
 - This turns F13 / F15 into a confirmatory result, Wave-4 style.
@@ -55,24 +58,24 @@
 
 ## New directions (added after F16, 2026-12-16) — ready for the next batch
 
-### D17 [RUN] Explain why D15 loses to the constant rc = 5 hybrid at long T
+### D17 [RUN] Explain why D15 loses to the constant rc = 5 hybrid at long T — DONE (F17): WEAK-NEG, diagnostic confirmed
 - Log per run: alarm time, certifier epochs completed, and |A_h| at the end.
 - Hypothesis: the alarm fires late or never in a large share of corrupted seeds, so the certifier is starved.
 - Grid: rc ∈ {1, 2, 3, 5} × ra ∈ {5, 10} × cells (5e4, 0 / 8 / 64) and (2e5, 8), rbf, 10 seeds.
 - PASS: some (rc, ra) gives clean ≤ 2 AND every corrupted cell has CI upper ≤ 1.0.
 
-### D18 [RUN + THEORY] Donate rounds to the certifier once its active set is small
+### D18 [RUN + THEORY] Donate rounds to the certifier once its active set is small — DONE (F17): not exercised (m = 4 never reached); retry with m = 8 or a width trigger
 - At 5e5, pure FRPE-Med (0.27×) beats every hybrid (≥ 0.40×).
 - Proposal: when |A_h| ≤ m, or the certified width falls below the FC[0] width, raise ρ toward 1.
 - Valid because the switch uses certifier data only, as in D15.
 - PASS: 5e5, C = 64 ratio ≤ FRPE-Med's, and clean 5e4 ratio ≤ 2.5.
 
-### D19 [RUN] Variance-stabilised baseline comparison for small C
+### D19 [RUN] Variance-stabilised baseline comparison for small C — DONE (F18): WEAK-NEG; per-seed reversal found → D26
 - The F16 rbf 2e5 C = 8 cell fails H2 only through a heavy-tailed FC[0] baseline (CI [0.32, 2.84]).
 - Re-run that cell with 60 seeds, and also report the median ratio and P(policy < FC[0]).
 - This is a statistics check, not a method change.
 
-### D20 [RUN, EXPLORATORY] Continuous d = 2 screen
+### D20 [RUN, EXPLORATORY] Continuous d = 2 screen — DONE as F19 with K = 64 random arms (deviation), PASS
 - D6 proved the continuous extension, so run a d = 2 grid (discretised 16×16) of FRPE-Med and the rc = 5 hybrid
   at T ∈ {5e4, 2e5}, C ∈ {8, 64}.
 - Label it EXPLORATORY: Wave 3 stays formally gated by G6.
@@ -80,7 +83,7 @@
 ### D21 [RUN] Full-horizon certifier budget for the hybrid (audit finding, 2026-12-16)
 - With budget ≈ 2·rc·√T, the certifier finalises early and freezes its active set (714 of 1414 pulls used at
   T = 2e4).
-- Flag `cf=1` builds it with budget T at the same share schedule. Grid F20 is running.
+- Flag `cf=1` builds it with budget T at the same share schedule. Grid F20: DONE, WEAK-NEG (no gain).
 - PASS: corrupted regret below the same hybrid without cf (F16 seeds 0–9), clean cost ≤ 1.2×.
 
 ### D22 [RUN] Variants required by the graded-verdict rule (OPERATING_RULES §6) for WEAK-NEG directions
@@ -92,6 +95,8 @@
 - PASS per variant: corrupted ≤ 1.0× FC[0] with CI upper ≤ 1.2, and clean ≤ 2×.
 
 ### D23 [RUN] Confirmation of the best combined hybrid
+- Note after batch 3: dn and cf had no effect (F17, F20). So "best combined" means choosing rc per horizon, and
+  this item should run after D26/D27 re-state the rules.
 - Best (rc, ra, dn, cf) from F17 and F20; 30 seeds; rbf + Matérn; cells as in F16; Kaggle.
 - PASS: corrupted ≤ 0.8× FC[0] (CI upper < 1) in ≥ 4 of 6 corrupted cells AND clean ≤ 2×.
 
@@ -180,7 +185,9 @@ Ordering:
 
 ## D3 [THEORY + RUN] Practical-constants variant with a theorem
 
-- Negative result: the theory width β_h + Δ_h ≈ 25–30 at T = 512, so nothing is eliminated (FRPE ≈ uniform play).
+- Negative result (re-measured from F1 by script): the last-epoch theory width is 6.8–10.4 in clean cells and
+  21–202 with C = 1–8 at T ≤ 512. Few arms are eliminated (final active ≈ 44 of 64 in F7), so FRPE is close to
+  uniform play. An earlier version said "≈ 25–30, nothing is eliminated".
 - **Directions.**
   1. Data-dependent widths: an empirical-Bernstein version of P2 using the observed pseudo-variances.
   2. Smaller Z_rep: the sharp bound min(A1√C, σA2·C/√(n−C)) in `replication_dilution.sharp_bound` is far smaller
@@ -192,7 +199,7 @@ Ordering:
 
 ## D4 [RUN] Long-horizon mechanism check
 
-F10 has been **run: FAIL** (FRPE / FC[0] = 5.1–8.5 corrupted, 11.8–12.2 clean, at T ≤ 5e4). Lower priority now. Only rerun after D3 shrinks
+F10 has been **run: SETUP-DEPENDENT (frozen rule: FAIL)** (FRPE / FC[0] = 5.1–8.5 corrupted, 11.8–12.2 clean, at T ≤ 5e4). Lower priority now. Only rerun after D3 shrinks
 Z_rep, because Z ≈ 24 makes the width 190–330 at C = 64.
 
 - Grid: T ∈ {1e4, 5e4}, K = 32, C ∈ {0, 8, 64}, r = 0.5 in-plateau, 10 seeds.
@@ -248,7 +255,7 @@ Z_rep, because Z ≈ 24 makes the width 190–330 at C = 64.
      **This looks most promising.** It needs a new P1 and makes the corruption cost σ·C/n instead of L·C/√n.
 - PASS (theory): the allowance constant is ≤ 3σ-units. PASS (empirical): F10 FRPE ≤ FC[0] at C = 64.
 
-## Batch plan for the next session
+## Batch plan for the next session (historical: this was the plan for batch 2, now done)
 
 1. D1 + D2 + D5 + D10 theory, in parallel sub-agents.
 2. D4 on 3 Kaggle accounts, in parallel shards.

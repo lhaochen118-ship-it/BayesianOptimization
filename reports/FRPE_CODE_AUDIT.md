@@ -112,3 +112,35 @@ Verified correct in round 3:
   the T2 table.
 - "Vacuous for T ≲ 1e8" is therefore **confirmed**: the bound is vacuous through T = 1e8 and only just
   (3.17 vs 3). Output: `results/FRPE/T1_vacuity_check.txt`.
+
+## Round 4 (2026-12-16): full re-read and cross-document consistency check
+
+Every FRPE report was re-read line by line, and each number was checked against `results/FRPE/*` by script. Errors found and fixed:
+
+1. **Stale "running" statements** after batch 3 had finished: handoff, NEXT_DIRECTIONS (F20), ROOT_CAUSE ("being screened/tested"), MASTER row 14. Fixed.
+2. **D11's own success rule was never compared with its outcome.** The rule was not met (clean premium 3.2–5.6×). This is now disclosed in NEXT_DIRECTIONS.
+3. **D15's original rule** (clean ≤ 1.5, corrupted ≤ 1.0) was stricter than the rule frozen later for F16-H2. This is now disclosed.
+4. **Unrecorded D20 deviation:** it used K = 64 random arms, not the 16×16 grid in the plan. Now disclosed.
+5. **F1 confidence width and n_min were wrong.** The text said "width ≈ 9–30 / 25–30, n_min ≤ 3–6". Measured values:
+   - clean width 6.8–10.4;
+   - median width 31.5 / 55 / 103 / 198 for C = 1 / 2 / 4 / 8;
+   - n_min median 1, 90th percentile 2, max 63.
+   
+   Fixed in RESEARCH_LOG, THEORY and NEXT_DIRECTIONS D3.
+6. **ROOT_CAUSE:**
+   - "CI below 1 in 8 of 10 cells" → 7 of 10.
+   - "FRPE-Med best at T ≥ 2e5" → only at T = 5e5 (Matérn 2e5 C = 64: FRPE-Med 0.90 vs hybrid 0.63).
+   - "Hybrid best all-round" qualified as "by mean".
+7. **Handoff:**
+   - "rc = 5 best in corrupted cells" was not true at 5e5, and holds only by mean in rbf C = 8.
+   - The Cause-C "7×" was a single seed; the 10-seed value is 12×.
+   - Alarm rate is 0–30% across the full F17 sweep.
+8. **Wrong ranges:**
+   - F20 active set "8–32" → 4–32.
+   - F12 ranges → 0.0035–0.0141 / 0.0048–0.0091.
+   - A leftover F11 "2.4–3.2" removed.
+   - F16 status_note CI uppers → 0.80–1.21.
+9. **F16 headline rounding:** "2.6–3.6×" → 2.6–3.7×. 1/0.380 = 2.63 and 1/0.274 = 3.65. Fixed in README, MASTER row 13 and ROOT_CAUSE.
+10. **Stale template limitation in 18 `status.json` / `test_report.md` files** (F0–F7, F9–F11, F13–F15, F17–F20). They said "d = 1 unless stated; T ≤ 1000", but the runs used T up to 5e5 and d = 2 (F6, F19). The line is now generated from the run rows in `frpe_finite_screen.py` and was rewritten in the existing files with a correction marker.
+
+**Root cause of rounds 2–4.** Numbers were written from memory or from earlier partial runs, not re-derived from the final CSVs. A template string in the finalizer was never updated when the horizon grew. Status text was not refreshed when jobs finished. From now on, every number in a report is re-derived by script before each push.

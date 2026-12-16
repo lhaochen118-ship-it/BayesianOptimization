@@ -150,8 +150,8 @@ Mean cumulative regret, K = 32 rbf, r = 0.5 plateau-target:
   so this is a FAIL under the frozen F1 rule.
 - **The ratio is falling with T.** Under the attack, FC[0] grows almost linearly (×4.7 for ×5 in T at C = 64);
   FRPE-Med grows ×2.1.
-- Extrapolating the ratio as ∝ T^{-1/2} predicts a crossover near T ≈ 2·10⁵. That prediction is being tested
-  in **F13** (T = 2·10⁵, 5·10⁵).
+- Extrapolating the ratio as ∝ T^{-1/2} predicts a crossover near T ≈ 2·10⁵. That prediction was then tested
+  in **F13** (T = 2·10⁵, 5·10⁵; §6): confirmed at 5e5, borderline at 2e5.
 - ψ×8 changes nothing: the cap-tied floor dominates the repeats.
 
 ## 5. Theory that explains the certification cost (D5, `FRPE_D2_D5_THEORY.md`, SELF_AUDITED_ONLY)
@@ -209,7 +209,7 @@ Paired ratio FRPE-Med / FC[0], with 95% CI:
 
 **What is still open:**
 - Cause C, the uniform play inside phased elimination, is still unfixed.
-- The D11 hybrid is being screened in F14, with F12 re-run to include the hybrid.
+- The D11 hybrid was screened afterwards in F14 and F15, and F12 was re-run with it (§8).
 
 
 ## 8. D11 hybrid: FC[0] restricted to an FRPE-Med certified active set (F14, F15, F12; 10 seeds; EXPLORATORY)
@@ -297,20 +297,24 @@ Paired bootstrap ratio vs FC[0] (2000 resamples; 95% CI). Full table: `results/F
 FRPE-Med coverage was 1.0 in every cell.
 
 Verdict: **PARTIAL.**
-- **H1 PASS.** FRPE-Med beats FC[0] at T = 5e5, C = 64 on both kernel families, by 2.6–3.6×. With 30 seeds, the
+- **H1 PASS.** FRPE-Med beats FC[0] at T = 5e5, C = 64 on both kernel families, by 2.6–3.7×. With 30 seeds, the
   F13 crossover is now confirmed.
-- **H2 FAIL**, on two counts:
+- **H2: frozen rule not met → WEAK-NEG on the graded scale (OPERATING_RULES §6)**, on two counts:
   - In rbf T = 2e5, C = 8, the CI upper bound is 2.84 > 1.5. The FC[0] baseline is very spread there.
   - The rbf clean ratio is 2.31 > 2. The Matérn clean ratio of 1.65 does pass.
 - Unplanned observation, not a frozen hypothesis: the constant-schedule hybrid with rc = 5 beats D15 in *every*
-  corrupted cell, at 0.19–0.80× FC[0], with the CI below 1 in 8 of 10 corrupted cells.
+  corrupted cell, at 0.19–0.80× FC[0], with the CI below 1 in 7 of 10 corrupted cells (re-counted by script; an
+  earlier version said 8).
   - D15's slow initial share costs it at long T: its certifier shrinks the active set too slowly.
   - Trade-off: clean cost 2.4–3.8× for rc = 5 vs 1.65–2.3× for D15.
 - The automatic "FAIL" label was overridden: the script applied the F1 rule, which needs clean cells.
 
 Updated bottom line:
-- At long horizons (T ≥ 2e5) with a large corruption budget, FRPE-Med is the best method tested.
-- A certified hybrid with rc = 5 is the best all-round choice when corruption is present.
+- At T = 5e5 with C = 64, FRPE-Med is the best method tested on rbf (0.27), tied with the rc = 5 hybrid on Matérn
+  (0.38 vs 0.38). At T = 2e5 it is not uniformly best: Matérn C = 64 gives FRPE-Med 0.90 vs hybrid 0.63. (An
+  earlier version said "best at T ≥ 2e5", which was too broad.)
+- A certified hybrid with rc = 5 is the best all-round choice when corruption is present, **by mean**. In rbf
+  C = 8 cells its advantage does not hold seed by seed (§12).
 - No method matches FC[0] in a clean world: D5's certification price is real.
 
 ## 11. Batch 3, part 1: F20 (D21) and the alarm diagnostic (2026-12-16)

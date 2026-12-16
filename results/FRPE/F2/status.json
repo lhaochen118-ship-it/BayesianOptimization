@@ -13,7 +13,7 @@
   "results/FRPE/F2/test_report.md"
  ],
  "limitations": [
-  "Finite arms, d = 1 unless stated; T <= 1000; sigma = 0.25, ||f||_k = 1.5.",
+  "Finite arms; d in [1], K in [32, 64, 128], T in [512] (from the run rows); sigma = 0.25, ||f||_k = 1.5. [Corrected 2026-12-16: the earlier text 'd = 1 unless stated; T <= 1000' was a stale template.]",
   "RGP-PE uses upstream practical defaults (beta = 4, b = 0.1, psi = 0.5) with C = count: its theory is for ADD."
  ],
  "next_jobs_allowed": [
