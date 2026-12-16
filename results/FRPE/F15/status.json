@@ -1,0 +1,28 @@
+{
+ "test_id": "FRPE/F15",
+ "status": "INCONCLUSIVE",
+ "hypothesis": "D11 hybrid with decaying certification share (rho_t = min(0.25, 5/sqrt(t))): clean overhead vs FC[0] smaller than the constant-rho hybrid (F14) while corrupted cells stay within 1.5x of FC[0].",
+ "seeds": 20,
+ "total_runs": 60,
+ "failed_runs": 0,
+ "artifacts": [
+  "results/FRPE/F15/aggregate_results.json",
+  "results/FRPE/F15/config.json",
+  "results/FRPE/F15/progress.txt",
+  "results/FRPE/F15/raw_results.csv",
+  "results/FRPE/F15/test_report.md"
+ ],
+ "limitations": [
+  "Finite arms, d = 1 unless stated; T <= 1000; sigma = 0.25, ||f||_k = 1.5.",
+  "RGP-PE uses upstream practical defaults (beta = 4, b = 0.1, psi = 0.5) with C = count: its theory is for ADD."
+ ],
+ "next_jobs_allowed": [
+  "see reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md"
+ ],
+ "commit": "647fef990e7bf266cddb8aa58ad4d886e9fa3c12",
+ "timestamp_utc": "2026-12-16T02:08:15.204902+00:00",
+ "model": "FREQ (primary: query-adaptive plateau-target), see config",
+ "primary_metric": "cumulative regret; paired ratio vs FC[0]; clean ratio vs best clean",
+ "pass_rule": "descriptive (no gate)",
+ "label": "EXPLORATORY (screening)"
+}

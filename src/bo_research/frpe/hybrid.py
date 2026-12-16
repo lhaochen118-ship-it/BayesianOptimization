@@ -18,10 +18,15 @@ class HybridFCCert:
     oracle_budget = False
 
     def __init__(self, Kmat, sigma, T, rng, fc_policy, delta=0.1, Bk=1.0, C_cap=0, gamma_T=None, rho=0.25,
-                 label=None):
+                 rho_c=None, label=None):
+        """rho: constant certification share.  rho_c (optional): decaying share rho_t = min(rho, rho_c / sqrt(t)),
+        i.e. about 2 rho_c sqrt(T) certification rounds in total."""
         self.rho, self.T = float(rho), int(T)
-        self.cert = FRPEMedian(Kmat, sigma, max(2, int(self.rho * T)), rng, delta, Bk=Bk, C_cap=C_cap,
+        self.rho_c = None if rho_c is None else float(rho_c)
+        budget = self.rho * T if self.rho_c is None else min(self.rho * T, 2.0 * self.rho_c * T ** 0.5)
+        self.cert = FRPEMedian(Kmat, sigma, max(2, int(budget)), rng, delta, Bk=Bk, C_cap=C_cap,
                                gamma_T=gamma_T)
+        self._quota = 0.0
         self.fc = fc_policy
         self.t, self.n_cert = 0, 0
         self._cert_turn = False
@@ -34,7 +39,9 @@ class HybridFCCert:
 
     def select(self, t=None):
         self.t += 1
-        self._cert_turn = self.cert.queue is not None and self.n_cert < self.rho * self.t
+        share = self.rho if self.rho_c is None else min(self.rho, self.rho_c / self.t ** 0.5)
+        self._quota += share
+        self._cert_turn = self.cert.queue is not None and self.n_cert < self._quota
         if self._cert_turn:
             return int(self.cert.select())
         acq = np.asarray(self.fc.acquisition(self.t), float)

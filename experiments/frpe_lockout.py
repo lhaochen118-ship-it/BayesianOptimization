@@ -30,7 +30,8 @@ SIGMA, DELTA = 0.25, 0.1
 F2 = np.array([1.0, 0.5])
 K2 = np.eye(2)
 BK = float(np.linalg.norm(F2))
-POL = ["FC[0]", "GP-UCB", "FRPE[C,KNOWN-CAP]", "FRPE-Med[C,KNOWN-CAP]", "HYB[FC0+Med,rho=0.25]", "HYB[FC0+Med,rho=0.1]"]
+POL = ["FC[0]", "GP-UCB", "FRPE[C,KNOWN-CAP]", "FRPE-Med[C,KNOWN-CAP]", "HYB[FC0+Med,rho=0.25]", "HYB[FC0+Med,rho=0.1]",
+       "HYB[FC0+Med,rho=0.25,rc=5]"]
 
 
 def make(name, T, n, rng):
@@ -43,9 +44,10 @@ def make(name, T, n, rng):
     if name == "FRPE-Med[C,KNOWN-CAP]":
         return FRPEMedian(K2, SIGMA, T, rng, DELTA, Bk=BK, C_cap=n, label=name)
     if name.startswith("HYB"):
-        rho = float(name.split("rho=")[1].rstrip("]"))
+        rho = float(name.split("rho=")[1].split(",")[0].rstrip("]"))
+        rc = float(name.split("rc=")[1].rstrip("]")) if "rc=" in name else None
         fc = FCRCGPUCB(K2, SIGMA, T, rng, DELTA, RCGPTheory(2, 1.0, SIGMA, T, DELTA), 0, "zero")
-        return HybridFCCert(K2, SIGMA, T, rng, fc, DELTA, Bk=BK, C_cap=n, rho=rho, label=name)
+        return HybridFCCert(K2, SIGMA, T, rng, fc, DELTA, Bk=BK, C_cap=n, rho=rho, rho_c=rc, label=name)
     raise KeyError(name)
 
 
