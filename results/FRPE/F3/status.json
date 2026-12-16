@@ -1,6 +1,6 @@
 {
  "test_id": "FRPE/F3",
- "status": "PASS",
+ "status": "PARTIAL (finite: PASS; 'not worse than FC[0]': refuted, FRPE 1.3-8.7x FC[0])",
  "hypothesis": "Magnitude stress (r = 1.1 ... 1e8): FRPE stays finite (no overflow) and is not worse than FC[0] for large magnitudes.",
  "seeds": 20,
  "total_runs": 4000,
@@ -24,5 +24,7 @@
  "model": "FREQ (primary: query-adaptive plateau-target), see config",
  "primary_metric": "cumulative regret; paired ratio vs FC[0]; clean ratio vs best clean",
  "pass_rule": "all regrets finite, no failures",
- "label": "EXPLORATORY (screening)"
+ "label": "EXPLORATORY (screening)",
+ "frozen_rule_status": "PASS (the frozen rule checked finiteness only)",
+ "status_note": "Re-graded 2026-12-16 (round-5 audit). The frozen pass rule checked only 'all regrets finite, no failures', which holds (PASS). The hypothesis text also claimed 'not worse than FC[0] for large magnitudes'; the data refute that part: every FRPE variant is 1.3-8.7x FC[0] in every (kernel, K, r) cell, e.g. rbf r=1e4: FRPE[budget-free] 187 vs FC[0] 26.5 (FC[0] neutralises huge outliers). Hence PARTIAL, not PASS. Earlier reports counted F3 as PASS."
 }

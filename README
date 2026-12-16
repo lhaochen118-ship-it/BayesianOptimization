@@ -17,7 +17,7 @@ FRPE-RCGP (spec v3, handoff_v3/, 2026-12-15 .. 12-16)
             graded verdicts (OPERATING_RULES s.6): 0 FAIL; earlier frozen-rule FAILs are SETUP-DEPENDENT / WEAK-NEG
   Theory: reports/FRPE_THEORY.md (SELF_AUDITED_ONLY)   Prior art: reports/FRPE_PRIOR_ART.md
   Next runs (batch): reports/FRPE_NEXT_DIRECTIONS.md    Results: results/FRPE/S0..S8, F0..F20
-  Status (2026-12-16): 30 tests: 16 PASS, 2 PARTIAL, 3 SETUP-DEPENDENT, 4 WEAK-NEG, 5 INCONCLUSIVE, 0 FAIL.
+  Status (2026-12-16): 30 tests: 15 PASS, 3 PARTIAL, 3 SETUP-DEPENDENT, 4 WEAK-NEG, 5 INCONCLUSIVE, 0 FAIL.
           Main gate G6: FAIL under the frozen rule at T <= 2048 (FC[0] dominates), SETUP-DEPENDENT on the graded scale.
           Caveat: in rbf small-C cells the certified methods win by mean only (FC[0] heavy tail).
           Waves 3/4 and M1-M5 NOT RUN (gated); finite d=2 screen F19 PASS (exploratory)

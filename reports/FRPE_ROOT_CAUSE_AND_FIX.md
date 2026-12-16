@@ -358,14 +358,18 @@ The frozen rule is not met.
 | rc=2, ra=5 | 2.52 | 1.01 | 0.83 | 0.79 | 0.52 | 0.2 |
 | rc=3, ra=5 | 2.81 | 0.92 | 0.80 | 0.72 | 0.46 | 0.3 |
 | rc=3, ra=10 | 2.81 | 0.92 | 0.88 | 0.72 | 0.43 | 0.3 |
-| rc=5, dn=4 | 3.49 | 1.01 | 0.89 | 0.71 | **0.33 [0.23, 0.50]** | 0 |
+| rc=5, dn=4 (also cf=1, see below) | 3.49 | 1.01 | 0.89 | 0.71 | **0.33 [0.23, 0.50]** | n/a (no alarm in this variant) |
 
 - No variant has clean ≤ 2 together with every corrupted CI upper ≤ 1.0.
 - At T = 5e5, C = 64, every variant beats FC[0] with CI < 1.
 - Larger rc trades clean cost for long-horizon gain.
 - **The diagnostic part of D17 is confirmed.** The alarm fires in 0% of runs at C ≤ 8 and in 0–30% at C = 64 (0% at T = 5e4 for rc = 1).
-- Donation (dn = 4) almost never triggers, because the certified set rarely drops to ≤ 4 arms. So the dn rows are
-  practically the no-dn rows.
+- Two of the 8 variants are not in the table (rc=2, ra=10; rc=1, ra=5, dn=4). They are in `results/FRPE/batch3_paired_ratios.csv`.
+- **Correction (round 5).** In `hybrid.py`, setting dn also builds the certifier with budget T, the same as cf = 1. A dn = 4 row is therefore "cf = 1 + donation", not "no dn + donation". An earlier version said the dn rows were "practically the no-dn rows"; that was wrong.
+  - Donation itself fired only for rc = 5, dn = 4, in 2 of 10 clean seeds (t = 46017).
+  - In those seeds it hurt: regret 582 and 610 vs 496 and 402 with cf = 1 alone.
+  - rc = 5, dn = 4 vs plain rc = 5 (F16 seeds 0–9): 1.04–1.14 at T ≤ 2e5 and 0.94 at 5e5, C = 64. This is the same cf effect that F20 measured.
+  - So the 0.33 at 5e5 credits about 6% to cf; plain rc = 5 on these seeds gives about 0.35.
 
 **F18 (D19, 60 seeds at rbf T = 2e5, C = 8): WEAK-NEG.** D15 / FC[0] = 0.92 [0.50, 1.63]; CI upper 1.63 > 1.5.
 
@@ -392,7 +396,12 @@ hold seed by seed:
 
 Interpretation:
 - **F16-H1, FRPE-Med at T = 5e5 and C = 64, holds by every measure.**
-- The hybrid's gains in Matérn cells and in all C = 64 cells at long T hold seed by seed.
+- The per-seed view, recomputed from F16 30 seeds in round 5, separates the hybrid's mean gains into three groups.
+  - **Seed-wise wins:** Matérn C = 8 (median 0.19–0.56), T = 5e5 C = 64 (median 0.38–0.42), and d = 2 (F19, median 0.29–0.54).
+  - **Not seed-wise:** at C = 64, T ≤ 2e5 (Matérn 5e4 and 2e5, rbf 5e4 and 2e5), the mean ratio is 0.63–0.80 but the median is 0.92–1.07 and P(better) is 0.20–0.50. These are coin flips seed by seed.
+  - **D15 (rc = 1, ra = 5):** its corrupted-cell mean gains are almost never seed-wise. The median is 0.97–2.14 and P(better) is 0.10–0.63. Only Matérn 2e5 C = 8 has a median below 1 (0.97).
+
+An earlier version said "the hybrid's gains in Matérn cells and in all C = 64 cells at long T hold seed by seed". That was too broad.
 - In rbf at small C, the hybrid (and FRPE-Med) are **tail-risk insurance**. In typical seeds they are about 2–3×
   (hybrid) or about 7× (FRPE-Med) worse than FC[0]. They win on average because they avoid FC[0]'s rare
   catastrophic runs.

@@ -1,6 +1,6 @@
 # FRPE/F3 - test report
 
-**Status: PASS**  (EXPLORATORY (screening))
+**Status: PARTIAL** (finite: PASS; 'not worse than FC[0]': refuted, FRPE 1.3-8.7x FC[0]; see status_note in status.json)  (EXPLORATORY (screening))
 
 **Hypothesis (frozen before the run).** Magnitude stress (r = 1.1 ... 1e8): FRPE stays finite (no overflow) and is not worse than FC[0] for large magnitudes.
 

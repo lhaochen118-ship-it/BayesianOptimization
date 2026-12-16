@@ -210,7 +210,7 @@ H = ⌈log₂ T⌉ factor that comes from using the public cap in every epoch.
 every T ≲ 10⁸ at σ = 0.25, B_k = 1.5 (`budget_cap.t1_terms`). In the algorithm itself:
 - at T ≤ 512 the last-epoch n_min has median 1 and 90th percentile 2 (max 63, in clean T = 512 runs only);
 - the theory width (β_h + Δ_h) is 6.8–10.4 in clean cells and 21–202 for C = 1–8, so few arms are eliminated
-  (final active ≈ 44 of 64 in F7).
+  (final active 51 of 64 at T = 512 and 36 at T = 2048 in F7; 62 of 64 in F1 at K = 64).
 - These two lines were re-measured from F1 on 2026-12-16. An earlier version said "n_min ≤ 3" and "width
   ≈ 25–30 eliminates nothing".
 

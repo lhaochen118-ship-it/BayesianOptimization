@@ -27,5 +27,5 @@
  "pass_rule": "descriptive (no gate)",
  "label": "EXPLORATORY (screening)",
  "frozen_rule_status": "FAIL (rule not met)",
- "status_note": "Paired vs the same hybrid without cf (F16 rbf seeds 0-9): rc=5,cf=1 ratio 1.03-1.14 (CI mostly just above 1); D15,cf=1 exactly 1.000 in corrupted cells (its certifier never reached finalisation) and 1.025 clean. The single-seed audit check (T=2e4, seed 3: 2164 -> 1553) did not generalise. Diagnostic by-product: D15 alarm fired in 0/40 runs (all cells incl. C=64); certifier final active set 8-32 of 32 arms. Not FAIL under OPERATING_RULES s.6 (not strongly negative; minor engineering variant). Follow-ups: D24 (forced-exploration control), D25 (sensitive alarm)."
+ "status_note": "Paired vs the same hybrid without cf (F16 rbf seeds 0-9): rc=5,cf=1 ratio 1.03-1.14 (CI mostly just above 1); D15,cf=1 exactly 1.000 in corrupted cells (its certifier never reached finalisation) and 1.025 clean. The single-seed audit check (T=2e4, seed 3: 2164 -> 1553) did not generalise. Diagnostic by-product: D15 alarm fired in 0/40 runs (all cells incl. C=64); certifier final active set 4-32 of 32 arms (corrected in round 5; was 8-32). Not FAIL under OPERATING_RULES s.6 (not strongly negative; minor engineering variant). Follow-ups: D24 (forced-exploration control), D25 (sensitive alarm)."
 }

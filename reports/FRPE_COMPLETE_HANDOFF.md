@@ -62,11 +62,11 @@ each `results/FRPE/<T>/status.json`.
 | F0 | Baselines reproduce reference behaviour | PASS |
 | F1 | FRPE[KNOWN-CAP] beats FC[0] in ≥ 2 corrupted cells, with clean ratio ≤ 1.15, at T ≤ 512 | SETUP-DEPENDENT [FAIL]. 18,000 runs; FRPE 157.6 / 185.0 vs FC[0] 27.6 / 72.8 (C = 0 / 8). Recovered at long T by FRPE-Med |
 | F2 | Same for r ∈ {0.1, 0.9} | SETUP-DEPENDENT [FAIL]. 4,800 runs, same pattern |
-| F3 | Magnitude stress r up to 1e8: finite, not worse than FC[0] | PASS |
+| F3 | Magnitude stress r up to 1e8: finite, not worse than FC[0] | **PARTIAL** (re-graded in round 5): finite, no failures (the frozen rule) holds, but 'not worse than FC[0]' is refuted: FRPE is 1.3–8.7× FC[0] in every cell. Earlier versions counted F3 as PASS |
 | F4 | Adversary-information matrix | INCONCLUSIVE (descriptive). FRPE insensitive to adversary type (215.4 vs 215.6) |
 | F5 | Ablations isolate mechanisms | INCONCLUSIVE (descriptive). Removing P-IMQ at r = 1e4: 215 → 392. Removing repeats or rare switching: 197 → 332 (mean of the two r = 0.5 cells; per cell 179 / 215 → 302–304 / 360–361) |
 | F6 | d ∈ {1, 2, 6} scaling | INCONCLUSIVE. d = 6, T = 1000: FRPE[practical] 326 vs FC[0] 343 (mean over C). Per cell: C = 0, 282 vs 341 (practical better, but its width is invalid); C = 4, 371 vs 346. Elsewhere FC[0] better or tied |
-| F7 | Budget-free cap keeps coverage in covered cells | PASS, but trivially: cap = 0 for T ≤ 1e4. Uncovered cells lose coverage (0.43–0.48) |
+| F7 | Budget-free cap keeps coverage in covered cells | PASS, but trivially: cap = 0 for T ≤ 1e4. Uncovered cells lose coverage (0.42–0.48) |
 | F8 | FREQ lower bound Ω(CΔ) | PASS (1,440 runs) |
 | F9 | Runtime scaling | PASS |
 | F10 (extra) | Long horizon: FRPE beats FC[0] once n_min grows | SETUP-DEPENDENT [FAIL]. FRPE / FC[0] = 5.1–8.5 in corrupted cells and 11.8–12.2 in clean cells, at T ≤ 5e4. Practical width ties FC[0] at C = 8 (2010 vs 1911), but its clean-cell coverage is only 0.15, so it is invalid |
@@ -77,22 +77,22 @@ each `results/FRPE/<T>/status.json`.
 | F15 | Hybrid with decaying share rc = 5 | INCONCLUSIVE. C = 8: 0.97×; C = 64: 0.78× [0.50, 1.11]; clean 3.2× |
 | F16 H1 | FRPE-Med / FC[0] CI < 1 at 5e5, C = 64, on rbf AND Matérn-3/2 (30 seeds) | **PASS**. rbf 0.27 [0.20, 0.38]; Matérn 0.38 [0.28, 0.52] |
 | F16 H2 | D15 hybrid: corrupted CI upper ≤ 1.5 at T ≥ 5e4; clean ≤ 2 at 5e4 | WEAK-NEG → VARIANTS [FAIL]. rbf 2e5 C = 8 CI upper 2.84 (heavy-tailed FC[0]); rbf clean 2.31; Matérn clean 1.65 passes |
-| F17 | D17/D18: some (rc, ra) or donation variant reaches clean ≤ 2 AND every corrupted CI upper ≤ 1.0 | WEAK-NEG [FAIL]. Best clean 2.06; corrupted CI uppers > 1 at T ≤ 2e5; all variants beat FC[0] at 5e5 C = 64 (0.33–0.65). Diagnostic confirmed: alarm 0% at C ≤ 8, 0–30% at C = 64 (0% at T = 5e4 for rc = 1); donation almost never triggers |
+| F17 | D17/D18: some (rc, ra) or donation variant reaches clean ≤ 2 AND every corrupted CI upper ≤ 1.0 | WEAK-NEG [FAIL]. Best clean 2.06; corrupted CI uppers > 1 at T ≤ 2e5; all variants beat FC[0] at 5e5 C = 64 (0.33–0.65). Diagnostic confirmed: alarm 0% at C ≤ 8, 0–30% at C = 64 (0% at T = 5e4 for rc = 1); donation rarely triggers (2/10 clean seeds at rc = 5, where it hurt), and dn rows also carry the full-horizon certifier (cf = 1); round-5 correction |
 | F18 | D19: 60 seeds total, D15 / FC[0] at rbf 2e5 C = 8 has CI upper ≤ 1.5 | WEAK-NEG [FAIL]. 0.92 [0.50, 1.63]. Per-seed: median ratio 1.87, P(better) 0.25. rc = 5: 0.41 by mean but median 2.99 |
 | F19 | D20: at d = 2, K = 64, the hybrid with rc = 5 beats FC[0] at 2e5 in corrupted cells; FRPE-Med coverage 1.0 | **PASS**. 0.18–0.44 in all 4 corrupted cells (CI < 1; median 0.29–0.54; P(better) 0.7–0.8); coverage 1.0 |
 | F20 | D21: a full-horizon certifier budget (cf = 1) lowers hybrid corrupted regret, at clean cost ≤ 1.2× | WEAK-NEG [FAIL]: no gain (1.03–1.14×). By-product: D15 alarm fired 0/40; certifier final active set 4–32/32 (§5 finding 11) |
 
 Counts on the graded scale: 30 finished tests, verified by script against `results/FRPE/*/status.json`.
-- PASS 16: S0–S8, F0, F3, F7 (trivial), F8, F9, F12, F19. The D15 rows of F12 are a re-run of F12, not a separate
+- PASS 15: S0–S8, F0, F7 (trivial), F8, F9, F12, F19. The D15 rows of F12 are a re-run of F12, not a separate
   test.
-- PARTIAL 2: F13; F16 (H1 PASS, H2 WEAK-NEG).
+- PARTIAL 3: F3 (finite yes; not-worse-than-FC[0] refuted); F13; F16 (H1 PASS, H2 WEAK-NEG).
 - SETUP-DEPENDENT 3: F1, F2, F10.
 - WEAK-NEG 4: F11, F17, F18, F20.
 - INCONCLUSIVE 5: F4, F5, F6, F14, F15.
 - **FAIL 0.**
 - Correction: earlier chat replies said "15 PASS" for the first FRPE run (the true count was 14) and "17 PASS" after
   re-grading (the true count at that time was 15; it is 16 now that F19 has passed). Both were counting errors;
-  the counts above are recomputed.
+  the counts above are recomputed. Round 5 re-graded F3 from PASS to PARTIAL (16 → 15 PASS, 2 → 3 PARTIAL).
 
 ## 3. Theory: what is proved and what is open
 
@@ -131,7 +131,7 @@ Full text: `FRPE_ROOT_CAUSE_AND_FIX.md` §1–§12.
    match FC[0] in a clean world. The hybrid can only shrink the premium.
 5. **Empirical consequence.** FRPE-Med regret grows sublinearly (×2.1 from 1e4 to 5e4; nearly flat from 2e5 to
    5e5: 15221 → 16510), while FC[0] grows about linearly under the plateau-target attack (≈ 0.105 per round at
-   C = 64). Predicted crossover ≈ 2e5–5e5 at C = 64, confirmed in F13 and F16.
+   C = 64). Predicted crossover (∝ T^{-1/2} extrapolation, frozen before F13) ≈ 2e5 at C = 64; observed: confirmed at 5e5 (F13, F16), borderline at 2e5 (F13: 0.73 [0.52, 1.04]). An earlier version wrote the prediction as "≈ 2e5–5e5", which widened it after the fact.
 
 ### Key tables
 
@@ -185,7 +185,7 @@ Coverage was 1.0 in every cell.
 5. **Audit finding (D21).** With budget ≈ 2·rc·√T, the hybrid certifier finalises early and freezes its active set,
    leaving about half its budget unused (714 / 1414 at T = 2e4). A full-horizon budget improved one seed
    (2164 → 1553) but **not** the 10-seed grid F20 (1.03–1.14×). So finalisation is not the bottleneck.
-6. **The FC[0] baseline is heavy-tailed at small C** (rbf 2e5 C = 8: CI [0.32, 2.84] for the ratio). Small-C cells
+6. **The FC[0] baseline is heavy-tailed at small C** (rbf 2e5 C = 8: CI [0.32, 2.84] for the D15 / FC[0] ratio, 30 seeds). Small-C cells
    need more seeds or median-based summaries (D19).
 7. **Practical (non-theory) widths are not valid confidence sets.** Clean coverage was 0.15 (F10, pooled). A "near tie" with
    an invalid width is not a result.
@@ -205,8 +205,11 @@ Coverage was 1.0 in every cell.
       P(better) of only 0.30–0.40.
     - FRPE-Med is worse still: median 6.8–7.8.
     - So at small C in rbf, the certified methods are tail-risk insurance, not typical-case improvements.
-    - F16-H1 (FRPE-Med at 5e5, C = 64) holds by every measure (median 0.33 / 0.43; P(better) 0.9 / 0.8). So do the
-      Matérn and d = 2 hybrid wins.
+    - F16-H1 (FRPE-Med at 5e5, C = 64) holds by every measure (median 0.33 / 0.43; P(better) 0.9 / 0.8).
+    - The rc = 5 hybrid wins seed by seed in Matérn C = 8, at 5e5 C = 64, and at d = 2 (medians 0.19–0.56).
+    - It does **not** win seed by seed at C = 64, T ≤ 2e5. There the mean ratio is 0.63–0.80, but the median is 0.92–1.07 and P(better) is 0.20–0.50.
+    - D15's mean gains are almost never seed-wise: median 0.97–2.14, P(better) 0.10–0.63.
+    - An earlier version said "so do the Matérn and d = 2 hybrid wins"; that was too broad (round-5 correction).
     - Table: `FRPE_ROOT_CAUSE_AND_FIX.md` §12.
 13. **d = 2 (F19):** the rc = 5 hybrid beats FC[0] in every corrupted cell, already at T = 5e4, by mean and by
     median.
@@ -240,8 +243,10 @@ Coverage was 1.0 in every cell.
     round 3).
 12. Report-vs-data verification by script (2026-12-16) found and fixed 8 more errors: wrong FRPE-Med-vs-FRPE
     ratio, incomplete F10 ratio, three wrong PASS counts, seed counts hard-coded to 20, F20 diagnostic range, and
-    the practical coverage figure. Full list: `FRPE_CODE_AUDIT.md`, last section. Re-check with
+    the practical coverage figure. Full list: `FRPE_CODE_AUDIT.md`, round 2. Re-check with
     `python experiments/frpe_aux/verify.py`.
+13. Round 4 (full re-read) fixed 10 more groups of errors: stale "running" text, undisclosed rule misses for D11/D15, the D20 deviation, wrong F1 width/n_min, overbroad claims, wrong ranges, F16 rounding, and a stale "d = 1, T ≤ 1000" limitation in 18 status files (`FRPE_CODE_AUDIT.md`, round 4).
+14. Round 5 (claim-by-claim check of every status_note and report table against raw rows) found: F3 wrongly counted PASS (its hypothesis part "not worse than FC[0]" is refuted, so it is now PARTIAL: 15 PASS / 3 PARTIAL); the F17 dn rows are confounded with cf = 1, and donation did fire in 2/10 clean seeds; an overbroad per-seed claim; the F20 note "8-32"; F7 coverage 0.42–0.48; F10 coverage "0.1–0.2" and "Z ≈ 24" left over; "44 of 64" being an average of two horizons; a widened crossover prediction; missing F14/F15 notes; and one cross-machine reproducibility mismatch (`FRPE_CODE_AUDIT.md`, round 5).
 
 ## 7. Experiments and infrastructure (how to reproduce)
 
@@ -282,9 +287,9 @@ Priority order, as I judge it:
    sensitive timing-only alarm.
 1. **D26 + D27.** Re-state the hybrid's frozen rules on mean, median and CVaR_90. Test variants that keep the tail
    insurance but cut the typical-case cost at small C.
-   - The earlier plan "D21 + D17 + D18 combined" is dropped: D21 gave no gain (F20) and D18 never triggers (F17).
+   - The earlier plan "D21 + D17 + D18 combined" is dropped: D21 gave no gain (F20), and D18 rarely triggers (2/10 clean seeds at rc = 5, where it hurt; F17 dn rows are confounded with cf = 1).
    - The best schedule so far depends on the horizon: rc = 1–2 for clean cost (2.1–2.5×), rc = 5 for long-T
-     gains (0.33×).
+     gains (0.33× for rc = 5 with dn + cf on seeds 0–9; plain rc = 5 gives 0.40 over 30 seeds, F16).
 2. **D12 gap-proportional design inside epochs** (attacks cause C). Theory plus run.
 3. **D15c: a regret theorem for the hybrid.** Worst case ≤ (1/ρ̄)·FRPE-Med + FC[0] terms. Needed for any paper
    claim.

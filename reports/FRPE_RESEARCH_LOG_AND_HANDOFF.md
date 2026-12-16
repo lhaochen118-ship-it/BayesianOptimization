@@ -36,11 +36,11 @@ All numbers come from `results/FRPE/<test>/`, each with `config.json`, `raw_resu
 | F0 harness | PASS | 600 runs |
 | **F1 main screen r = 0.5** | **SETUP-DEPENDENT** (frozen rule: FAIL at T ≤ 512; recovered at T ≥ 2e5 by FRPE-Med) | 18,000 runs. FRPE[C,KNOWN-CAP] mean regret over all cells: C=0 157.6, C=8 185.0. FC[0]: 27.6 and 72.8. Clean ratio ≫ 1.15 |
 | **F2 r ∈ {0.1, 0.9}** | **SETUP-DEPENDENT** (frozen rule: FAIL) | 4,800 runs; same pattern |
-| F3 magnitude stress (r = 1.1…1e8) | PASS (finite, no failures) | FRPE stays finite but is **worse than FC[0]** at every magnitude. FC[0] neutralises huge outliers (e.g. K=64 rbf r=1e4: FC[0] 27, GP-UCB 503) |
+| F3 magnitude stress (r = 1.1…1e8) | PARTIAL (frozen rule "finite, no failures": PASS; hypothesis part "not worse than FC[0]": refuted, 1.3–8.7×) | FRPE stays finite but is **worse than FC[0]** at every magnitude. FC[0] neutralises huge outliers (e.g. K=64 rbf r=1e4: FC[0] 27, GP-UCB 503) |
 | F4 adversary information | INCONCLUSIVE (descriptive) | FRPE is insensitive to adversary type (215.4 vs 215.6), as the predeclared plan predicts. Still worse than FC[0] |
 | F5 ablations | INCONCLUSIVE (descriptive) | **Mechanisms behave as designed, inside an algorithm that loses:** (a) removing P-IMQ = equal averaging = base at r = 0.5 (in-plateau weights are flat), but at r = 1e4 regret goes 215 → 392; (b) removing repeats or rare switching: 197 → 332 (mean of the two r = 0.5 cells; per cell 179/215 → 302–304/360–361) |
 | F6 dimension / horizon | INCONCLUSIVE (descriptive) | d = 6, T = 1000: FRPE[C,practical] 326 vs FC[0] 343 (mean over C ∈ {0, 4}; per cell: C = 0 282 vs 341, practical better; C = 4 371 vs 346, FC[0] better). Elsewhere FC[0] better or tied. RGP-PE worst at d = 2 (730) |
-| F7 budget-free cap | PASS (**trivially**) | cap = 0 at T ∈ {512, 2048}, so only C = 0 cells are covered; coverage there = 1.0. **Uncovered cells (C_true > cap) lose coverage: 0.43–0.48**, so the in-plateau adversary does break the confidence set once the Δ term is missing (the theory predicts this; it is not a theorem violation) |
+| F7 budget-free cap | PASS (**trivially**) | cap = 0 at T ∈ {512, 2048}, so only C = 0 cells are covered; coverage there = 1.0. **Uncovered cells (C_true > cap) lose coverage: 0.42–0.48**, so the in-plateau adversary does break the confidence set once the Δ term is missing (the theory predicts this; it is not a theorem violation) |
 | F8 FREQ lower bound | PASS | count ≤ C always; first-C actions identical across instances; max_j regret ≥ CΔ/2 in every cell (1,440 runs) |
 | F9 runtime | PASS | no failures as K grows |
 | F10 long horizon (extra) | **SETUP-DEPENDENT** (frozen rule: FAIL) | FRPE / FC[0] = 5.1–8.5 in corrupted cells, 11.8–12.2 in clean cells, at T = 1e4 and 5e4 (see below) |
@@ -83,11 +83,11 @@ anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
 ### Count (all executed tests)
 
 30 executed tests, recounted by script from `results/FRPE/*/status.json`:
-- **PASS: 16**: S0–S8, F0, F3, F7 (trivial), F8, F9, F12, F19.
+- **PASS: 15**: S0–S8, F0, F7 (trivial), F8, F9, F12, F19. (F3 was counted PASS until round 5; now PARTIAL.)
   - History: before batch 2 the true count was 14 (an earlier version said 15). Before F19 it was 15 (versions said
     16 and 17).
   - The theory gates G2, G3 and G4 are counted separately.
-- **PARTIAL: 2**: F13, F16 (H1 PASS, H2 WEAK-NEG).
+- **PARTIAL: 3**: F3, F13, F16 (H1 PASS, H2 WEAK-NEG).
 - **SETUP-DEPENDENT: 3**: F1, F2, F10. They are negative at T ≤ 5e4 and recovered at T = 5e5 by FRPE-Med.
 - **WEAK-NEG: 4**: F11, F17, F18, F20.
 - **INCONCLUSIVE: 5**: F4, F5, F6, F14, F15.
@@ -114,7 +114,7 @@ anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
    feasible T with these constants.
 4. F10: FRPE does not win at long horizons either, up to T = 5·10⁴.
 
-### F10 — long-horizon diagnostic (extra, 360 runs, K = 32 rbf, r = 0.5 plateau-target, 10 seeds) — **FAIL**
+### F10 — long-horizon diagnostic (extra, 360 runs, K = 32 rbf, r = 0.5 plateau-target, 10 seeds) — **FAIL under the frozen rule; SETUP-DEPENDENT on the graded scale**
 
 Mean cumulative regret:
 
@@ -129,11 +129,11 @@ Mean cumulative regret:
 - Paired ratio FRPE[KNOWN-CAP] / FC[0] = 5.1–8.5 in corrupted cells, with 95% CI entirely > 1. Clean cells: 11.8–12.2.
 - KNOWN-CAP coverage = 1.0 everywhere. The confidence statement holds again; efficiency fails.
 - Why it fails even at T = 5e4:
-  - the clean width stays ≈ 8;
-  - with C = 64 the Δ term Z·C/√n_min pushes the width to 190–330, so nothing is eliminated.
-- Z_rep ≈ 24 is the bottleneck: the corruption allowance is Z·C, not C.
-- FRPE[C,practical] nearly ties FC[0] at C = 8, T = 5e4 (2010 vs 1911). Its coverage, however, is only 0.1–0.2
-  in clean cells: the practical width is **not** a valid confidence set.
+  - the clean final width stays ≈ 8 (median 7.7–7.8);
+  - with C = 64 the Δ term Z·C/√n_min pushes the final width to 192 (5e4) – 330 (1e4), so nothing is eliminated.
+- Z_rep ≈ 25 (25.0 at T = 1e4, 25.4 at 5e4; 24.1 at T = 512) is the bottleneck: the corruption allowance is Z·C, not C.
+- FRPE[C,practical] nearly ties FC[0] at C = 8, T = 5e4 (2010 vs 1911). Its coverage, however, is only 0.15 in clean cells
+  (pooled; 0.2 at T = 1e4, 0.1 at T = 5e4): the practical width is **not** a valid confidence set.
 - Conclusion: the long-horizon hope (hypothesis H-F10) is **refuted** up to T = 5e4. The asymptotic Cγ advantage
   does not show at any feasible T with these constants.
 - FC[0] also degrades sharply under in-plateau corruption (179 → 5371 at C = 64). The problem FRPE targets is

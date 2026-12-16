@@ -23,10 +23,10 @@ tail-insurance variants), D22 (variants and other adversaries), then D23 confirm
 | D15 triggered hybrid | **WEAK-NEG**: clean premium 1.65–2.3× (was 3.2×); F12 PASS for T ≥ 1e4 (still locked out at T = 1e3, n = 8); F16 H2 WEAK-NEG (rbf 2e5 C=8 CI upper 2.84; rbf clean 2.31 > 2). **Disclosure:** D15's own PASS rule below (clean ≤ 1.5, corrupted ≤ 1.0) is stricter than the F16-H2 rule (clean ≤ 2, CI upper ≤ 1.5) that was frozen later; D15 fails its original rule too. Also the alarm almost never fires (F17/F20), so D15 ≈ a plain rc = 1 hybrid | FRPE_ROOT_CAUSE_AND_FIX §9, §9b, §10 |
 | D21 full-horizon certifier (F20) | **WEAK-NEG (no gain)**: 1.03–1.14× the same hybrid; finalisation is not the bottleneck. By-product: D15 alarm fired 0/40 | FRPE_ROOT_CAUSE_AND_FIX §11 |
 | D17 rc/ra sweep + alarm diagnostic (F17) | **WEAK-NEG**; diagnostic CONFIRMED (alarm 0% at C ≤ 8) | FRPE_ROOT_CAUSE_AND_FIX §12 |
-| D18 donation (F17) | **WEAK-NEG / not exercised**: dn = 4 almost never triggers | §12 |
+| D18 donation (F17) | **WEAK-NEG / barely exercised**: dn = 4 fired in 2/10 clean seeds at rc = 5 (and hurt there); dn rows are confounded with cf = 1 (round-5 correction) | §12 |
 | D19 60 seeds (F18) | **WEAK-NEG**: CI upper 1.63; per-seed median 1.87 → FC[0] heavy tail | §12 |
 | D20 d = 2 (F19) | **PASS** (EXPLORATORY). **Deviation:** D20 below says "discretised 16×16" (K = 256); F19 ran K = 64 random arms in [0,1]² for runtime. A 16×16 grid run is still open | §12 |
-| D16 30-seed confirmation | **PARTIAL (H1 PASS, H2 WEAK-NEG)**: FRPE-Med/FC[0] at 5e5, C=64 = 0.27 (rbf), 0.38 (Matérn), CIs < 1, also by per-seed median. The constant-schedule hybrid rc = 5 is 0.19–0.80× in corrupted cells by mean, but in rbf C = 8 only by mean (per-seed median ≈ 3) | `results/FRPE/F16`, FRPE_ROOT_CAUSE_AND_FIX §10 |
+| D16 30-seed confirmation | **PARTIAL (H1 PASS, H2 WEAK-NEG)**: FRPE-Med/FC[0] at 5e5, C=64 = 0.27 (rbf), 0.38 (Matérn), CIs < 1, also by per-seed median. The constant-schedule hybrid rc = 5 is 0.19–0.80× in corrupted cells by mean, but in rbf C = 8 only by mean (per-seed median ≈ 3), and at C = 64, T ≤ 2e5 the per-seed median is ≈ 1 (0.92–1.07) | `results/FRPE/F16`, FRPE_ROOT_CAUSE_AND_FIX §10 |
 
 ## New directions (added 2026-12-16)
 
@@ -64,8 +64,8 @@ tail-insurance variants), D22 (variants and other adversaries), then D23 confirm
 - Grid: rc ∈ {1, 2, 3, 5} × ra ∈ {5, 10} × cells (5e4, 0 / 8 / 64) and (2e5, 8), rbf, 10 seeds.
 - PASS: some (rc, ra) gives clean ≤ 2 AND every corrupted cell has CI upper ≤ 1.0.
 
-### D18 [RUN + THEORY] Donate rounds to the certifier once its active set is small — DONE (F17): not exercised (m = 4 never reached); retry with m = 8 or a width trigger
-- At 5e5, pure FRPE-Med (0.27×) beats every hybrid (≥ 0.40×).
+### D18 [RUN + THEORY] Donate rounds to the certifier once its active set is small — DONE (F17): barely exercised (m = 4 reached only for rc = 5 in 2/10 clean seeds, where it hurt; the dn implementation also turns on cf = 1, so F17 dn rows are confounded with cf — round-5 correction); retry with m = 8 or a width trigger, without cf
+- At 5e5 on rbf (F16), pure FRPE-Med (0.27×) beats every hybrid (≥ 0.40×). On Matérn it ties with the rc = 5 hybrid (0.38 vs 0.38).
 - Proposal: when |A_h| ≤ m, or the certified width falls below the FC[0] width, raise ρ toward 1.
 - Valid because the switch uses certifier data only, as in D15.
 - PASS: 5e5, C = 64 ratio ≤ FRPE-Med's, and clean 5e4 ratio ≤ 2.5.
@@ -186,7 +186,7 @@ Ordering:
 ## D3 [THEORY + RUN] Practical-constants variant with a theorem
 
 - Negative result (re-measured from F1 by script): the last-epoch theory width is 6.8–10.4 in clean cells and
-  21–202 with C = 1–8 at T ≤ 512. Few arms are eliminated (final active ≈ 44 of 64 in F7), so FRPE is close to
+  21–202 with C = 1–8 at T ≤ 512. Few arms are eliminated (final active 51 of 64 at T = 512 and 36 at T = 2048 in F7; 62 of 64 in F1 at K = 64), so FRPE is close to
   uniform play. An earlier version said "≈ 25–30, nothing is eliminated".
 - **Directions.**
   1. Data-dependent widths: an empirical-Bernstein version of P2 using the observed pseudo-variances.
@@ -200,7 +200,7 @@ Ordering:
 ## D4 [RUN] Long-horizon mechanism check
 
 F10 has been **run: SETUP-DEPENDENT (frozen rule: FAIL)** (FRPE / FC[0] = 5.1–8.5 corrupted, 11.8–12.2 clean, at T ≤ 5e4). Lower priority now. Only rerun after D3 shrinks
-Z_rep, because Z ≈ 24 makes the width 190–330 at C = 64.
+Z_rep, because Z ≈ 25 (F10: 25.0–25.4) makes the width 192–330 at C = 64.
 
 - Grid: T ∈ {1e4, 5e4}, K = 32, C ∈ {0, 8, 64}, r = 0.5 in-plateau, 10 seeds.
 - Command:
@@ -246,7 +246,7 @@ Z_rep, because Z ≈ 24 makes the width 190–330 at C = 64.
 
 ## D10 [THEORY] Shrink Z_rep (the empirical bottleneck)
 
-- In F10 the corruption allowance Z·C/√n dominates the width; Z_rep ≈ 24 comes from √2·A1 with A1 ≈ (L+B)/σ.
+- In F10 the corruption allowance Z·C/√n dominates the width; Z_rep ≈ 25 in F10 (24.1 at T = 512) comes from √2·A1 with A1 ≈ (L+B)/σ.
 - Ideas:
   1. Use the sharp per-arm bound σA2·C/√(n−C) once n ≫ C. Its constant is σA2 ≈ (L+B)/(2σ), smaller by about 2√2.
   2. A smaller plateau L via a per-epoch centre from the previous epoch's μ. This is the A2-style centre; the

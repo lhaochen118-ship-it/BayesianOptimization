@@ -73,7 +73,7 @@ Verified correct:
 - the run counts of every test.
 
 Not verifiable from saved data: the per-epoch diagnostic numbers in §1 of the root-cause report (Z ≈ 25, width
-190–1598). They came from `experiments/frpe_aux/diag.py`, which is now in the repo.
+190–1598). They came from `experiments/frpe_aux/diag.py`, which is now in the repo; round 3 re-ran it and reproduced them exactly. Round 5 note: part of them is also in the saved F10 rows. Z_rep is 25.0 / 25.4 (T = 1e4 / 5e4). The final width at C = 64 is 329.8 / 191.6, consistent with "Δ ≈ 320 at T = 1e4".
 
 ## Round 3 (2026-12-16, second "check again" request)
 
@@ -144,3 +144,46 @@ Every FRPE report was re-read line by line, and each number was checked against 
 10. **Stale template limitation in 18 `status.json` / `test_report.md` files** (F0–F7, F9–F11, F13–F15, F17–F20). They said "d = 1 unless stated; T ≤ 1000", but the runs used T up to 5e5 and d = 2 (F6, F19). The line is now generated from the run rows in `frpe_finite_screen.py` and was rewritten in the existing files with a correction marker.
 
 **Root cause of rounds 2–4.** Numbers were written from memory or from earlier partial runs, not re-derived from the final CSVs. A template string in the finalizer was never updated when the horizon grew. Status text was not refreshed when jobs finished. From now on, every number in a report is re-derived by script before each push.
+
+## Round 5 (2026-12-16): claim-by-claim check of status_notes, hypotheses vs outcomes, and report tables
+
+This round used a different method from round 4. Instead of re-reading the prose, every `status.json` hypothesis was compared with its own outcome, and every status_note and report table was recomputed from the raw rows. New errors found and fixed:
+
+1. **F3 was counted PASS, but half of its hypothesis is refuted.**
+   - The frozen pass rule checked only "finite, no failures", which holds.
+   - The hypothesis also said "not worse than FC[0] for large magnitudes". In fact every FRPE variant is 1.3–8.7× FC[0] in every (kernel, K, r) cell; for example, at rbf r = 1e4, FRPE[budget-free] is 187 vs FC[0] 26.5.
+   - The research log already said "worse than FC[0]", but the handoff row said "finite, not worse than FC[0] | PASS".
+   - F3 is now **PARTIAL** (`frozen_rule_status` = PASS). Counts change from 16 PASS / 2 PARTIAL to **15 PASS / 3 PARTIAL**; the other categories are unchanged.
+2. **The F17 donation rows are confounded.** In `hybrid.py`, setting `dn` also builds the certifier with budget T, the same as cf = 1. So every dn = 4 row is "cf = 1 + donation".
+   - Reports said that donation "almost never / never triggers", so "dn rows = no-dn rows". In fact donation fired for rc = 5, dn = 4 in 2/10 clean seeds (t = 46017), and in those seeds it hurt: 582 / 610 vs 496 / 402.
+   - rc = 5, dn = 4 vs plain rc = 5 is 1.04–1.14 at T ≤ 2e5 and 0.94 at 5e5. This is the cf effect that F20 measured.
+   - The F17 table's alarm column said "0" for rc = 5, dn = 4. That variant has no alarm, so the entry is now "n/a".
+   - Fixed in the F17 status_note, ROOT_CAUSE §12, the handoff, and NEXT_DIRECTIONS (D18 row and section).
+3. **The per-seed interpretation was too broad.** "The hybrid's gains in Matérn cells and in all C = 64 cells at long T hold seed by seed" is false.
+   - At C = 64, T ≤ 2e5, the mean ratio is 0.63–0.80, but the median is 0.92–1.07 and P(better) is 0.20–0.50.
+   - D15's medians are 0.97–2.14.
+   - Fixed in ROOT_CAUSE §12, handoff finding 12, and the NEXT_DIRECTIONS D16 row.
+4. **The F20 status_note still said "final active set 8-32".** Corrected to 4–32; round 4 had fixed only the reports.
+5. **F7 uncovered-cell coverage** was given as "0.43–0.48". The data say 0.42–0.48.
+6. **Leftovers in the F10 section of the research log:**
+   - coverage "0.1–0.2" → 0.15 (0.2 at 1e4, 0.1 at 5e4);
+   - "Z_rep ≈ 24" → 25.0 / 25.4 (24.1 is the T = 512 value), also in NEXT_DIRECTIONS;
+   - the header "FAIL" now also gives the graded status.
+7. **"Final active ≈ 44 of 64 in F7"** was the average of two horizons. The values are 51 at T = 512 and 36 at T = 2048; F1 gives 62 of 64. Fixed in THEORY and NEXT_DIRECTIONS.
+8. **The handoff widened the crossover prediction after the fact.** It wrote "≈ 2e5–5e5"; the prediction frozen before F13 was ≈ 2e5. The text now gives the frozen prediction and the observed outcome.
+9. **The handoff overstated the long-T gain:** "rc = 5 long-T gain 0.33×". That figure is rc = 5 with dn + cf on seeds 0–9; plain rc = 5 gives 0.40 over 30 seeds.
+10. **F14 and F15 had no status_note** explaining INCONCLUSIVE against their stated hypotheses. Notes added:
+    - F14: the clean part is not met (3.3–5.6×).
+    - F15: corrupted 0.78–1.27 by mean, but CI uppers reach 2.13.
+11. **Reproducibility disclosure (new).** The same configuration (rc = 1, ra = 5, seed 0, rbf, T = 5e4, clean) gave 397.75 in F17 and F20 but 392.60 in F16 and in F17's dn = 4 row.
+    - That is 1 of the 50 overlapping F16/F17 runs, and the difference is 1.3%.
+    - The likely cause is floating-point or BLAS differences between Kaggle and local machines, which change a near-tie decision. This has not been verified.
+    - No conclusion depends on it, but bit-for-bit reproducibility across machines is **not** guaranteed.
+
+Checked and correct in this round (recomputed):
+- the F1 / F2 / F4 / F5 / F6 / F10 / F11 / F12 / F13 / F15 / F16 / F18 / F19 tables;
+- the T2 cap values and Z_rep / L / c at T = 512, 1e4, 5e4 and 1e6;
+- ψ = 0.0049–0.0061;
+- S0 (3.4e-13) and S2 (49,770 cases, max ratio 0.70);
+- the status counts (30 tests);
+- seed and run counts in every F status.json (the S tests count checks, not rows, by design).
