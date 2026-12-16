@@ -250,6 +250,7 @@ Coverage was 1.0 in every cell.
 15. Counts reported in chat that were wrong, for the record: "15 PASS / 3 FAIL / 3 INCONCLUSIVE" after the first FRPE run (true: 14 PASS); "16 PASS, 4 FAIL, 1 PARTIAL, 5 INCONCLUSIVE" after batch 2 (true at that time: 15 PASS = S0–S8, F0, F3, F7, F8, F9, F12; 4 FAIL = F1, F2, F10, F11; 1 PARTIAL = F13; 5 INCONCLUSIVE = F4–F6, F14, F15); "17 PASS" after re-grading (true: 15); "16 PASS" after batch 3 (true after the F3 re-grade: 15). Partial-data statements that were later superseded: D15 alarm "0–14%" (local shard only; full F17: 0–30% at C = 64); D11 first quick check "lock-out regret/T 0.033 vs 0.5" (one configuration, before F12; the 10-seed F12 values are in §4); F12 was first run with 540 runs (two constant-ρ hybrids) and then re-run with 720 runs (adding rc = 5 and D15); the old ρ = 0.1 row 0.0225 / 0.0067 came from the first run.
 16. F7's first pooled coverage of 0.64 looked suspicious. It is the average over covered (C = 0: 1.0) and uncovered (C > 0: 0.42–0.48, mean 0.45) cells, which is consistent with T2: the cap is 0, so C > 0 cells are outside the guarantee.
 17. Completeness pass 3: F12 had no `config.json` or `aggregate_results.json`, because `frpe_lockout.py` only wrote raw, status and report. Both are now generated from `raw_results.csv` with `--meta-only`, so no re-run was needed, and the script writes them on every full run. A fact found in the raw rows that had not been written down: FC[0] and GP-UCB spend only **1 of n** corruptions in every F12 seed. A single in-plateau replacement locks them out, so the lock-out does not depend on n. HYB ρ = 0.1 also spends 1 of n at T = 1e3, which is its locked-out cell (see `results/FRPE/F12/test_report.md`).
+18. Completeness pass 4: the sub-agent paper-reading reports were compared with the repo. The details not yet recorded are now in `reports/PRIOR_ART_READING_NOTES_DETAIL.md`. They are: RGP-PE's practical width b = 0.1 with ψ = 0.5 and η = 2; RCGP-UCB's oracle rates α < 1/2 and 1/3, and its summary-level remark that T_c = 0 worked in practice; Cai–Scarlett's ruling-out of Õ(R⁽⁰⁾ + C) for deterministic algorithms; FITR's own Table 2, where it loses on 3 of 9 problems; and the 14 papers citing RGP-PE, two of which (unbounded or erroneous feedback, randomly corrupted attacks) must be read before any novelty claim. Two of the three "[exact title to verify]" references in the merged paper are now verified. The logs also showed a pandas-4 deprecation: a positional `.min(1)` / `.max(1)`. It is now `axis=1` with the same result (FRPE_REPRODUCE §1).
 
 ## 7. Experiments and infrastructure (how to reproduce)
 
@@ -330,7 +331,7 @@ Priority order, as I judge it:
 - `reports/FRPE_RESEARCH_LOG_AND_HANDOFF.md`: gate decisions, scoreboard, code mapping, deviations.
 - `reports/FRPE_ROOT_CAUSE_AND_FIX.md`: diagnosis, fixes, F11–F20 tables, per-seed caveat.
 - `reports/FRPE_NEXT_DIRECTIONS.md`: D1–D27 status and frozen rules.
-- `reports/FRPE_THEORY.md`, `FRPE_PRIOR_ART.md`, `FRPE_D2_D5_THEORY.md`, `FRPE_D6_D8_THEORY.md`,
+- `reports/FRPE_THEORY.md`, `FRPE_PRIOR_ART.md`, `PRIOR_ART_READING_NOTES_DETAIL.md`, `FRPE_D2_D5_THEORY.md`, `FRPE_D6_D8_THEORY.md`,
   `R1_RGPPE_TIGHTENING_NOTE.md`: theory.
 - `reports/FRPE_CODE_AUDIT.md`: audit under the graded-verdict rule.
 - `OPERATING_RULES.md` §5–§6: owner rules.

@@ -97,7 +97,7 @@ if __name__ == "__main__":
         fa = g.set_index("instance").first_C_arms
         ident.append(fa.get(0) == fa.get(1))
     m = d.groupby(["policy", "T", "C", "instance"]).regret.mean().unstack("instance")
-    m["max_over_instances"] = m.max(1)
+    m["max_over_instances"] = m.max(axis=1)
     m["lower_bound_C_Delta_over_2"] = [c * 1.0 / 2 for (_, _, c) in m.index]
     m["respects_bound"] = m.max_over_instances >= m.lower_bound_C_Delta_over_2 - 1e-9
     ok = bool(d.count_ok.all() and all(ident) and m.respects_bound.all())

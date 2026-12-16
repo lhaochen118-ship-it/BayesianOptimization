@@ -298,7 +298,7 @@ def analyse(tid, d):
     clean_bases = [p for p in ("GP-UCB", "GP-TS", "FC[0]", "FC{u}[0]") if p in pols]
     if main in pols and clean_bases and (d.C == 0).any():
         dc = d[d.C == 0]
-        best = dc[dc.policy.isin(clean_bases)].groupby(cellkeys + ["policy"]).regret.mean().unstack("policy").min(1)
+        best = dc[dc.policy.isin(clean_bases)].groupby(cellkeys + ["policy"]).regret.mean().unstack("policy").min(axis=1)
         fr = dc[dc.policy == main].groupby(cellkeys).regret.mean()
         cr = (fr / best).rename("FRPE_clean_over_best_clean")
         body += [f"### Clean regret: {main} (= cap 0 when C = 0) / best clean baseline", "",

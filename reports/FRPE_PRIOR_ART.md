@@ -14,6 +14,8 @@ Per spec 08, no "first" claim is made, because papers 5–9 were not read and no
 | 5–9 | Xu et al. 2026; Sinaga et al. 2025; Saday et al. 2025; Ziomek et al. 2024; Sandberg et al. 2026 | **Not read.** Spec summary only |
 | — | Web search (2023–2026) for a "Cγ_T" corrupted GP-bandit result | Nothing found. This is not an exhaustive search |
 
+**Details** (practical defaults, extra rates, side observations, the 14 papers citing RGP-PE, and verified titles): `reports/PRIOR_ART_READING_NOTES_DETAIL.md`.
+
 ## Matrix
 
 | Paper | Objective | Function class | Kernel | Corruption model | Adversary information | Budget known? | Magnitude bounded? | Algorithm | Regret rate | Repeats? | Phases? | Exact gap vs FRPE |

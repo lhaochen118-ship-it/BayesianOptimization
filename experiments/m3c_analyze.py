@@ -22,7 +22,7 @@ for (nu, C), s in ok.groupby(["nu_true", "C_true"]):
     singles = [f"single_{i}" for i in range(6)]
     orc = f"single_{(0 if nu == 1.5 else 3) + cidx[int(C)]}"
     G = (piv["adapt_both"] / piv[orc]).values
-    H = (piv["adapt_both"] / piv[singles].min(1)).values
+    H = (piv["adapt_both"] / piv[singles].min(axis=1)).values
     best_cell = piv[singles].median().idxmin()
     Hc = (piv["adapt_both"] / piv[best_cell]).values
     Gf = (piv["single_3"] / piv[orc]).values

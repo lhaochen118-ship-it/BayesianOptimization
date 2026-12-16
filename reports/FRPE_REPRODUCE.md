@@ -11,6 +11,7 @@ Every command runs from the repository root.
   - `git clone https://github.com/EZZERG/RCGP` and check out that commit;
   - run `uv sync` there;
   - set `RCGP_ROOT=<checkout>` and run S0 with that environment's Python.
+- pandas: tested with 3.0.5. Earlier runs logged `Pandas4Warning` for a positional `.min(1)` / `.max(1)` in `frpe_finite_screen.py` and `frpe_lower_bound.py` (and in the Phase-1 script `m3c_analyze.py`). Pandas 4 would reject that call. Both are now `axis=1`; the result is the same, so no re-run was needed.
 - Always run with one BLAS thread: `export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1`. Parallelism is across runs (multiprocessing). The first screen with default BLAS threads oversubscribed 4 cores; that run was killed and no results came from it.
 
 ## 2. Verify without re-running (about 2 minutes)
