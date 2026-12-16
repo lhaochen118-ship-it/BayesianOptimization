@@ -40,7 +40,7 @@ All numbers come from `results/FRPE/<test>/`, each with `config.json`, `raw_resu
 | F7 budget-free cap | PASS (**trivially**) | cap = 0 at T ∈ {512, 2048}, so only C = 0 cells are covered; coverage there = 1.0. **Uncovered cells (C_true > cap) lose coverage: 0.43–0.48**, so the in-plateau adversary does break the confidence set once the Δ term is missing (the theory predicts this; it is not a theorem violation) |
 | F8 FREQ lower bound | PASS | count ≤ C always; first-C actions identical across instances; max_j regret ≥ CΔ/2 in every cell (1,440 runs) |
 | F9 runtime | PASS | no failures as K grows |
-| F10 long horizon (extra) | **SETUP-DEPENDENT** (frozen rule: FAIL) | FRPE / FC[0] = 5–8.5 at T = 1e4 and 5e4 (see below) |
+| F10 long horizon (extra) | **SETUP-DEPENDENT** (frozen rule: FAIL) | FRPE / FC[0] = 5.1–8.5 in corrupted cells, 11.8–12.2 in clean cells, at T = 1e4 and 5e4 (see below) |
 | **F11** FRPE-Med screen (batch 2026-12-16) | WEAK-NEG → VARIANTS (frozen F1 rule: FAIL) | FRPE-Med / FC[0] = 3.5, 4.5 (T = 1e4); 2.5, 2.0 (T = 5e4). 2.4–3.2× better than FRPE; coverage 1.0 |
 | **F12** lock-out stress | **PASS** | FC[0] and GP-UCB regret/T = 0.5; FRPE, FRPE-Med and the hybrids ≈ 0.005–0.014 at T = 5e4 |
 | **F13** crossover | **PARTIAL** | C = 64: FRPE-Med / FC[0] = 0.73 [0.52, 1.04] at T = 2e5; **0.31 [0.23, 0.46] at T = 5e5** |
@@ -75,7 +75,8 @@ anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
 
 ### Count (all executed tests)
 
-- **PASS: 16**: S0–S8, F0, F3, F7 (trivial), F8, F9, F12; plus theory gates G2, G3, G4 counted separately.
+- **PASS: 15**: S0–S8, F0, F3, F7 (trivial), F8, F9, F12. Recount: an earlier version said 16. The theory gates
+  G2, G3 and G4 are counted separately.
 - **FAIL (graded scale, OPERATING_RULES §6): 0.** Under the frozen rules, 4 tests missed: F1, F2, F10, F11. They are re-graded as
   SETUP-DEPENDENT (F1, F2, F10: negative at T ≤ 5e4, recovered at T ≥ 2e5 by FRPE-Med) and WEAK-NEG → VARIANTS (F11).
   The frozen-rule outcome is kept in each `status.json` as `frozen_rule_status`. Code audit: `reports/FRPE_CODE_AUDIT.md`.
@@ -112,7 +113,7 @@ Mean cumulative regret:
 | FRPE[C,practical] (EXPLORATORY) | 195 | 1490 | 5935 | 347 | **2010** | 11079 |
 | RGP-PE[C,practical] | 2865 | 3372 | 5625 | 12049 | 15413 | 25674 |
 
-- Paired ratio FRPE[KNOWN-CAP] / FC[0] = 5.1–8.5, with 95% CI entirely > 1.
+- Paired ratio FRPE[KNOWN-CAP] / FC[0] = 5.1–8.5 in corrupted cells, with 95% CI entirely > 1. Clean cells: 11.8–12.2.
 - KNOWN-CAP coverage = 1.0 everywhere. The confidence statement holds again; efficiency fails.
 - Why it fails even at T = 5e4:
   - the clean width stays ≈ 8;

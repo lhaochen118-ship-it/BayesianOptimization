@@ -142,7 +142,7 @@ Mean cumulative regret, K = 32 rbf, r = 0.5 plateau-target:
 | **FRPE-Med[KNOWN-CAP]** | 893 | 2743 | 5158 | 1572 | 4843 | 10708 |
 | RGP-PE[C,practical] (F10) | 2865 | 3372 | 5625 | 12049 | 15413 | 25674 |
 
-- FRPE-Med keeps **coverage 1.0 in every cell**. It cuts FRPE's regret by 2.4–3.2× in corrupted cells and beats
+- FRPE-Med keeps **coverage 1.0 in every cell**. It cuts FRPE's regret by 1.3–3.2× in corrupted cells (2.4–3.2× in 3 of 4 cells; only 1.3× at T = 1e4, C = 64) and by 1.2–1.4× in clean cells and beats
   RGP-PE everywhere.
 - Paired ratio FRPE-Med / FC[0]: 3.5 and 4.5 at T = 1e4; 2.5 and **2.0** at T = 5e4 (C = 8, 64). All CIs are > 1,
   so this is a FAIL under the frozen F1 rule.
@@ -192,7 +192,7 @@ Paired ratio FRPE-Med / FC[0], with 95% CI:
 ## 7. Updated bottom line (2026-12-16)
 
 **(A) and (B) are fixed** by FRPE-Med plus the cap-tied repeat floor:
-- 2.4–3.2× lower regret than FRPE;
+- 1.3–3.2× lower regret than FRPE in corrupted cells, and 1.2–1.4× in clean cells;
 - valid for value-adaptive adversaries;
 - coverage 1.0 everywhere.
 
@@ -246,7 +246,8 @@ Why this keeps validity:
 - Their order and their data are untouched, so the certifier's guarantee is unchanged.
 - In a clean world, disagreement is rare because FC[0]'s mean is accurate, so the premium stays low.
 
-Results (3 seeds, sanity only; the confirmation is F16):
+Results (3 seeds, sanity only; the confirmation is F16). Re-run on 2026-12-16 with `experiments/frpe_aux/q15.py`;
+all hybrid numbers reproduced exactly; output saved in `results/FRPE/D15_sanity_3seeds.txt`:
 
 | variant | K=32 clean | C=8 | C=64 | lock-out n=0 (regret/T) | lock-out n=8 (regret/T) |
 |---|---|---|---|---|---|
@@ -278,7 +279,7 @@ Paired bootstrap ratio vs FC[0] (2000 resamples; 95% CI). Full table: `results/F
 
 | kernel | T | C | FRPE-Med | D15 (rc=1, ra=5) | hybrid rc=5 |
 |---|---|---|---|---|---|
-| rbf | 5e4 | 0 | 10.2 [8.9, 11.7] | 2.31 [2.07, 2.59] | 3.79 [3.27, 4.43] |
+| rbf | 5e4 | 0 | 10.23 [8.95, 11.69] | 2.31 [2.07, 2.59] | 3.79 [3.27, 4.43] |
 | rbf | 5e4 | 8 | 1.71 [0.97, 3.78] | 0.76 [0.41, 1.21] | 0.69 [0.40, 1.34] |
 | rbf | 5e4 | 64 | 1.72 [1.37, 2.21] | 0.92 [0.73, 1.09] | 0.79 [0.60, 0.99] |
 | rbf | 2e5 | 8 | 0.92 [0.43, 3.13] | 0.95 [0.32, **2.84**] | 0.39 [0.19, 1.30] |
@@ -325,7 +326,7 @@ Verdict: **WEAK-NEG (no gain)**. A full-horizon budget does not help; the single
 generalise.
 
 **Diagnostic finding (important).** In the hybrids, the certifier barely eliminates anything:
-- its final active set is 8–32 of 32 arms after ≤ 5 epochs;
+- its final active set is 4–32 of 32 arms, after at most 10 certifier epochs;
 - the D15 alarm fired in **0 of 40** F20 runs, and in 0–14% of the F17 local-shard runs (only at C = 64).
 
 So D15 ≈ a plain rc = 1 hybrid, and its "clean premium reduction" is simply a smaller certification share.

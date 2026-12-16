@@ -2,7 +2,7 @@
  "test_id": "FRPE/F11",
  "status": "WEAK-NEG -> VARIANTS / SETUP-DEPENDENT (frozen rule: FAIL)",
  "hypothesis": "Root-cause fix (D10): replacing the P-IMQ weighted mean by the per-arm median with an exact order-statistics width shrinks the corruption constant from Z_rep ~ 25 to ~ 2, so FRPE-Med keeps coverage and beats FRPE[C,KNOWN-CAP] in corrupted cells; whether it beats FC[0] is the open question.",
- "seeds": 20,
+ "seeds": 10,
  "total_runs": 240,
  "failed_runs": 0,
  "artifacts": [

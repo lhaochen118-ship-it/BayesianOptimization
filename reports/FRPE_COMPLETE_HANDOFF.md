@@ -63,8 +63,8 @@ each `results/FRPE/<T>/status.json`.
 | F7 | Budget-free cap keeps coverage in covered cells | PASS, but trivially: cap = 0 for T ≤ 1e4. Uncovered cells lose coverage (0.43–0.48) |
 | F8 | FREQ lower bound Ω(CΔ) | PASS (1,440 runs) |
 | F9 | Runtime scaling | PASS |
-| F10 (extra) | Long horizon: FRPE beats FC[0] once n_min grows | SETUP-DEPENDENT [FAIL]. FRPE / FC[0] = 5.1–8.5 at T ≤ 5e4. Practical width ties FC[0] at C = 8 (2010 vs 1911), but its coverage is only 0.1–0.2, so it is invalid |
-| F11 | FRPE-Med (median plus order-statistics width) shrinks Z, keeps coverage and beats FRPE | WEAK-NEG → VARIANTS [FAIL by the F1 rule]. 2.4–3.2× better than FRPE, coverage 1.0, still 2.0–4.5× FC[0] at T ≤ 5e4 |
+| F10 (extra) | Long horizon: FRPE beats FC[0] once n_min grows | SETUP-DEPENDENT [FAIL]. FRPE / FC[0] = 5.1–8.5 in corrupted cells and 11.8–12.2 in clean cells, at T ≤ 5e4. Practical width ties FC[0] at C = 8 (2010 vs 1911), but its clean-cell coverage is only 0.15, so it is invalid |
+| F11 | FRPE-Med (median plus order-statistics width) shrinks Z, keeps coverage and beats FRPE | WEAK-NEG → VARIANTS [FAIL by the F1 rule]. 1.3–3.2× better than FRPE in corrupted cells (2.4–3.2× in 3 of 4; 1.3× at T = 1e4, C = 64) and 1.2–1.4× in clean cells, coverage 1.0, still 2.0–4.5× FC[0] at T ≤ 5e4 |
 | F12 | Lock-out: FC[0] linear, FRPE-Med escapes | **PASS** (table in §4) |
 | F13 | Crossover: FRPE-Med beats FC[0] at C = 64, T ≥ 2e5 | PARTIAL. 5e5: 0.31 [0.23, 0.46]; 2e5: 0.73 [0.52, 1.04] |
 | F14 | Hybrid (constant ρ) within 1.5× FC[0] | INCONCLUSIVE. ρ = 0.1: corrupted 0.94–1.31×, clean 3.3–4.4× |
@@ -76,13 +76,16 @@ each `results/FRPE/<T>/status.json`.
 | F19 | D20: at d = 2, K = 64, the hybrid with rc = 5 beats FC[0] at 2e5 in corrupted cells; FRPE-Med coverage 1.0 | RUNNING |
 | F20 | D21: a full-horizon certifier budget (cf = 1) lowers hybrid corrupted regret, at clean cost ≤ 1.2× | WEAK-NEG [FAIL]: no gain (1.03–1.14×). By-product: D15 alarm fired 0/40; certifier final active set 8–32/32 (§5 finding 11) |
 
-Counts on the graded scale (finished tests only):
-- PASS 17: S0–S8, F0, F3, F7, F8, F9, F12, F16-H1, F12-D15.
-- PARTIAL 2: F13, F16.
+Counts on the graded scale: 27 finished tests, verified by script against `results/FRPE/*/status.json`.
+- PASS 15: S0–S8, F0, F3, F7 (trivial), F8, F9, F12. The D15 rows of F12 are a re-run of F12, not a separate test.
+- PARTIAL 2: F13; F16 (H1 PASS, H2 WEAK-NEG).
 - SETUP-DEPENDENT 3: F1, F2, F10.
-- WEAK-NEG → VARIANTS 2: F11, F16-H2.
+- WEAK-NEG 2: F11, F20.
 - INCONCLUSIVE 5: F4, F5, F6, F14, F15.
 - **FAIL 0.**
+- F17–F19 are still running.
+- Correction: earlier chat replies said "15 PASS" for the first FRPE run (the true count was 14) and "17 PASS" after
+  re-grading (the true count is 15). Both were counting errors; the counts above are recomputed.
 
 ## 3. Theory: what is proved and what is open
 
@@ -178,7 +181,7 @@ Coverage was 1.0 in every cell.
    comes from the median and floor fix, not from T1's constants.
 9. **Budget-free cap = 0 for T ≤ 1e4.** T2 is a valid statement that is useless at feasible T.
 10. **Phased-elimination methods (FRPE, RGP-PE) both lose at short T.** RGP-PE is the worst (F10: 2865–25674).
-11. **Inside the hybrids, the certifier barely eliminates** (final active set 8–32 of 32 arms, ≤ 5 epochs). The
+11. **Inside the hybrids, the certifier barely eliminates** (F20: final active set 4–32 of 32 arms, at most 10 certifier epochs). The
     D15 alarm almost never fires: 0/40 in F20, and 0–14% in F17 local runs, only at C = 64.
     - Hypothesis H-FX: the hybrid's corrupted-cell gains come from forced exploration data feeding FC[0], not from
       certified restriction. Control D24 is the top priority.

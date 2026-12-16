@@ -2,7 +2,7 @@
  "test_id": "FRPE/F15",
  "status": "INCONCLUSIVE",
  "hypothesis": "D11 hybrid with decaying certification share (rho_t = min(0.25, 5/sqrt(t))): clean overhead vs FC[0] smaller than the constant-rho hybrid (F14) while corrupted cells stay within 1.5x of FC[0].",
- "seeds": 20,
+ "seeds": 10,
  "total_runs": 60,
  "failed_runs": 0,
  "artifacts": [

@@ -2,7 +2,7 @@
  "test_id": "FRPE/F14",
  "status": "INCONCLUSIVE",
  "hypothesis": "D11 hybrid (FC[0] restricted to an FRPE-Med certified active set, certifier on a fraction rho of rounds): regret within 1.5x of FC[0] on the F10/F11 cells (compare with results/FRPE/F10-F11 rows, same seeds), while F12 shows lock-out escape.",
- "seeds": 20,
+ "seeds": 10,
  "total_runs": 120,
  "failed_runs": 0,
  "artifacts": [

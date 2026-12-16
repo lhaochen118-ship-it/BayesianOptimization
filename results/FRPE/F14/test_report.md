@@ -10,9 +10,9 @@
 
 **Pass rule (frozen before the run).** descriptive (no gate)
 
-**Runs.** 120 total, 0 failed; seeds: 20.
+**Runs.** 120 total, 0 failed; seeds: 10.
 
-### Mean cumulative regret per cell (20 paired seeds unless stated)
+### Mean cumulative regret per cell (10 paired seeds)
 
 |             |   HYB[FC0+Med,rho=0.1] |   HYB[FC0+Med,rho=0.25] |
 |:------------|-----------------------:|------------------------:|

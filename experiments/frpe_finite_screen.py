@@ -282,7 +282,7 @@ def paired_table(d, keys, num, den):
 def analyse(tid, d):
     cellkeys = [c for c in ("K", "d", "kernel", "T", "C", "r", "adversary") if d[c].nunique() > 1 or c in ("C",)]
     means = d.groupby(cellkeys + ["policy"]).regret.mean().unstack("policy")
-    body = ["### Mean cumulative regret per cell (20 paired seeds unless stated)", "", means.round(1).to_markdown(), ""]
+    body = ["### Mean cumulative regret per cell (paired seeds; count in the Runs line)", "", means.round(1).to_markdown(), ""]
     agg = {"runs": len(d), "failures": int(d.failures.sum())}
     status, notes = "INCONCLUSIVE", []
     pols = set(d.policy)
@@ -403,7 +403,7 @@ if __name__ == "__main__":
     body, agg = analyse(tid, d)
     status = decide(tid, d, agg)
     finalize(f"FRPE/{tid}", status, HYP[tid], "FREQ (primary: query-adaptive plateau-target), see config",
-             20, len(d), int(d.failures.sum()), "cumulative regret; paired ratio vs FC[0]; clean ratio vs best clean",
+             int(d.seed.nunique()), len(d), int(d.failures.sum()), "cumulative regret; paired ratio vs FC[0]; clean ratio vs best clean",
              {"F1": "FRPE beats FC[0] (paired 95% CI < 1) in >= 2 corrupted cells AND clean ratio <= 1.15 in every clean cell",
               "F2": "same as F1 on r in {0.1, 0.9}", "F0": "GP-UCB R(512)/R(256) < 2, no failures",
               "F3": "all regrets finite, no failures", "F7": "every covered cell keeps coverage",

@@ -2,7 +2,7 @@
  "test_id": "FRPE/F13",
  "status": "PARTIAL (crossover confirmed at T=5e5, borderline at T=2e5)",
  "hypothesis": "Crossover (predicted from F10/F11 before the run): at C = 64 and T >= 2e5 FRPE-Med[KNOWN-CAP] has lower regret than FC[0] (paired 95% CI < 1), because FC[0] grows ~linearly under the plateau-target attack while FRPE-Med grows ~sqrt(T).",
- "seeds": 20,
+ "seeds": 10,
  "total_runs": 90,
  "failed_runs": 0,
  "artifacts": [

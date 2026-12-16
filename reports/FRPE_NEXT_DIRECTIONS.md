@@ -13,7 +13,7 @@
 | D7 multi-cap | NOT RUN | gated, and pointless under FREQ given D2's impossibility result |
 | D8 value-adaptive | P2 as stated: **NEGATIVE** (counterexample); repaired T1: **PROVED** with Z_VA ≤ 2Z | `FRPE_D6_D8_THEORY.md`. FRPE-Med is value-adaptive-proof by construction |
 | D9 long-horizon ablations | NOT RUN | low value: F11 already isolates the median and the floor |
-| D10 shrink Z_rep | **DONE: FRPE-Med** (median + exact order statistics + cap-tied floor) | `src/bo_research/frpe/median_variant.py`, `FRPE_ROOT_CAUSE_AND_FIX.md`. 2.4–3.2× better than FRPE, coverage 1.0; still 2–4.5× worse than FC[0] at T ≤ 5e4 (ratio falling) |
+| D10 shrink Z_rep | **DONE: FRPE-Med** (median + exact order statistics + cap-tied floor) | `src/bo_research/frpe/median_variant.py`, `FRPE_ROOT_CAUSE_AND_FIX.md`. 1.3–3.2× better than FRPE in corrupted cells (1.2–1.4× clean), coverage 1.0; still 2–4.5× worse than FC[0] at T ≤ 5e4 (ratio falling) |
 | D11 hybrid | **DONE (F14, F15)**: the decaying-share hybrid matches FC[0] in corrupted cells at T = 5e4 (0.78–0.97×, CI includes 1), escapes the lock-out at every T; clean premium ≈ 3.2× | `src/bo_research/frpe/hybrid.py`, FRPE_ROOT_CAUSE_AND_FIX §8 |
 | F13 crossover | **PARTIAL**: FRPE-Med beats FC[0] 3.2× at T = 5e5, C = 64 (CI [0.23, 0.46]); borderline at 2e5 | `results/FRPE/F13` |
 | F12 lock-out | **PASS** | FC[0] and GP-UCB regret/T = 0.5 (linear); FRPE and FRPE-Med ≈ 0.005 at T = 5e4 |
@@ -92,7 +92,7 @@
 - PASS: corrupted ≤ 0.8× FC[0] (CI upper < 1) in ≥ 4 of 6 corrupted cells AND clean ≤ 2×.
 
 ### D24 [RUN, HIGH PRIORITY] Control: is the hybrid's gain forced exploration or certification?
-- F20 and F17 show the certifier eliminates very little (active 8–32 of 32) and the D15 alarm almost never fires.
+- F20 and F17 show the certifier eliminates very little (active 4–32 of 32) and the D15 alarm almost never fires.
 - Control policies, same seeds as F16:
   - (a) FC[0] + the same certifier pull schedule, *without* restricting FC[0] to the active set;
   - (b) FC[0] + uniform forced exploration at the same share;
@@ -174,7 +174,7 @@ Ordering:
 
 ## D4 [RUN] Long-horizon mechanism check
 
-F10 has been **run: FAIL** (FRPE / FC[0] = 5–8.5 at T ≤ 5e4). Lower priority now. Only rerun after D3 shrinks
+F10 has been **run: FAIL** (FRPE / FC[0] = 5.1–8.5 corrupted, 11.8–12.2 clean, at T ≤ 5e4). Lower priority now. Only rerun after D3 shrinks
 Z_rep, because Z ≈ 24 makes the width 190–330 at C = 64.
 
 - Grid: T ∈ {1e4, 5e4}, K = 32, C ∈ {0, 8, 64}, r = 0.5 in-plateau, 10 seeds.

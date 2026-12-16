@@ -10,9 +10,9 @@
 
 **Pass rule (frozen before the run).** every covered cell keeps coverage
 
-**Runs.** 1440 total, 0 failed; seeds: 20.
+**Runs.** 1440 total, 0 failed; seeds: 30.
 
-### Mean cumulative regret per cell (20 paired seeds unless stated)
+### Mean cumulative regret per cell (30 paired seeds)
 
 |                       |   FC[0] |   FRPE[budget-free] |   FRPE[cap=0] |   GP-UCB |
 |:----------------------|--------:|--------------------:|--------------:|---------:|

@@ -2,7 +2,7 @@
  "test_id": "FRPE/F7",
  "status": "PASS",
  "hypothesis": "Budget-free cap: C_cap(T) is computable from public constants; covered cells (C_true <= C_cap) keep confidence coverage.",
- "seeds": 20,
+ "seeds": 30,
  "total_runs": 1440,
  "failed_runs": 0,
  "artifacts": [

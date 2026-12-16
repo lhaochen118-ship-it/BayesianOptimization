@@ -2,7 +2,7 @@
  "test_id": "FRPE/F10",
  "status": "SETUP-DEPENDENT (frozen rule: FAIL)",
  "hypothesis": "Long-horizon mechanism diagnostic (T = 1e4, 5e4; K = 32): once n_min grows, FRPE[C,KNOWN-CAP] beats FC[0] under in-plateau corruption (C = 8, 64) and its clean regret approaches the best clean baseline.",
- "seeds": 20,
+ "seeds": 10,
  "total_runs": 360,
  "failed_runs": 0,
  "artifacts": [

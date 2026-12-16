@@ -10,9 +10,9 @@
 
 **Pass rule (frozen before the run).** no failures
 
-**Runs.** 160 total, 0 failed; seeds: 20.
+**Runs.** 160 total, 0 failed; seeds: 10.
 
-### Mean cumulative regret per cell (20 paired seeds unless stated)
+### Mean cumulative regret per cell (10 paired seeds)
 
 |          |   A2[C,ORACLE] |   FC[0] |   FRPE[C,KNOWN-CAP] |   GP-UCB |
 |:---------|---------------:|--------:|--------------------:|---------:|

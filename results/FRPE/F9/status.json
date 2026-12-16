@@ -2,7 +2,7 @@
  "test_id": "FRPE/F9",
  "status": "PASS",
  "hypothesis": "Runtime/numerical scaling with K: time and failure rate logged.",
- "seeds": 20,
+ "seeds": 10,
  "total_runs": 160,
  "failed_runs": 0,
  "artifacts": [
