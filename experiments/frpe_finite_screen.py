@@ -209,6 +209,10 @@ def grid(tid):
         pol = ["FC[0]", "GP-UCB", "FRPE-Med[psi x1]", "FRPE-Med[psi x8]"]
         return [(p, 32, 1, "rbf", T, C, 0.5, "plateau_target", s) for T in (10000, 50000) for C in (0, 8, 64)
                 for p in pol for s in range(10)]
+    if tid == "F13":   # crossover check predicted from F10/F11 trend (ratio FRPE-Med / FC[0] ~ T^-0.5 at C = 64)
+        pol = ["FC[0]", "GP-UCB", "FRPE-Med[psi x1]"]
+        cells = [(200000, 8), (200000, 64), (500000, 64)]
+        return [(p, 32, 1, "rbf", T, C, 0.5, "plateau_target", s) for (T, C) in cells for p in pol for s in range(10)]
     raise KeyError(tid)
 
 
@@ -239,7 +243,7 @@ def analyse(tid, d):
     agg = {"runs": len(d), "failures": int(d.failures.sum())}
     status, notes = "INCONCLUSIVE", []
     pols = set(d.policy)
-    main = "FRPE-Med[psi x1]" if tid == "F11" else "FRPE[C,KNOWN-CAP]"
+    main = "FRPE-Med[psi x1]" if tid in ("F11", "F13") else "FRPE[C,KNOWN-CAP]"
     if main in pols and "FC[0]" in pols:
         r0 = paired_table(d[d.C > 0], cellkeys, main, "FC[0]")
         body += [f"### Paired ratio {main} / FC[0] (corrupted cells; < 1 favours FRPE)", "",
@@ -279,6 +283,7 @@ HYP = {
     "F7": "Budget-free cap: C_cap(T) is computable from public constants; covered cells (C_true <= C_cap) keep confidence coverage.",
     "F9": "Runtime/numerical scaling with K: time and failure rate logged.",
     "F11": "Root-cause fix (D10): replacing the P-IMQ weighted mean by the per-arm median with an exact order-statistics width shrinks the corruption constant from Z_rep ~ 25 to ~ 2, so FRPE-Med keeps coverage and beats FRPE[C,KNOWN-CAP] in corrupted cells; whether it beats FC[0] is the open question.",
+    "F13": "Crossover (predicted from F10/F11 before the run): at C = 64 and T >= 2e5 FRPE-Med[KNOWN-CAP] has lower regret than FC[0] (paired 95% CI < 1), because FC[0] grows ~linearly under the plateau-target attack while FRPE-Med grows ~sqrt(T).",
     "F10": "Long-horizon mechanism diagnostic (T = 1e4, 5e4; K = 32): once n_min grows, FRPE[C,KNOWN-CAP] beats FC[0] under in-plateau corruption (C = 8, 64) and its clean regret approaches the best clean baseline.",
 }
 
@@ -290,7 +295,7 @@ def decide(tid, d, agg):
         p = d[(d.policy == "GP-UCB") & (d.C == 0)].groupby("T").regret.mean()
         ok = p.get(512, np.inf) / p.get(256, 1e-9) < 2.0
         return "PASS" if ok else "FAIL"
-    if tid in ("F1", "F2", "F10", "F11"):
+    if tid in ("F1", "F2", "F10", "F11", "F13"):
         win = agg.get("frpe_beats_fc0_cells", 0)
         clean_ok = agg.get("clean_ratio_max", 0.0) <= 1.15 if "clean_ratio_max" in agg else True
         if win >= 2 and clean_ok:

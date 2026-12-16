@@ -277,16 +277,25 @@ F8 verifies:
   the player's distribution Φ_t. The setting is noiseless, the algorithms deterministic, and Θ(1) ≤ C ≤ T^{1−Ω(1)}.
 - Lower bounds: SE Ω(C (log T)^{d/2}); Matérn-ν Ω(C^{ν/(d+ν)} T^{d/(d+ν)}). Both come on top of the standard lower
   bounds.
-- Relation to our model: a FREQ count budget C with unbounded magnitude is at least as strong as an ADD budget of
-  C·B0. Their lower bound therefore applies to FREQ, with C_ADD = C·B0.
-- Check of T1 / R1 against it (our own algebra, not a statement in their paper). Take Matérn with
-  γ_T ≍ T^{g}, g = d/(2ν+d), and ignore logs.
+- Relation to our model. **CORRECTED 2026-12-16.** The earlier version said "FREQ ⊇ ADD(C·B0), so their bound
+  transfers". **That was wrong.** The independent D5 pass (`reports/FRPE_D2_D5_THEORY.md` §D5.0) found that
+  neither model contains the other:
+  - an ADD adversary may spread small corruptions over many more than C rounds, which count-C FREQ forbids;
+  - a FREQ adversary may use unbounded magnitude, which ADD forbids.
+  - Their construction ("push all values to zero until the budget is exhausted") corrupts ≈ C·M/ε rounds, so it
+    is **not** a count-C adversary.
+  - So Cai–Scarlett's Theorem 3 does **not** directly lower-bound our model.
+- ADD comparison, which is valid for **R1** (RGP-PE is an ADD algorithm; our own algebra, not their statement).
+  Take Matérn with γ_T ≍ T^{g}, g = d/(2ν+d), and ignore logs.
   - C^{ν/(d+ν)} T^{d/(d+ν)} ≤ √(Tγ_T) + Cγ_T holds for every C. Equality (up to constants) holds only at
-    C ≍ T^{(1−g)/2}, e.g. d = ν = 1 gives C = T^{1/3}, where both sides are T^{2/3}.
-  - SE: γ_T is polylog, so Cγ_T ≍ C (log T)^{d+1} ≥ C (log T)^{d/2}.
-  - **Verdict: no contradiction. T1 (Cγ·log T) and R1 are consistent with the known robust lower bound.** They
-    are not shown to be tight. The paper rules out only the additive form O~(R_std + C), for deterministic
-    algorithms in the Matérn regime.
+    C ≍ T^{(1−g)/2}.
+  - SE: Cγ_T ≍ C (log T)^{d+1} ≥ C (log T)^{d/2}.
+  - Verdict for R1: no contradiction with Cai–Scarlett.
+- Count-model replacement for T1 (D5, SELF_AUDITED_ONLY). For any algorithm,
+  R_T ≥ (C/8)·sup_ε ε·M(ε) subject to M(ε)(C+1) ≤ 2T. This gives:
+  - Ω(K·C·B) = Ω(C·B·γ_T/log T) for K independent arms;
+  - Ω(B·C^{ν/d}·T^{1−ν/d}) for Matérn with d > ν.
+  - T1's Z·C·γ·H sits above it, so there is no contradiction; the gap is ≈ log² T for independent arms.
 - Their Table 1 lists the prior corrupted-sample upper bounds as SE O*(R_std + C√(T (log T)^d)) and Matérn
   O*(R_std + C T^{(ν+d)/(2ν+d)}), i.e. of the form C·R^{(0)}. A Cγ_T rate would improve these substantially.
   That is exactly why T1 / R1 need an **independent audit** before any claim is made. Status stays

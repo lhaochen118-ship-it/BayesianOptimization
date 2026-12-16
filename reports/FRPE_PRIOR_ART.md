@@ -21,7 +21,7 @@ Per spec 08, no "first" claim is made, because papers 5–9 were not read and no
 | RCGP-UCB (FC / A2), 2511.15315 | cumulative regret | RKHS ‖f‖_k ≤ B | general (RBF, Matérn) | FREQ: count T_c of rounds with c_t ≠ 0; c_t ∈ ℝ∪{∞} | sees x_t (ε_t not specified) | yes (T_c is an input) | **no** | sequential UCB on the RCGP (P-IMQ) posterior, with a Ψ(T_c)-inflated width | FC Õ(Ψ(T_c)(1+√T_c)√(βT(γ+T_c))); A2 Õ((1+T_cΨ²)√(βT(γ+T_c))); tolerates T_c = T^α, α < 1/4 (FC) or < 1/7 (A2) | no | no | multiplicative ≈ T_c²√T penalty; in-plateau corruption not treated; no repeats, aggregation or lower bound. FRPE: additive Z·C_cap·γ·H |
 | RGP-PE, 2202.01850 | cumulative regret | RKHS | general | ADD: Σ\|c_t\| ≤ C (bounded total magnitude) | adaptive | yes (C known) | yes (via the total) | rare-switching design, repeats n ≥ ⌈lψ⌉, phased elimination, unweighted per-point average → KRR | O*(β√(Tγ) + Cγ^{3/2}) | **yes** | **yes** | no robust weighting: an unbounded single corruption breaks it. Its per-point Cauchy–Schwarz gives γ^{3/2}; our P3 grouping gives γ·H (R1, unaudited) |
 | Fast-Slow GP-UCB, AISTATS 2020 | cumulative regret | RKHS | general | ADD: Σ max_x\|c_t(x)\| ≤ C | adaptive | **no** | yes | randomised fast/slow GP-UCB layers | O((B+C+√ln(1/δ))√(γT) + γ√T) (per the Cai–Scarlett summary) | no | no | multiplicative C·R⁽⁰⁾; bounded magnitude |
-| Cai–Scarlett 2021 | lower bounds | RKHS | SE, Matérn | ADD: Σ max_x\|c_t(x)\| ≤ C, \|c_t\| ≤ B0 | knows the player's distribution Φ_t | yes (the bound holds even if C is known) | yes | — (lower bound; deterministic algorithms, noiseless) | SE Ω(C(log T)^{d/2}); Matérn Ω(C^{ν/(d+ν)}T^{d/(d+ν)}) (+ standard lower bounds) | — | — | applies to FREQ with C_ADD = C·B0, because FREQ is stronger. T1 and R1 are consistent with it (see FRPE_THEORY §Literature) |
+| Cai–Scarlett 2021 | lower bounds | RKHS | SE, Matérn | ADD: Σ max_x\|c_t(x)\| ≤ C, \|c_t\| ≤ B0 | knows the player's distribution Φ_t | yes (the bound holds even if C is known) | yes | — (lower bound; deterministic algorithms, noiseless) | SE Ω(C(log T)^{d/2}); Matérn Ω(C^{ν/(d+ν)}T^{d/(d+ν)}) (+ standard lower bounds) | — | — | **does not transfer to count-FREQ** (corrected 2026-12-16: neither model contains the other). R1 (an ADD statement) is consistent with it; for FREQ see the D5 bound in FRPE_D2_D5_THEORY |
 | Xu–Wang–Singh 2026 (not read) | regret | MAB / linear | — | total-magnitude poisoning | — | known; conservative variant for unknown | yes | robust TS | — | — | — | not nonparametric GP, not FREQ |
 | Sinaga et al. 2025 RCaGP (not read) | regression / BO | GP | — | outliers | — | — | — | robust plus computation-aware GP | — | — | — | approximation boundary only |
 | Saday et al. 2025 (not read) | robust satisficing | GP | — | different adversary | — | — | — | — | — | — | — | different objective |
@@ -55,8 +55,10 @@ Per spec 08, no "first" claim is made, because papers 5–9 were not read and no
    - The search was not exhaustive, and RCaGP (2025) was not read.
 
 5. **Does a lower bound cover FREQ count corruption with unbounded magnitude and the same adversary timing?**
-   - Cai–Scarlett cover ADD with bounded magnitude and adversaries that know Φ_t. Because FREQ ⊇ ADD(C·B0),
-     their bound transfers, with deterministic algorithms in the noiseless setting.
+   - Cai–Scarlett cover ADD with bounded magnitude. **Corrected 2026-12-16:** their bound does **not** transfer
+     to count-FREQ, because neither model contains the other.
+   - New (D5, SELF_AUDITED_ONLY): R_T ≥ (C/8) sup_ε ε M(ε). This is Ω(K·C·B) for K independent arms and
+     Ω(B C^{ν/d} T^{1−ν/d}) for Matérn with d > ν.
    - A lower bound specific to **in-plateau** FREQ corruption, at our timing, is given only by our own T3:
      two-point, Ω(C·B). A γ-dependent version is **open**.
 
