@@ -47,6 +47,8 @@ All numbers come from `results/FRPE/<test>/`, each with `config.json`, `raw_resu
 | **F14** hybrid, constant ρ | INCONCLUSIVE | ρ = 0.1: corrupted cells 0.94–1.31× FC[0] (CI includes 1); clean 3.3–4.4× |
 | **F15** hybrid, decaying ρ (rc = 5) | INCONCLUSIVE | T = 5e4: C = 8 0.97×, C = 64 0.78× [0.50, 1.11]; clean 3.2× |
 | **F16** 30-seed confirmation (rbf + Matérn-3/2, 1440 runs) | **PARTIAL** | H1 PASS: FRPE-Med / FC[0] at 5e5, C = 64 = 0.27 [0.20, 0.38] (rbf), 0.38 [0.28, 0.52] (Matérn). H2 WEAK-NEG → variants F17/F18/F20: D15 rbf clean 2.31 > 2, rbf 2e5 C = 8 CI upper 2.84. Hybrid rc = 5: 0.19–0.80× in corrupted cells |
+| **F20** D21 full-horizon certifier (80 runs) | WEAK-NEG (no gain) | 1.03–1.14× the same hybrid; D15 alarm fired 0/40; certifier active set 8–32/32 → control D24 |
+| F17–F19 (batch 3) | RUNNING | Kaggle shards; see `FRPE_COMPLETE_HANDOFF.md` §8 |
 
 **Coverage under KNOWN-CAP is 1.0 in every F1 cell.** The theorem's confidence statement is not contradicted
 anywhere. The failure is purely **statistical efficiency at T ≤ 2048**:
