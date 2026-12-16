@@ -105,3 +105,11 @@ Notes on the grid:
   - hyb_final_active;
   - hyb_donate_t: −1 means no donation.
 - **Labels:** ORACLE uses the true corruption count. KNOWN-CAP sets FRPE's public cap to the true count. EXPLORATORY rows are not covered by any theorem.
+
+## 7. Single-run diagnostics and theory-side numerical checks
+
+| command | what it reproduces |
+|---|---|
+| `python experiments/frpe_aux/diag.py T C seed [policy]` | per-epoch traces in `results/FRPE/diagnostics/` (README there lists the 4 exact commands; byte-identical on re-run) |
+| `python experiments/frpe_aux/r1_estimator_check.py` | R1 note: averaged estimator = standard estimator; corruption term within the grouped bound (max 0.9996, 0 violations over 3000 instances); the printed Eq. (10) is violated up to 1.45× for λ > 1 |
+| `python experiments/frpe_aux/d8_numeric_check.py` | D8: the value-adaptive selection bias breaks P2 (violation fraction 1%, 7.5%, 100% for (n, C) = (100, 5), (1000, 30), (1e4, 1e3)); the repaired per-arm w bound has 0 violations on 2e5 cases (max ratio 1.000) |

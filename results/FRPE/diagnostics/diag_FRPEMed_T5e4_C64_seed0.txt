@@ -1,0 +1,17 @@
+gamma 70.4 psi 0.0049 Z 25.4 FRPE-Med[psi x1] L 2.85
+0 len 770 S 2 nmin 385 beta 6.0 Delta 13.8 thr 385 act 32->31 maxsd 0.998 regret 631
+1 len 1540 S 4 nmin 385 beta 6.0 Delta 13.8 thr 385 act 31->28 maxsd 0.723 regret 1768
+2 len 3080 S 8 nmin 385 beta 6.0 Delta 13.8 thr 385 act 28->11 maxsd 0.036 regret 3229
+3 len 1540 S 4 nmin 385 beta 6.0 Delta 13.8 thr 385 act 11->7 maxsd 0.040 regret 746
+4 len 1155 S 3 nmin 385 beta 6.0 Delta 13.8 thr 385 act 7->7 maxsd 0.021 regret 205
+5 len 1155 S 3 nmin 385 beta 6.0 Delta 13.8 thr 385 act 7->7 maxsd 0.021 regret 205
+6 len 1155 S 3 nmin 385 beta 6.0 Delta 13.8 thr 385 act 7->7 maxsd 0.021 regret 205
+7 len 1155 S 3 nmin 385 beta 6.0 Delta 13.8 thr 385 act 7->7 maxsd 0.021 regret 205
+8 len 1925 S 5 nmin 385 beta 6.0 Delta 13.8 thr 385 act 7->7 maxsd 0.016 regret 273
+9 len 1925 S 5 nmin 385 beta 6.0 Delta 13.8 thr 385 act 7->7 maxsd 0.016 regret 273
+10 len 2414 S 5 nmin 385 beta 6.0 Delta 13.8 thr 385 act 7->6 maxsd 0.014 regret 373
+11 len 4345 S 5 nmin 385 beta 6.0 Delta 9.4 thr 642 act 6->5 maxsd 0.011 regret 406
+12 len 8192 S 5 nmin 943 beta 6.0 Delta 7.5 thr 943 act 5->4 maxsd 0.007 regret 566
+13 len 16384 S 4 nmin 2217 beta 6.0 Delta 4.8 thr 2217 act 4->4 maxsd 0.005 regret 544
+final phase len 3265 regret 46 final arm gap 0.014
+total 9677.0

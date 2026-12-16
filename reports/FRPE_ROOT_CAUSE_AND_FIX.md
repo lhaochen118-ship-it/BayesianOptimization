@@ -333,7 +333,7 @@ generalise.
 
 **Diagnostic finding (important).** In the hybrids, the certifier barely eliminates anything:
 - its final active set is 4–32 of 32 arms, after at most 10 certifier epochs;
-- the D15 alarm fired in **0 of 40** F20 runs, and in 0–14% of the F17 local-shard runs (only at C = 64).
+- the D15 alarm fired in **0 of 40** F20 runs, and in 0–14% of the F17 local-shard runs (only at C = 64). On the full F17 (all 7 shards, 400 runs) the rate is 0% at C ≤ 8 and 0–30% at C = 64; the 0–14% figure was from partial data.
 
 So D15 ≈ a plain rc = 1 hybrid, and its "clean premium reduction" is simply a smaller certification share.
 

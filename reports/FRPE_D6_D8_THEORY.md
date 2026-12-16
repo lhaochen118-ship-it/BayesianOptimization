@@ -51,7 +51,7 @@ D8 κ_t depends on ε_t, so the theorem no longer applies, and the inequality it
   - In expectation it is −(1/(n−C))·E[Σ top-C ε] ≈ −C σ √(2 log(n/C)) / n for C ≪ n. This uses the Gaussian tail
     for the order statistics: the C-th largest of n is about σ√(2 log(n/C)).
   - In the non-anticipating model the bias is 0.
-- **Simulated (200 reps).** The clean SN statistic is (Σ_clean ε)²/(1 + m); the P2 bound is log(1+n) + 2 log(1/δ)
+- **Simulated (200 reps; script `experiments/frpe_aux/d8_numeric_check.py`, re-run in round 5 with identical output).** The clean SN statistic is (Σ_clean ε)²/(1 + m); the P2 bound is log(1+n) + 2 log(1/δ)
   with δ = 0.05.
 
   | n | C | clean-mean bias | prediction −C√(2log(n/C))/n | clean SN statistic (mean) | P2 bound | fraction violated |

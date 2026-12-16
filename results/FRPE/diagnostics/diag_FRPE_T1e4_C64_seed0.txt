@@ -1,0 +1,15 @@
+gamma 57.3 psi 0.0061 Z 25.0 FRPE[C,KNOWN-CAP] L 2.77
+0 len 2 S 2 nmin 1 beta 5.6 Delta 1598.1 thr None act 32->32 maxsd 0.998 regret 2
+1 len 4 S 4 nmin 1 beta 6.2 Delta 1598.1 thr None act 32->32 maxsd 0.746 regret 4
+2 len 8 S 8 nmin 1 beta 6.7 Delta 1598.1 thr None act 32->32 maxsd 0.272 regret 9
+3 len 16 S 10 nmin 1 beta 7.1 Delta 1598.1 thr None act 32->32 maxsd 0.189 regret 18
+4 len 32 S 12 nmin 1 beta 7.5 Delta 1598.1 thr None act 32->32 maxsd 0.133 regret 32
+5 len 64 S 15 nmin 1 beta 7.8 Delta 1598.1 thr None act 32->32 maxsd 0.092 regret 71
+6 len 128 S 20 nmin 1 beta 8.2 Delta 1598.1 thr None act 32->32 maxsd 0.070 regret 139
+7 len 257 S 23 nmin 2 beta 8.6 Delta 1130.0 thr None act 32->32 maxsd 0.049 regret 270
+8 len 520 S 26 nmin 4 beta 9.0 Delta 799.0 thr None act 32->32 maxsd 0.036 regret 538
+9 len 1052 S 28 nmin 7 beta 9.4 Delta 604.0 thr None act 32->32 maxsd 0.027 regret 1091
+10 len 2128 S 29 nmin 13 beta 9.8 Delta 443.2 thr None act 32->32 maxsd 0.019 regret 2240
+11 len 4267 S 29 nmin 25 beta 10.2 Delta 319.6 thr None act 32->32 maxsd 0.014 regret 4226
+final phase len 1522 regret 105 final arm gap 0.069
+total 8746.0

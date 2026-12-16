@@ -23,7 +23,7 @@ There are four caveats, given in §6:
 | `reports/FRPE_THEORY.md` (P3, P4, T1, R1, literature check) | Verbatim, read critically. |
 | Semantic Scholar "citations" API for arXiv:2202.01850 (14 citing papers listed) | Titles verbatim. Abstracts of 2605.10299, 2410.07533, 2506.01625 and 2301.12061 were read verbatim from the arXiv API. |
 | Ye, Xiong, Gu, Zhang (ICML 2023, arXiv 2212.05949); He et al. (NeurIPS 2022, arXiv 2205.06811) | **Search-engine summary only**; the papers were not opened. |
-| Numerical check (my own script, `scratchpad/chk/check.py`, not in the repo) | 3000 random instances (random kernels, λ ∈ [0.01, 10], repeats, corruptions). |
+| Numerical check (script now in the repo: `experiments/frpe_aux/r1_estimator_check.py`; re-run in audit round 5 reproduces 0 violations, max 0.9996 grouped, 1.45 printed) | 3000 random instances (random kernels, λ ∈ [0.01, 10], repeats, corruptions). |
 
 ## 2. RGP-PE's original derivation (verbatim equation numbers)
 
