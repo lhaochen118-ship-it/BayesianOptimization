@@ -18,7 +18,7 @@ class HybridFCCert:
     oracle_budget = False
 
     def __init__(self, Kmat, sigma, T, rng, fc_policy, delta=0.1, Bk=1.0, C_cap=0, gamma_T=None, rho=0.25,
-                 rho_c=None, rho_c_alarm=None, label=None):
+                 rho_c=None, rho_c_alarm=None, donate_m=None, label=None):
         """rho: constant certification share.  rho_c (optional): decaying share rho_t = min(rho, rho_c / sqrt(t)),
         i.e. about 2 rho_c sqrt(T) certification rounds in total."""
         self.rho, self.T = float(rho), int(T)
@@ -35,6 +35,13 @@ class HybridFCCert:
             budget = min(self.rho * T, 2.0 * self.rho_c_alarm * T ** 0.5)
             self.cert = FRPEMedian(Kmat, sigma, max(2, int(budget)), rng, delta, Bk=Bk, C_cap=C_cap,
                                    gamma_T=gamma_T)
+        # D18 donation: once the certified active set has <= donate_m arms, every round goes to the certifier.
+        # The trigger reads certifier state only (its active set), so the certifier's guarantee is unaffected.
+        # The certifier is then built with the full horizon T as budget so that it cannot run out of schedule.
+        self.donate_m = None if donate_m is None else int(donate_m)
+        if self.donate_m is not None:
+            self.cert = FRPEMedian(Kmat, sigma, int(T), rng, delta, Bk=Bk, C_cap=C_cap, gamma_T=gamma_T)
+        self.donate_t = None
         self.alarm, self.alarm_t, self._n_ep = False, None, 0
         self.fc = fc_policy
         self.t, self.n_cert = 0, 0
@@ -50,6 +57,10 @@ class HybridFCCert:
         self.t += 1
         rc = self.rho_c_alarm if (self.alarm and self.rho_c_alarm is not None) else self.rho_c
         share = self.rho if rc is None else min(self.rho, rc / self.t ** 0.5)
+        if self.donate_m is not None and self.cert.active.size <= self.donate_m:
+            share = 1.0
+            if self.donate_t is None:
+                self.donate_t = self.t
         self._quota += share
         self._cert_turn = self.cert.queue is not None and self.n_cert < self._quota
         if self._cert_turn:

@@ -98,11 +98,13 @@ def make_policy(name, Km, T, C, seed, g):
     if name == "FRPE[C,practical]":
         return FRPERCGP(Km, SIGMA, T, rng, DELTA, Bk=BK, C_cap=C, gamma_T=g, width="practical", label=name)
     if name.startswith("HYB"):        # D11 hybrid (EXPLORATORY): FC[0] restricted to an FRPE-Med certified set
-        rho = float(name.split("rho=")[1].split(",")[0].rstrip("]"))
-        rc = float(name.split("rc=")[1].split(",")[0].rstrip("]")) if "rc=" in name else None
-        ra = float(name.split("ra=")[1].rstrip("]")) if "ra=" in name else None
+        kv = dict(t.split("=") for t in name[name.index("[") + 1:-1].split(",")[1:])
+        rho = float(kv["rho"])
+        rc = float(kv["rc"]) if "rc" in kv else None
+        ra = float(kv["ra"]) if "ra" in kv else None
+        dn = int(kv["dn"]) if "dn" in kv else None
         fc = FCRCGPUCB(Km, SIGMA, T, rng, DELTA, fc_theory(Km.shape[0], T, L, c), 0, "zero")
-        return HybridFCCert(Km, SIGMA, T, rng, fc, DELTA, Bk=BK, C_cap=C, gamma_T=g, rho=rho, rho_c=rc, rho_c_alarm=ra, label=name)
+        return HybridFCCert(Km, SIGMA, T, rng, fc, DELTA, Bk=BK, C_cap=C, gamma_T=g, rho=rho, rho_c=rc, rho_c_alarm=ra, donate_m=dn, label=name)
     if name.startswith("FRPE-Med"):   # D10 fix (reports/FRPE_ROOT_CAUSE_AND_FIX.md); psi multiplier in name
         pm = float(name.split("psi x")[1].rstrip("]")) if "psi x" in name else 1.0
         return FRPEMedian(Km, SIGMA, T, rng, DELTA, Bk=BK, C_cap=C, gamma_T=g, psi_mult=pm, label=name)
@@ -156,6 +158,10 @@ def run_cell(args):
            "seed": seed, "regret": reg, "regret_over_T": reg / T, "last_quarter_regret": float((f.max() - fx[-T // 4:]).sum()),
            "corruptions_used": int((env.logger.column("c") != 0).sum()), "wall_s": time.perf_counter() - t0,
            "failures": int(getattr(pol, "failures", 0)) + fail}
+    if isinstance(pol, HybridFCCert):    # D17 diagnostics
+        row.update({"hyb_alarm_t": pol.alarm_t if pol.alarm_t is not None else -1, "hyb_n_cert": pol.n_cert,
+                    "hyb_cert_epochs": len(pol.cert.epochs), "hyb_final_active": int(pol.cert.active.size),
+                    "hyb_donate_t": pol.donate_t if pol.donate_t is not None else -1})
     if isinstance(pol, FRPERCGP):
         cov, ret = True, True
         istar = int(np.argmax(f))
@@ -233,6 +239,19 @@ def grid(tid):
         cells = [(50000, 0), (50000, 8), (50000, 64), (200000, 8), (200000, 64), (500000, 64)]
         return [(p, 32, 1, kind, T, C, 0.5, "plateau_target", s) for kind in ("rbf", "matern32") for (T, C) in cells
                 for p in pol for s in range(30)]
+    if tid == "F17":   # D17 (rc/ra sweep + diagnostics) and D18 (donation); rbf, seeds 0-9 pair with F16 rows
+        pol = ["HYB[FC0+Med,rho=0.25,rc=1,ra=10]", "HYB[FC0+Med,rho=0.25,rc=2,ra=5]", "HYB[FC0+Med,rho=0.25,rc=2,ra=10]",
+               "HYB[FC0+Med,rho=0.25,rc=3,ra=5]", "HYB[FC0+Med,rho=0.25,rc=3,ra=10]", "HYB[FC0+Med,rho=0.25,rc=5,dn=4]",
+               "HYB[FC0+Med,rho=0.25,rc=1,ra=5,dn=4]", "HYB[FC0+Med,rho=0.25,rc=1,ra=5]"]
+        cells = [(50000, 0), (50000, 8), (50000, 64), (200000, 8), (500000, 64)]
+        return [(p, 32, 1, "rbf", T, C, 0.5, "plateau_target", s) for (T, C) in cells for p in pol for s in range(10)]
+    if tid == "F18":   # D19: 30 extra seeds (30-59) on the heavy-tailed F16 cell rbf T = 2e5, C = 8
+        pol = ["FC[0]", "FRPE-Med[psi x1]", "HYB[FC0+Med,rho=0.25,rc=5]", "HYB[FC0+Med,rho=0.25,rc=1,ra=5]"]
+        return [(p, 32, 1, "rbf", 200000, 8, 0.5, "plateau_target", s) for p in pol for s in range(30, 60)]
+    if tid == "F19":   # D20 exploratory d = 2 screen (K = 64 random arms in [0,1]^2)
+        pol = ["FC[0]", "FRPE-Med[psi x1]", "HYB[FC0+Med,rho=0.25,rc=5]"]
+        return [(p, 64, 2, "rbf", T, C, 0.5, "plateau_target", s) for T in (50000, 200000) for C in (8, 64)
+                for p in pol for s in range(10)]
     raise KeyError(tid)
 
 
@@ -263,7 +282,7 @@ def analyse(tid, d):
     agg = {"runs": len(d), "failures": int(d.failures.sum())}
     status, notes = "INCONCLUSIVE", []
     pols = set(d.policy)
-    main = "FRPE-Med[psi x1]" if tid in ("F11", "F13", "F16") else "FRPE[C,KNOWN-CAP]"
+    main = "FRPE-Med[psi x1]" if tid in ("F11", "F13", "F16", "F18", "F19") else "FRPE[C,KNOWN-CAP]"
     if main in pols and "FC[0]" in pols:
         r0 = paired_table(d[d.C > 0], cellkeys, main, "FC[0]")
         body += [f"### Paired ratio {main} / FC[0] (corrupted cells; < 1 favours FRPE)", "",
@@ -307,6 +326,9 @@ HYP = {
     "F14": "D11 hybrid (FC[0] restricted to an FRPE-Med certified active set, certifier on a fraction rho of rounds): regret within 1.5x of FC[0] on the F10/F11 cells (compare with results/FRPE/F10-F11 rows, same seeds), while F12 shows lock-out escape.",
     "F15": "D11 hybrid with decaying certification share (rho_t = min(0.25, 5/sqrt(t))): clean overhead vs FC[0] smaller than the constant-rho hybrid (F14) while corrupted cells stay within 1.5x of FC[0].",
     "F16": "Confirmation (frozen before the run): H1 FRPE-Med / FC[0] paired 95% CI < 1 at T = 5e5, C = 64 on BOTH kernel families (rbf, matern32); H2 D15 triggered hybrid: corrupted-cell ratio vs FC[0] with CI upper <= 1.5 at T >= 5e4 and clean ratio <= 2 at T = 5e4.",
+    "F17": "D17/D18 (frozen before the run): some (rc, ra) or donation variant reaches clean ratio <= 2 vs FC[0] at T = 5e4 AND corrupted-cell CI upper <= 1.0 in every corrupted cell (FC[0] rows: F16 seeds 0-9). Diagnostic: D15 alarm fires late or never in a large share of corrupted seeds.",
+    "F18": "D19 (frozen before the run): with 60 seeds total (F16 seeds 0-29 + 30-59), D15 / FC[0] at rbf T = 2e5, C = 8 has CI upper <= 1.5; also report the median ratio and P(policy < FC[0]).",
+    "F19": "D20 exploratory (frozen before the run): at d = 2, K = 64, FRPE-Med and the rc = 5 hybrid keep the d = 1 ordering: hybrid rc = 5 / FC[0] < 1 in corrupted cells at T = 2e5, and FRPE-Med coverage = 1.0.",
     "F10": "Long-horizon mechanism diagnostic (T = 1e4, 5e4; K = 32): once n_min grows, FRPE[C,KNOWN-CAP] beats FC[0] under in-plateau corruption (C = 8, 64) and its clean regret approaches the best clean baseline.",
 }
 
