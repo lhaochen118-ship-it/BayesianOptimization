@@ -205,8 +205,9 @@ def grid(tid):
         return [(p, 32, 1, "rbf", T, C, 0.5, "plateau_target", s) for T in (10000, 50000) for C in (0, 8, 64)
                 for p in pol for s in range(10)]
     if tid == "F11":   # D10/D3 root-cause fix screen: median aggregation, psi multipliers (EXPLORATORY)
-        pol = ["FC[0]", "GP-UCB", "FRPE[C,KNOWN-CAP]", "FRPE-Med[psi x1]", "FRPE-Med[psi x8]", "FRPE-Med[psi x32]"]
-        return [(p, 32, 1, "rbf", T, C, 0.5, "plateau_target", s) for T in (2000, 10000) for C in (0, 8, 64)
+        # same cells/seeds as F10 (FRPE[C,KNOWN-CAP], RGP-PE rows are in results/FRPE/F10)
+        pol = ["FC[0]", "GP-UCB", "FRPE-Med[psi x1]", "FRPE-Med[psi x8]"]
+        return [(p, 32, 1, "rbf", T, C, 0.5, "plateau_target", s) for T in (10000, 50000) for C in (0, 8, 64)
                 for p in pol for s in range(10)]
     raise KeyError(tid)
 
@@ -238,10 +239,10 @@ def analyse(tid, d):
     agg = {"runs": len(d), "failures": int(d.failures.sum())}
     status, notes = "INCONCLUSIVE", []
     pols = set(d.policy)
-    main = "FRPE[C,KNOWN-CAP]"
+    main = "FRPE-Med[psi x1]" if tid == "F11" else "FRPE[C,KNOWN-CAP]"
     if main in pols and "FC[0]" in pols:
         r0 = paired_table(d[d.C > 0], cellkeys, main, "FC[0]")
-        body += ["### Paired ratio FRPE[C,KNOWN-CAP] / FC[0] (corrupted cells; < 1 favours FRPE)", "",
+        body += [f"### Paired ratio {main} / FC[0] (corrupted cells; < 1 favours FRPE)", "",
                  r0.round(3).to_markdown(index=False), ""]
         agg["frpe_vs_fc0_corrupted"] = r0.to_dict("records")
         wins = int((r0.hi < 1).sum()) if len(r0) else 0
@@ -253,7 +254,7 @@ def analyse(tid, d):
         best = dc[dc.policy.isin(clean_bases)].groupby(cellkeys + ["policy"]).regret.mean().unstack("policy").min(1)
         fr = dc[dc.policy == main].groupby(cellkeys).regret.mean()
         cr = (fr / best).rename("FRPE_clean_over_best_clean")
-        body += ["### Clean regret: FRPE[C,KNOWN-CAP] (= cap 0 when C = 0) / best clean baseline", "",
+        body += [f"### Clean regret: {main} (= cap 0 when C = 0) / best clean baseline", "",
                  cr.round(3).to_frame().to_markdown(), ""]
         agg["clean_ratio_max"] = float(cr.max())
         agg["clean_ratio_min"] = float(cr.min())

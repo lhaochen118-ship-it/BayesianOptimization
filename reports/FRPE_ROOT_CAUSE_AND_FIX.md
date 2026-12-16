@@ -1,0 +1,133 @@
+# FRPE-RCGP: why it loses to FC[0], and what can be fixed
+
+Date: 2026-12-16. This answers the owner's question: "reason down to the essence of the problem and see whether it
+can be fixed".
+
+Status of the content:
+- All proofs are SELF_AUDITED_ONLY.
+- All empirical numbers come from the files named in each section.
+- Diagnostics used K = 32 rbf, r = 0.5 plateau-target, σ = 0.25, ‖f‖_k = 1.5, via
+  `/tmp/claude-0/s/204110040688/scratchpad/diag.py`. That script is not in the repo. Its single-seed per-epoch
+  tables are quoted below.
+
+## 1. Diagnosis: three separable causes
+
+### Cause A: the corruption constant is measured in units of the plateau L, not the noise σ
+
+- With the P-IMQ weighted mean, an in-plateau corruption of size ≈ L is treated as clean by the weights.
+- Its influence on the aggregated pseudo-observation is up to (L+B)/n, normalised Z_rep ≈ √2(L+B)/σ ≈ 25.
+- With L ≈ 2.8 and σ = 0.25, L/σ ≈ 11.
+- The width term is Δ_h = Z·C_cap/√n_min. At C = 64:
+  - Δ = 25·64/√1 = 1598 in epoch 0;
+  - Δ ≈ 320 in epoch 11, at T = 10⁴.
+- Consequence: no arm is ever eliminated (active set stays 32/32), and FRPE plays near-uniformly.
+  - Regret 8746 at T = 10⁴, C = 64, single seed.
+  - F10 mean over 10 seeds: 6751.
+
+### Cause B: the repeat floor ψ = ln η/(2γ_T) is tiny, so early epochs are uncertifiable
+
+- γ_T ≈ 57–70 for K = 32 rbf, so ψ ≈ 0.005, and n_min = ⌈ψ·l_h⌉ stays ≈ 1–25 until l_h ≈ 4000.
+- **Information-theoretic fact.** With unbounded-magnitude count corruption, an arm with n ≤ 2C samples can be
+  fully hijacked: C replaced values can move any location estimate anywhere.
+  - The median can be moved to any order statistic.
+  - P-IMQ is spared only because the corruption is in-plateau; its bound grows with L instead.
+- So every epoch with n_min ≤ 2C_cap certifies nothing about the hit arm, and its pulls are pure loss.
+
+### Cause C: phased elimination is structurally inefficient in the clean regime
+
+- Even at C = 0 (width ≈ 7, no Δ), FRPE's clean regret is 631 vs ≈ 90 for GP-UCB and FC[0] (seed 0, T = 10⁴).
+- The per-epoch table shows where it goes:
+  - after epoch 7, 4–6 near-optimal arms (gaps 0.02–0.07) stay active;
+  - they are played uniformly for l_h pulls each epoch;
+  - epoch-local data are discarded each epoch.
+- RGP-PE has the same structure and is even worse: 2865 clean at T = 10⁴ (F10).
+- This is the price of the fixed, reward-independent design that the clean-noise concentration (P2) needs.
+- It is **not specific to FRPE**: it holds for the phased-elimination class at these horizons.
+
+### Why FC[0] "wins" anyway, and why that is not robustness
+
+- FC[0] (RCGP-UCB with T_c := 0) adapts every round, so it is efficient whenever the attack does not target its
+  weakness.
+- The F-test adversary (plateau-target) only pushes top-decile queries to −r·L. FC[0] degrades from 179 clean to
+  5371 at C = 64, T = 5·10⁴ (F10). That is serious, but it is not a lock-out.
+- **F12 (new, PASS)** runs the Theorem-B lock-out attack from `reports/RCGP_TC0_ROBUSTNESS_THEORY.md`: K = 2,
+  f = (1, 0.5), and the first n pulls of the optimal arm are replaced by y = −L, inside the plateau. Results:
+
+| regret / T | n = 3, T = 1e3 | 1e4 | 5e4 | n = 8, T = 1e3 | 1e4 | 5e4 |
+|---|---|---|---|---|---|---|
+| FC[0] | 0.4995 | 0.5 | 0.5 | 0.4995 | 0.5 | 0.5 |
+| GP-UCB | 0.4995 | 0.5 | 0.5 | 0.4995 | 0.5 | 0.5 |
+| FRPE[C,KNOWN-CAP] | 0.124 | 0.0175 | **0.0048** | 0.124 | 0.0456 | **0.0091** |
+| FRPE-Med[C,KNOWN-CAP] | 0.164 | 0.0199 | **0.0050** | 0.238 | 0.0409 | **0.0082** |
+
+- FC[0] and GP-UCB are locked out: their regret is linear, 0.5·T.
+- Both certified FRPE variants escape: their regret/T falls roughly as 1/T.
+- **So the real trade-off is "efficient on average but breakable" (FC[0]) versus "certified but expensive"
+  (FRPE).** The F1/F2 screens measured only the first half of that trade-off.
+- F12 sits at n = 3 and 8 and 10 seeds. Its pass rule was frozen before the run.
+
+## 2. Fixes, and what each achieved
+
+### Fix 1 (Cause A): median aggregation with an exact order-statistics width (`frpe/median_variant.py`, FRPE-Med)
+
+- Replacing c of n values moves the median by at most c ranks.
+- Uniform spacings give U_(m+c) − U_(m) ~ Beta(c, n−c+1), exactly.
+- The derivative of Φ⁻¹ increases with |u − ½|. Hence on the event |U_(m) − ½| ≤ τ:
+  |med_c − ε_(m)| ≤ σ(Φ⁻¹(½+τ+sp_c) − Φ⁻¹(½+τ)).
+- Normalised, the corruption term is ≈ 2c/√n when n ≫ c, against 25c/√n for P-IMQ.
+- The bound holds **for any corruption values and any adversary timing, including value-adaptive**. The
+  argument is deterministic given the uncorrupted noise tape.
+- That also removes the D8 problem, at the median level.
+- Noise part:
+  - Beta(m, m) is 1/(4(2m+1))-sub-Gaussian [Marchal & Arbel 2017].
+  - A clipped, odd transform with |g(v)| ≤ ℓ|v| keeps sub-Gaussianity, by the cosh comparison.
+  - The design within an epoch is fixed, so the union bound runs over K arms × H epochs. No log-det term is needed.
+- GP layer: Λ = diag(s_a²). The same operator-norm step as P3 applies.
+- The worst allocation of C_cap over arms is found by an exact knapsack DP.
+- The GP interval is intersected with the per-arm interval.
+
+### Fix 2 (Cause B): a repeat floor tied to the cap
+
+- Set n ≥ n_floor(C_cap): the smallest odd n with ½ + τ_n + sp_{C_cap,n} ≤ 0.9. It uses public constants only.
+- Every design point is then certifiable in **every** epoch.
+- Extra cost: ≤ |S_h|·n_floor per epoch, with n_floor ≈ 2C + O(√(C log)). The total is O(C·γ·log T), the same
+  order as T1's corruption term, so the theorem's rate is unchanged.
+- Measured effect (single seed, T = 5·10⁴):
+  - C = 8: total regret 3625 for FRPE-Med, against 15680 for FRPE and 1911 for FC[0] (both 10-seed F10 means).
+  - C = 64: 9677, against 27333 for FRPE and 5371 for FC[0].
+- **About 3–4× better than FRPE, still about 1.8× worse than FC[0].**
+- The 10-seed screen is F11, below.
+
+### Fix 3 (Cause C): not fixed; it is structural
+
+- After certification, FRPE-Med at C = 8 still spends ≈ 1900 regret over epochs 3–13 on 4–7 near-optimal arms.
+- That alone is roughly FC[0]'s whole regret.
+- Options, none implemented:
+  - (a) **Per-arm cumulative medians across epochs.** Valid via the "noise tape" argument: each arm's samples are
+    a prefix of its own i.i.d. tape, with a union over n ≤ T. These could be intersected with the epoch-local GP
+    interval. Gain is likely moderate, because the uniform play over near-optimal arms remains.
+  - (b) **Gap-proportional sampling inside the epoch, BARBAR-style** (Gupta et al. 2019). It needs a new
+    analysis: the design then depends on the previous epoch's estimates, which is fine because those are fixed
+    within the epoch.
+  - (c) **A hybrid "FC[0] with a certified safety net"**: run FC[0]; every 2^k rounds, run a certification epoch;
+    restrict FC[0] to the certified active set. Expected to get most of FC[0]'s average-case efficiency and
+    FRPE's lock-out immunity. **This is the most promising practical direction (D11).**
+
+## 3. Bottom line
+
+1. **The essence.**
+   - The theory-constant FRPE fails for two fixable reasons:
+     - (A) a robustness constant expressed in plateau units;
+     - (B) uncertifiable early epochs.
+   - It also has one structural reason: (C), phased elimination wastes pulls on near-optimal arms.
+   - None of these is a bug or a false theorem: coverage held in 100% of KNOWN-CAP cells in F1–F10.
+2. **What can be fixed.**
+   - (A) and (B) are fixed by FRPE-Med plus the cap-tied repeat floor: about 3–4× lower regret, and valid for
+     value-adaptive adversaries too.
+   - (C) is not fixed. It needs a hybrid or BARBAR-style design (D11, D12 in `FRPE_NEXT_DIRECTIONS.md`).
+3. **What FRPE buys.**
+   - Immunity to the lock-out attack that provably breaks FC[0] and GP-UCB (F12: 0.5·T vs ≈ 0.005·T).
+   - The fair headline is not "FRPE beats FC[0]" but "FC[0] is not robust; certified robustness costs about
+     2–8× average-case regret at T ≤ 5·10⁴ against non-worst-case adversaries".
+
+<!-- F11_SECTION -->
