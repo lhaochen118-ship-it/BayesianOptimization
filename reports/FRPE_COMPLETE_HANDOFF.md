@@ -211,6 +211,11 @@ Coverage was 1.0 in every cell.
 8. The hybrid name parser broke with more than 2 options. Replaced by a key=value parser; F16 rows reproduce
    exactly.
 9. The F16 `status.json` said 20 seeds; corrected to 30.
+10. A single-seed audit check (D21: 2164 → 1553) was reported before the 10-seed grid; F20 refuted it.
+11. Report-vs-data verification by script (2026-12-16) found and fixed 8 more errors: wrong FRPE-Med-vs-FRPE
+    ratio, incomplete F10 ratio, three wrong PASS counts, seed counts hard-coded to 20, F20 diagnostic range, and
+    the practical coverage figure. Full list: `FRPE_CODE_AUDIT.md`, last section. Re-check with
+    `python experiments/frpe_aux/verify.py`.
 
 ## 7. Experiments and infrastructure (how to reproduce)
 
