@@ -166,4 +166,46 @@ Mean cumulative regret, K = 32 rbf, r = 0.5 plateau-target:
   - charging only the true C_h, instead of C_cap, is impossible as well.
 - So FRPE's need for a known cap is not a weakness of this algorithm. It is a property of the model.
 
-<!-- F13_SECTION -->
+## 6. F13: crossover test (90 runs, 10 seeds; prediction frozen before the run from the F10/F11 trend)
+
+| policy | T=2e5 C=8 | T=2e5 C=64 | T=5e5 C=64 |
+|---|---|---|---|
+| FC[0] | 3648 | 20930 | 52566 |
+| GP-UCB | 6725 | 20611 | 51242 |
+| **FRPE-Med[KNOWN-CAP]** | 6264 | **15221** | **16510** |
+
+Paired ratio FRPE-Med / FC[0], with 95% CI:
+
+| T | C | ratio | 95% CI | outcome |
+|---|---|---|---|---|
+| 2e5 | 64 | 0.73 | [0.52, 1.04] | borderline: CI just touches 1 |
+| 5e5 | 64 | **0.31** | **[0.23, 0.46]** | **FRPE-Med 3.2× better** |
+| 2e5 | 8 | 1.72 | [0.86, 4.99] | no crossover yet |
+
+- Coverage was 1.0 in every cell.
+- FRPE-Med's regret is nearly flat from 2e5 to 5e5 (15221 → 16510): it has finished certifying and eliminating.
+  FC[0] and GP-UCB keep growing linearly (≈ 0.105 per round).
+- **Status: PARTIAL.** The predicted crossover is confirmed at T = 5·10⁵ and borderline at 2·10⁵.
+- It is the first cell in this whole programme where a certified method beats FC[0] on the standard F-test
+  adversary.
+
+## 7. Updated bottom line (2026-12-16)
+
+**(A) and (B) are fixed** by FRPE-Med plus the cap-tied repeat floor:
+- 2.4–3.2× lower regret than FRPE;
+- valid for value-adaptive adversaries;
+- coverage 1.0 everywhere.
+
+**Against FC[0]:**
+- FRPE-Med loses at T ≤ 5·10⁴: 2–4.5×, because of the certification price and cause C.
+- It ties around T ≈ 2·10⁵ at C = 64.
+- It **wins 3.2× at T = 5·10⁵**.
+
+**Against the lock-out attack:**
+- FRPE-Med wins at every T (F12).
+- FC[0] and GP-UCB have linear regret there.
+
+**What is still open:**
+- Cause C, the uniform play inside phased elimination, is still unfixed.
+- The D11 hybrid is being screened in F14, with F12 re-run to include the hybrid.
+
