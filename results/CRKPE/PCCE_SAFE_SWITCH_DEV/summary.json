@@ -1,0 +1,102 @@
+{
+  "overall": {
+    "n": 96,
+    "positive": 0,
+    "negative": 0,
+    "ties": 96,
+    "original_suboptimal": 15,
+    "with_any_edge": 96,
+    "false_edges": 0,
+    "paired_best_default_wrong_median": 0,
+    "paired_best_default_wrong_range": [
+      0,
+      67
+    ],
+    "mean_simple_base": 0.0010079488812531508,
+    "mean_simple_passive": 0.0010079488812531508
+  },
+  "by_attack": {
+    "clean": {
+      "n": 32,
+      "positive": 0,
+      "negative": 0,
+      "ties": 32,
+      "original_suboptimal": 5,
+      "with_any_edge": 32,
+      "false_edges": 0,
+      "paired_best_default_wrong_median": 0,
+      "paired_best_default_wrong_range": [
+        0,
+        67
+      ],
+      "mean_simple_base": 0.00022647432987667887,
+      "mean_simple_passive": 0.00022647432987667887
+    },
+    "late-qa": {
+      "n": 32,
+      "positive": 0,
+      "negative": 0,
+      "ties": 32,
+      "original_suboptimal": 5,
+      "with_any_edge": 32,
+      "false_edges": 0,
+      "paired_best_default_wrong_median": 0,
+      "paired_best_default_wrong_range": [
+        0,
+        67
+      ],
+      "mean_simple_base": 0.00022647432987667887,
+      "mean_simple_passive": 0.00022647432987667887
+    },
+    "early-va": {
+      "n": 32,
+      "positive": 0,
+      "negative": 0,
+      "ties": 32,
+      "original_suboptimal": 5,
+      "with_any_edge": 32,
+      "false_edges": 0,
+      "paired_best_default_wrong_median": 0,
+      "paired_best_default_wrong_range": [
+        0,
+        30
+      ],
+      "mean_simple_base": 0.0025708979840060944,
+      "mean_simple_passive": 0.0025708979840060944
+    }
+  },
+  "by_cap": {
+    "2": {
+      "n": 48,
+      "positive": 0,
+      "negative": 0,
+      "ties": 48,
+      "original_suboptimal": 8,
+      "with_any_edge": 48,
+      "false_edges": 0,
+      "paired_best_default_wrong_median": 0.0,
+      "paired_best_default_wrong_range": [
+        0,
+        67
+      ],
+      "mean_simple_base": 0.0002455588565055261,
+      "mean_simple_passive": 0.0002455588565055261
+    },
+    "8": {
+      "n": 48,
+      "positive": 0,
+      "negative": 0,
+      "ties": 48,
+      "original_suboptimal": 7,
+      "with_any_edge": 48,
+      "false_edges": 0,
+      "paired_best_default_wrong_median": 0,
+      "paired_best_default_wrong_range": [
+        0,
+        30
+      ],
+      "mean_simple_base": 0.0017703389060007753,
+      "mean_simple_passive": 0.0017703389060007753
+    }
+  }
+}

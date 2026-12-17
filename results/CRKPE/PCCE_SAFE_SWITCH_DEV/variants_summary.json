@@ -1,0 +1,30 @@
+{
+  "n": 64,
+  "original_suboptimal": 4,
+  "focus_contains_default": 64,
+  "false_edges_all": 0,
+  "false_edges_focus": 0,
+  "direct_gains": [
+    0,
+    64,
+    0
+  ],
+  "chain_gains": [
+    0,
+    64,
+    0
+  ],
+  "focus_gains": [
+    0,
+    64,
+    0
+  ],
+  "positive_control_pair_N_wrong": [
+    390,
+    389,
+    683,
+    614
+  ],
+  "mean_simple_base": 0.0004754854179943452,
+  "median_focused_count": 350.5
+}
