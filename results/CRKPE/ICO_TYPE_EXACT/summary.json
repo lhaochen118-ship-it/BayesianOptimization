@@ -1,0 +1,194 @@
+{
+  "per_probe": {
+    "comparisons": 200,
+    "positive": 140,
+    "negative": 37,
+    "unchanged": 23,
+    "average_delta": 0.1558725833932469,
+    "max_false_certification": 0.04995727134347993,
+    "best_set": [
+      {
+        "world": 0,
+        "method": "joint",
+        "guaranteed_certification": 0.9673962456740252,
+        "possible_error": 0.005468527367017013,
+        "cap": 5,
+        "n0": 24,
+        "n1": 24,
+        "delta": 0.05,
+        "p00": 0.15,
+        "p01": 0.25,
+        "p10": 0.65,
+        "p11": 0.75
+      },
+      {
+        "world": 0,
+        "method": "per_probe",
+        "guaranteed_certification": 0.23180569686912847,
+        "possible_error": 0.0030387439290892196,
+        "cap": 5,
+        "n0": 24,
+        "n1": 24,
+        "delta": 0.05,
+        "p00": 0.15,
+        "p01": 0.25,
+        "p10": 0.65,
+        "p11": 0.75
+      },
+      {
+        "world": 0,
+        "method": "likelihood_ratio",
+        "guaranteed_certification": 0.9540366221759566,
+        "possible_error": 0.0035190194174129085,
+        "cap": 5,
+        "n0": 24,
+        "n1": 24,
+        "delta": 0.05,
+        "p00": 0.15,
+        "p01": 0.25,
+        "p10": 0.65,
+        "p11": 0.75
+      }
+    ],
+    "worst_set": [
+      {
+        "world": 0,
+        "method": "joint",
+        "guaranteed_certification": 0.9539692033802506,
+        "possible_error": 1.0862404051910347e-05,
+        "cap": 0,
+        "n0": 16,
+        "n1": 16,
+        "delta": 0.05,
+        "p00": 0.18,
+        "p01": 0.8,
+        "p10": 0.74,
+        "p11": 0.3
+      },
+      {
+        "world": 0,
+        "method": "per_probe",
+        "guaranteed_certification": 0.9949661437780992,
+        "possible_error": 9.498479036783666e-05,
+        "cap": 0,
+        "n0": 16,
+        "n1": 16,
+        "delta": 0.05,
+        "p00": 0.18,
+        "p01": 0.8,
+        "p10": 0.74,
+        "p11": 0.3
+      },
+      {
+        "world": 0,
+        "method": "likelihood_ratio",
+        "guaranteed_certification": 0.9597733500169117,
+        "possible_error": 3.855168373284681e-07,
+        "cap": 0,
+        "n0": 16,
+        "n1": 16,
+        "delta": 0.05,
+        "p00": 0.18,
+        "p01": 0.8,
+        "p10": 0.74,
+        "p11": 0.3
+      }
+    ]
+  },
+  "likelihood_ratio": {
+    "comparisons": 200,
+    "positive": 36,
+    "negative": 154,
+    "unchanged": 10,
+    "average_delta": -0.10366772126151033,
+    "max_false_certification": 0.04995727134347993,
+    "best_set": [
+      {
+        "world": 1,
+        "method": "joint",
+        "guaranteed_certification": 0.9811053530346088,
+        "possible_error": 0.003431438714426475,
+        "cap": 1,
+        "n0": 12,
+        "n1": 12,
+        "delta": 0.05,
+        "p00": 0.18,
+        "p01": 0.8,
+        "p10": 0.74,
+        "p11": 0.3
+      },
+      {
+        "world": 1,
+        "method": "per_probe",
+        "guaranteed_certification": 0.9260228402016384,
+        "possible_error": 0.0019019715390959945,
+        "cap": 1,
+        "n0": 12,
+        "n1": 12,
+        "delta": 0.05,
+        "p00": 0.18,
+        "p01": 0.8,
+        "p10": 0.74,
+        "p11": 0.3
+      },
+      {
+        "world": 1,
+        "method": "likelihood_ratio",
+        "guaranteed_certification": 0.9523528322405966,
+        "possible_error": 0.0015439855569467252,
+        "cap": 1,
+        "n0": 12,
+        "n1": 12,
+        "delta": 0.05,
+        "p00": 0.18,
+        "p01": 0.8,
+        "p10": 0.74,
+        "p11": 0.3
+      }
+    ],
+    "worst_set": [
+      {
+        "world": 0,
+        "method": "joint",
+        "guaranteed_certification": 0.5096743414298982,
+        "possible_error": 0.017869420389746524,
+        "cap": 3,
+        "n0": 12,
+        "n1": 12,
+        "delta": 0.05,
+        "p00": 0.18,
+        "p01": 0.8,
+        "p10": 0.74,
+        "p11": 0.3
+      },
+      {
+        "world": 0,
+        "method": "per_probe",
+        "guaranteed_certification": 0.006351057906806694,
+        "possible_error": 0.011568410645133722,
+        "cap": 3,
+        "n0": 12,
+        "n1": 12,
+        "delta": 0.05,
+        "p00": 0.18,
+        "p01": 0.8,
+        "p10": 0.74,
+        "p11": 0.3
+      },
+      {
+        "world": 0,
+        "method": "likelihood_ratio",
+        "guaranteed_certification": 0.928423538902455,
+        "possible_error": 0.03852556123756738,
+        "cap": 3,
+        "n0": 12,
+        "n1": 12,
+        "delta": 0.05,
+        "p00": 0.18,
+        "p01": 0.8,
+        "p10": 0.74,
+        "p11": 0.3
+      }
+    ]
+  }
+}

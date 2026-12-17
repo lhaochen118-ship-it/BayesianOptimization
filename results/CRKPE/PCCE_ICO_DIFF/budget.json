@@ -1,0 +1,326 @@
+[
+  {
+    "delta": 0.075,
+    "cap": 0,
+    "threshold": 0.0,
+    "threshold_value": 0.0,
+    "minimum_pairs_for_80_pct": 224,
+    "worst_power_at_512": 0.9821501002975319,
+    "worst_power_at_1536": 0.9999996630078458
+  },
+  {
+    "delta": 0.075,
+    "cap": 0,
+    "threshold": 0.2,
+    "threshold_value": 0.2,
+    "minimum_pairs_for_80_pct": 224,
+    "worst_power_at_512": 0.9830047281236229,
+    "worst_power_at_1536": 0.9999996313367198
+  },
+  {
+    "delta": 0.075,
+    "cap": 0,
+    "threshold": "target-midpoint",
+    "threshold_value": 0.10606601717798211,
+    "minimum_pairs_for_80_pct": 219,
+    "worst_power_at_512": 0.9836908366241551,
+    "worst_power_at_1536": 0.9999996757175759
+  },
+  {
+    "delta": 0.075,
+    "cap": 32,
+    "threshold": 0.0,
+    "threshold_value": 0.0,
+    "minimum_pairs_for_80_pct": 1297,
+    "worst_power_at_512": 0.00012138531608215821,
+    "worst_power_at_1536": 0.9536214237981068
+  },
+  {
+    "delta": 0.075,
+    "cap": 32,
+    "threshold": 0.2,
+    "threshold_value": 0.2,
+    "minimum_pairs_for_80_pct": 1291,
+    "worst_power_at_512": 0.0001955641542477533,
+    "worst_power_at_1536": 0.9535945003283656
+  },
+  {
+    "delta": 0.075,
+    "cap": 32,
+    "threshold": "target-midpoint",
+    "threshold_value": 0.10606601717798211,
+    "minimum_pairs_for_80_pct": 1291,
+    "worst_power_at_512": 0.00018640795491494343,
+    "worst_power_at_1536": 0.9561784302199139
+  },
+  {
+    "delta": 0.075,
+    "cap": 64,
+    "threshold": 0.0,
+    "threshold_value": 0.0,
+    "minimum_pairs_for_80_pct": 2221,
+    "worst_power_at_512": 7.727949912983609e-23,
+    "worst_power_at_1536": 0.05132515446330066
+  },
+  {
+    "delta": 0.075,
+    "cap": 64,
+    "threshold": 0.2,
+    "threshold_value": 0.2,
+    "minimum_pairs_for_80_pct": 2218,
+    "worst_power_at_512": 4.769892968808033e-21,
+    "worst_power_at_1536": 0.05640846267511826
+  },
+  {
+    "delta": 0.075,
+    "cap": 64,
+    "threshold": "target-midpoint",
+    "threshold_value": 0.10606601717798211,
+    "minimum_pairs_for_80_pct": 2208,
+    "worst_power_at_512": 1.4360819396549694e-21,
+    "worst_power_at_1536": 0.05824050617226547
+  },
+  {
+    "delta": 0.12,
+    "cap": 0,
+    "threshold": 0.0,
+    "threshold_value": 0.0,
+    "minimum_pairs_for_80_pct": 89,
+    "worst_power_at_512": 0.9999942760381912,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.12,
+    "cap": 0,
+    "threshold": 0.2,
+    "threshold_value": 0.2,
+    "minimum_pairs_for_80_pct": 91,
+    "worst_power_at_512": 0.9999950521430663,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.12,
+    "cap": 0,
+    "threshold": "target-midpoint",
+    "threshold_value": 0.1697056274847714,
+    "minimum_pairs_for_80_pct": 89,
+    "worst_power_at_512": 0.9999954194790833,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.12,
+    "cap": 32,
+    "threshold": 0.0,
+    "threshold_value": 0.0,
+    "minimum_pairs_for_80_pct": 734,
+    "worst_power_at_512": 0.07725271982146706,
+    "worst_power_at_1536": 0.9999999910515944
+  },
+  {
+    "delta": 0.12,
+    "cap": 32,
+    "threshold": 0.2,
+    "threshold_value": 0.2,
+    "minimum_pairs_for_80_pct": 726,
+    "worst_power_at_512": 0.10446555443183768,
+    "worst_power_at_1536": 0.9999999925113615
+  },
+  {
+    "delta": 0.12,
+    "cap": 32,
+    "threshold": "target-midpoint",
+    "threshold_value": 0.1697056274847714,
+    "minimum_pairs_for_80_pct": 724,
+    "worst_power_at_512": 0.10560490533330229,
+    "worst_power_at_1536": 0.9999999936393145
+  },
+  {
+    "delta": 0.12,
+    "cap": 64,
+    "threshold": 0.0,
+    "threshold_value": 0.0,
+    "minimum_pairs_for_80_pct": 1301,
+    "worst_power_at_512": 1.5349539997487058e-14,
+    "worst_power_at_1536": 0.9891684774404743
+  },
+  {
+    "delta": 0.12,
+    "cap": 64,
+    "threshold": 0.2,
+    "threshold_value": 0.2,
+    "minimum_pairs_for_80_pct": 1281,
+    "worst_power_at_512": 6.846039211591789e-13,
+    "worst_power_at_1536": 0.9916124983171933
+  },
+  {
+    "delta": 0.12,
+    "cap": 64,
+    "threshold": "target-midpoint",
+    "threshold_value": 0.1697056274847714,
+    "minimum_pairs_for_80_pct": 1281,
+    "worst_power_at_512": 5.49511008675838e-13,
+    "worst_power_at_1536": 0.9921389152804772
+  },
+  {
+    "delta": 0.18,
+    "cap": 0,
+    "threshold": 0.0,
+    "threshold_value": 0.0,
+    "minimum_pairs_for_80_pct": 42,
+    "worst_power_at_512": 0.999999999999944,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.18,
+    "cap": 0,
+    "threshold": 0.2,
+    "threshold_value": 0.2,
+    "minimum_pairs_for_80_pct": 41,
+    "worst_power_at_512": 0.9999999999999648,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.18,
+    "cap": 0,
+    "threshold": "target-midpoint",
+    "threshold_value": 0.2545584412271571,
+    "minimum_pairs_for_80_pct": 42,
+    "worst_power_at_512": 0.9999999999999616,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.18,
+    "cap": 32,
+    "threshold": 0.0,
+    "threshold_value": 0.0,
+    "minimum_pairs_for_80_pct": 465,
+    "worst_power_at_512": 0.9386306542108123,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.18,
+    "cap": 32,
+    "threshold": 0.2,
+    "threshold_value": 0.2,
+    "minimum_pairs_for_80_pct": 451,
+    "worst_power_at_512": 0.9626990174128894,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.18,
+    "cap": 32,
+    "threshold": "target-midpoint",
+    "threshold_value": 0.2545584412271571,
+    "minimum_pairs_for_80_pct": 451,
+    "worst_power_at_512": 0.9635221705052014,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.18,
+    "cap": 64,
+    "threshold": 0.0,
+    "threshold_value": 0.0,
+    "minimum_pairs_for_80_pct": 839,
+    "worst_power_at_512": 1.0498271386150711e-06,
+    "worst_power_at_1536": 0.9999999999999679
+  },
+  {
+    "delta": 0.18,
+    "cap": 64,
+    "threshold": 0.2,
+    "threshold_value": 0.2,
+    "minimum_pairs_for_80_pct": 813,
+    "worst_power_at_512": 1.9685707045931804e-05,
+    "worst_power_at_1536": 0.9999999999999923
+  },
+  {
+    "delta": 0.18,
+    "cap": 64,
+    "threshold": "target-midpoint",
+    "threshold_value": 0.2545584412271571,
+    "minimum_pairs_for_80_pct": 812,
+    "worst_power_at_512": 2.762912853301097e-05,
+    "worst_power_at_1536": 0.9999999999999918
+  },
+  {
+    "delta": 0.3,
+    "cap": 0,
+    "threshold": 0.0,
+    "threshold_value": 0.0,
+    "minimum_pairs_for_80_pct": 16,
+    "worst_power_at_512": 1.0,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.3,
+    "cap": 0,
+    "threshold": 0.2,
+    "threshold_value": 0.2,
+    "minimum_pairs_for_80_pct": 15,
+    "worst_power_at_512": 1.0,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.3,
+    "cap": 0,
+    "threshold": "target-midpoint",
+    "threshold_value": 0.42426406871192845,
+    "minimum_pairs_for_80_pct": 17,
+    "worst_power_at_512": 1.0,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.3,
+    "cap": 32,
+    "threshold": 0.0,
+    "threshold_value": 0.0,
+    "minimum_pairs_for_80_pct": 277,
+    "worst_power_at_512": 0.9999999999999145,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.3,
+    "cap": 32,
+    "threshold": 0.2,
+    "threshold_value": 0.2,
+    "minimum_pairs_for_80_pct": 261,
+    "worst_power_at_512": 0.999999999999997,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.3,
+    "cap": 32,
+    "threshold": "target-midpoint",
+    "threshold_value": 0.42426406871192845,
+    "minimum_pairs_for_80_pct": 253,
+    "worst_power_at_512": 0.9999999999999966,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.3,
+    "cap": 64,
+    "threshold": 0.0,
+    "threshold_value": 0.0,
+    "minimum_pairs_for_80_pct": 513,
+    "worst_power_at_512": 0.7852847383547069,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.3,
+    "cap": 64,
+    "threshold": 0.2,
+    "threshold_value": 0.2,
+    "minimum_pairs_for_80_pct": 481,
+    "worst_power_at_512": 0.9577657881157263,
+    "worst_power_at_1536": 1.0
+  },
+  {
+    "delta": 0.3,
+    "cap": 64,
+    "threshold": "target-midpoint",
+    "threshold_value": 0.42426406871192845,
+    "minimum_pairs_for_80_pct": 469,
+    "worst_power_at_512": 0.9777673736743112,
+    "worst_power_at_1536": 1.0
+  }
+]

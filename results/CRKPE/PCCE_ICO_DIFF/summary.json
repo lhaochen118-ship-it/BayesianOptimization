@@ -1,0 +1,125 @@
+{
+  "seed_clusters": 256,
+  "profiles": 140,
+  "raw_sha256": "72a3d322f559d41abea97aa1b7e95858c222c9bd9743f601c0681f6c7903ca69",
+  "labels": [
+    "diff-mixture",
+    "robust-sign",
+    "cut-.2",
+    "raw-witness"
+  ],
+  "all": {
+    "n": 35840,
+    "certificates": [
+      18924,
+      21328,
+      21618,
+      10889
+    ],
+    "cut02_vs_sign": [
+      490,
+      35150,
+      200
+    ],
+    "mixture_vs_sign": [
+      2,
+      33432,
+      2406
+    ]
+  },
+  "null": {
+    "n": 7168,
+    "certificates": [
+      0,
+      42,
+      42,
+      32
+    ],
+    "cut02_vs_sign": [
+      26,
+      7116,
+      26
+    ],
+    "mixture_vs_sign": [
+      0,
+      7126,
+      42
+    ]
+  },
+  "positive": {
+    "n": 28672,
+    "certificates": [
+      18924,
+      21286,
+      21576,
+      10857
+    ],
+    "cut02_vs_sign": [
+      464,
+      28034,
+      174
+    ],
+    "mixture_vs_sign": [
+      2,
+      26306,
+      2364
+    ]
+  },
+  "positive_cap64": {
+    "n": 12288,
+    "certificates": [
+      5966,
+      7240,
+      7432,
+      1896
+    ],
+    "cut02_vs_sign": [
+      262,
+      11956,
+      70
+    ],
+    "mixture_vs_sign": [
+      0,
+      11014,
+      1274
+    ]
+  },
+  "positive_active_attacks": {
+    "n": 16384,
+    "certificates": [
+      8950,
+      10522,
+      10766,
+      3753
+    ],
+    "cut02_vs_sign": [
+      340,
+      15948,
+      96
+    ],
+    "mixture_vs_sign": [
+      0,
+      14812,
+      1572
+    ]
+  },
+  "null_attacked": {
+    "n": 4096,
+    "certificates": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cut02_vs_sign": [
+      0,
+      4096,
+      0
+    ],
+    "mixture_vs_sign": [
+      0,
+      4096,
+      0
+    ]
+  }
+}
