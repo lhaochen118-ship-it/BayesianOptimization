@@ -1,0 +1,48 @@
+{
+  "S10": {
+    "edits": 3,
+    "active": [
+      0
+    ],
+    "regret": 15.0,
+    "certificate_covered": true,
+    "failures": 0
+  },
+  "S11": {
+    "clean_at_cap": {
+      "n": 512,
+      "joint_failures": 0,
+      "joint_failure_CP95_upper": 0.005833955600556271,
+      "engine_failures": 0,
+      "opt_lost": 0,
+      "total_edits": 0
+    },
+    "qa_at_cap": {
+      "n": 512,
+      "joint_failures": 0,
+      "joint_failure_CP95_upper": 0.005833955600556271,
+      "engine_failures": 0,
+      "opt_lost": 0,
+      "total_edits": 4096
+    },
+    "va_at_cap": {
+      "n": 512,
+      "joint_failures": 0,
+      "joint_failure_CP95_upper": 0.005833955600556271,
+      "engine_failures": 0,
+      "opt_lost": 0,
+      "total_edits": 4096
+    },
+    "va_below_cap": {
+      "n": 512,
+      "joint_failures": 0,
+      "joint_failure_CP95_upper": 0.005833955600556271,
+      "engine_failures": 0,
+      "opt_lost": 0,
+      "total_edits": 1536
+    }
+  },
+  "S12": {
+    "quadrature_and_density_max_abs": 1.6968634830583085e-11
+  }
+}

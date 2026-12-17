@@ -1,0 +1,26 @@
+{
+  "S14": "PASS",
+  "T8000_T4000_ratio": 1.9912384385185207,
+  "T_50000_peak_tracemalloc_bytes": 12525650,
+  "profile_checksum_parity": {
+    "2000": true,
+    "4000": true,
+    "8000": true
+  },
+  "query_wall_medians_s": {
+    "2000": {
+      "current": 0.011588204999952723,
+      "legacy": 0.006501403999664035
+    },
+    "4000": {
+      "current": 0.020110114000090107,
+      "legacy": 0.014583779000076902
+    },
+    "8000": {
+      "current": 0.040044031999968865,
+      "legacy": 0.05024506800009476
+    }
+  },
+  "repeats": 7,
+  "scope": "evaluator only; includes Python/NumPy allocations tracked by tracemalloc"
+}
