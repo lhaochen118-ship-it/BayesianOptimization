@@ -1,0 +1,48 @@
+{
+  "scope": "predeclared exploratory positive control; does not alter the 15% primary gate",
+  "runs": 72,
+  "conditions": {
+    "(0.025, 'mvr')": {
+      "n": 12,
+      "final_singleton": 0,
+      "failures": 0,
+      "opt_best_recommended": 12,
+      "median_normalized_regret": 0.04963785097532743
+    },
+    "(0.025, 'v2-envelope')": {
+      "n": 12,
+      "final_singleton": 0,
+      "failures": 0,
+      "opt_best_recommended": 12,
+      "median_normalized_regret": 0.05763645530479711
+    },
+    "(0.025, 'v3-gap')": {
+      "n": 12,
+      "final_singleton": 0,
+      "failures": 0,
+      "opt_best_recommended": 12,
+      "median_normalized_regret": 0.050111089282881466
+    },
+    "(0.075, 'mvr')": {
+      "n": 12,
+      "final_singleton": 4,
+      "failures": 0,
+      "opt_best_recommended": 12,
+      "median_normalized_regret": 0.05513846147593793
+    },
+    "(0.075, 'v2-envelope')": {
+      "n": 12,
+      "final_singleton": 4,
+      "failures": 0,
+      "opt_best_recommended": 12,
+      "median_normalized_regret": 0.062414640082981886
+    },
+    "(0.075, 'v3-gap')": {
+      "n": 12,
+      "final_singleton": 4,
+      "failures": 0,
+      "opt_best_recommended": 12,
+      "median_normalized_regret": 0.05558320975500193
+    }
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "config": {
+    "B": 1.0,
+    "C": 1,
+    "L": 1.15,
+    "lam": 1.0,
+    "n": 8,
+    "sigma_times_q": 0.15
+  },
+  "exact_hamming_replacement_checks": 200,
+  "fixtures": {
+    "asymmetric": {
+      "enumerated_witness_guarded": {
+        "bound": 3.1493981204394297,
+        "counts": [
+          1,
+          6,
+          0,
+          1
+        ],
+        "cumulative_true_gap": 8.434999999999999,
+        "envelope": 0.8674647612949282,
+        "guard_sym": 0.8674647612949304,
+        "robust_guaranteed_reject": 1,
+        "status_good": 6,
+        "worst_directional_margin": -0.2636577256685948
+      },
+      "enumerated_witness_unguarded": {
+        "bound": 3.1493981204394297,
+        "counts": [
+          1,
+          6,
+          0,
+          1
+        ],
+        "cumulative_true_gap": 8.434999999999999,
+        "envelope": 0.8674647612949282,
+        "guard_sym": 0.8674647612949304,
+        "robust_guaranteed_reject": 1,
+        "status_good": 6,
+        "worst_directional_margin": -0.2636577256685948
+      },
+      "exact_ridge_guarded": {
+        "bound": 4.541572339255411,
+        "counts": [
+          0,
+          8,
+          0,
+          0
+        ],
+        "cumulative_true_gap": 10.04,
+        "envelope": 0.9260279505839863,
+        "guard_sym": 0.9260279505839863,
+        "robust_guaranteed_reject": 0,
+        "status_good": 0,
+        "worst_directional_margin": -0.27802795058398644
+      },
+      "exact_ridge_guarded_decision_diagnostic": {
+        "bound": 4.541572339255411,
+        "counts": [
+          0,
+          8,
+          0,
+          0
+        ],
+        "cumulative_true_gap": 10.04,
+        "envelope": 0.9260279505839863,
+        "guard_sym": 0.9260279505839863,
+        "robust_guaranteed_reject": 0,
+        "status_good": 0,
+        "worst_directional_margin": -0.27802795058398644
+      },
+      "exact_ridge_unguarded": {
+        "bound": 4.541572339255411,
+        "counts": [
+          0,
+          8,
+          0,
+          0
+        ],
+        "cumulative_true_gap": 10.04,
+        "envelope": 0.9260279505839863,
+        "guard_sym": 0.9260279505839863,
+        "robust_guaranteed_reject": 0,
+        "status_good": 0,
+        "worst_directional_margin": -0.27802795058398644
+      },
+      "mvr_optimized": {
+        "bound": 1.8551946392142942,
+        "counts": [
+          5,
+          0,
+          0,
+          3
+        ],
+        "cumulative_true_gap": 4.5249999999999995,
+        "envelope": 1.2325269505361134,
+        "guard_sym": 1.2325269505361134,
+        "robust_guaranteed_reject": 0,
+        "status_good": 6,
+        "worst_directional_margin": -1.0552512065188338
+      },
+      "mvr_ridge": {
+        "bound": 1.8551946392142942,
+        "counts": [
+          5,
+          0,
+          0,
+          3
+        ],
+        "cumulative_true_gap": 4.5249999999999995,
+        "envelope": 1.3656692192488524,
+        "guard_sym": 1.3656692192488524,
+        "robust_guaranteed_reject": 0,
+        "status_good": 0,
+        "worst_directional_margin": -1.0421429804483404
+      },
+      "n_count_schedules": 165,
+      "ridge_feasible_count": 151,
+      "witness_feasible_count": 165
+    },
+    "orthogonal": {
+      "enumerated_witness_guarded": {
+        "bound": 2.8612389524694724,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "cumulative_true_gap": 6.82,
+        "envelope": 1.3000000000000018,
+        "guard_sym": 1.3000000000000018,
+        "robust_guaranteed_reject": 0,
+        "status_good": 6,
+        "worst_directional_margin": -1.0000000000000044
+      },
+      "enumerated_witness_unguarded": {
+        "bound": 2.8612389524694724,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "cumulative_true_gap": 6.82,
+        "envelope": 1.3000000000000018,
+        "guard_sym": 1.3000000000000018,
+        "robust_guaranteed_reject": 0,
+        "status_good": 6,
+        "worst_directional_margin": -1.0000000000000044
+      },
+      "exact_ridge_guarded": {
+        "bound": 2.8612389524694724,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "cumulative_true_gap": 6.82,
+        "envelope": 1.3380711874576983,
+        "guard_sym": 1.3380711874576983,
+        "robust_guaranteed_reject": 0,
+        "status_good": 0,
+        "worst_directional_margin": -1.1380711874576983
+      },
+      "exact_ridge_guarded_decision_diagnostic": {
+        "bound": 6.8999999999999995,
+        "counts": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "cumulative_true_gap": 0.0,
+        "envelope": 1.4142135623730951,
+        "guard_sym": 1.4142135623730951,
+        "robust_guaranteed_reject": 0,
+        "status_good": 0,
+        "worst_directional_margin": -0.7621832452054828
+      },
+      "exact_ridge_unguarded": {
+        "bound": 2.8612389524694724,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "cumulative_true_gap": 6.82,
+        "envelope": 1.3380711874576983,
+        "guard_sym": 1.3380711874576983,
+        "robust_guaranteed_reject": 0,
+        "status_good": 0,
+        "worst_directional_margin": -1.1380711874576983
+      },
+      "mvr_optimized": {
+        "bound": 2.8612389524694724,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "cumulative_true_gap": 6.82,
+        "envelope": 1.3000000000000018,
+        "guard_sym": 1.3000000000000018,
+        "robust_guaranteed_reject": 0,
+        "status_good": 6,
+        "worst_directional_margin": -1.0000000000000044
+      },
+      "mvr_ridge": {
+        "bound": 2.8612389524694724,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "cumulative_true_gap": 6.82,
+        "envelope": 1.3380711874576983,
+        "guard_sym": 1.3380711874576983,
+        "robust_guaranteed_reject": 0,
+        "status_good": 0,
+        "worst_directional_margin": -1.1380711874576983
+      },
+      "n_count_schedules": 165,
+      "ridge_feasible_count": 165,
+      "witness_feasible_count": 165
+    },
+    "rank_one": {
+      "enumerated_witness_guarded": {
+        "bound": 1.2777777777777777,
+        "counts": [
+          0,
+          0,
+          0,
+          8
+        ],
+        "cumulative_true_gap": 0.0,
+        "envelope": 0.6810660171779824,
+        "guard_sym": 0.6810660171779824,
+        "robust_guaranteed_reject": 3,
+        "status_good": 6,
+        "worst_directional_margin": 0.26037689398770514
+      },
+      "enumerated_witness_unguarded": {
+        "bound": 1.2777777777777777,
+        "counts": [
+          0,
+          0,
+          0,
+          8
+        ],
+        "cumulative_true_gap": 0.0,
+        "envelope": 0.6810660171779824,
+        "guard_sym": 0.6810660171779824,
+        "robust_guaranteed_reject": 3,
+        "status_good": 6,
+        "worst_directional_margin": 0.26037689398770514
+      },
+      "exact_ridge_guarded": {
+        "bound": 1.2777777777777777,
+        "counts": [
+          0,
+          0,
+          0,
+          8
+        ],
+        "cumulative_true_gap": 0.0,
+        "envelope": 0.8276142374915397,
+        "guard_sym": 0.8276142374915397,
+        "robust_guaranteed_reject": 3,
+        "status_good": 0,
+        "worst_directional_margin": 0.15366835021129438
+      },
+      "exact_ridge_guarded_decision_diagnostic": {
+        "bound": 1.2777777777777777,
+        "counts": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "cumulative_true_gap": 15.2,
+        "envelope": 0.8276142374915397,
+        "guard_sym": 0.8276142374915397,
+        "robust_guaranteed_reject": 3,
+        "status_good": 0,
+        "worst_directional_margin": 0.15366835021129438
+      },
+      "exact_ridge_unguarded": {
+        "bound": 1.2777777777777777,
+        "counts": [
+          0,
+          0,
+          0,
+          8
+        ],
+        "cumulative_true_gap": 0.0,
+        "envelope": 0.8276142374915397,
+        "guard_sym": 0.8276142374915397,
+        "robust_guaranteed_reject": 3,
+        "status_good": 0,
+        "worst_directional_margin": 0.15366835021129438
+      },
+      "mvr_optimized": {
+        "bound": 1.2777777777777777,
+        "counts": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "cumulative_true_gap": 15.2,
+        "envelope": 0.6810660171779828,
+        "guard_sym": 0.6810660171779828,
+        "robust_guaranteed_reject": 3,
+        "status_good": 6,
+        "worst_directional_margin": 0.2603768939877038
+      },
+      "mvr_ridge": {
+        "bound": 1.2777777777777777,
+        "counts": [
+          8,
+          0,
+          0,
+          0
+        ],
+        "cumulative_true_gap": 15.2,
+        "envelope": 0.8276142374915397,
+        "guard_sym": 0.8276142374915397,
+        "robust_guaranteed_reject": 3,
+        "status_good": 0,
+        "worst_directional_margin": 0.15366835021129438
+      },
+      "n_count_schedules": 165,
+      "ridge_feasible_count": 70,
+      "witness_feasible_count": 119
+    },
+    "split_shared": {
+      "enumerated_witness_guarded": {
+        "bound": 3.7430468691916037,
+        "counts": [
+          0,
+          0,
+          0,
+          8
+        ],
+        "cumulative_true_gap": 3.2640000000000002,
+        "envelope": 0.68,
+        "guard_sym": 0.68,
+        "robust_guaranteed_reject": 0,
+        "status_good": 6,
+        "worst_directional_margin": -0.68
+      },
+      "enumerated_witness_unguarded": {
+        "bound": 3.7430468691916037,
+        "counts": [
+          0,
+          0,
+          0,
+          8
+        ],
+        "cumulative_true_gap": 3.2640000000000002,
+        "envelope": 0.68,
+        "guard_sym": 0.68,
+        "robust_guaranteed_reject": 0,
+        "status_good": 6,
+        "worst_directional_margin": -0.68
+      },
+      "exact_ridge_guarded": {
+        "bound": 2.1225780939321615,
+        "counts": [
+          0,
+          0,
+          4,
+          4
+        ],
+        "cumulative_true_gap": 2.584,
+        "envelope": 0.6805121844795292,
+        "guard_sym": 0.6805121844795292,
+        "robust_guaranteed_reject": 0,
+        "status_good": 0,
+        "worst_directional_margin": -0.68
+      },
+      "exact_ridge_guarded_decision_diagnostic": {
+        "bound": 2.1225780939321615,
+        "counts": [
+          4,
+          4,
+          0,
+          0
+        ],
+        "cumulative_true_gap": 2.584,
+        "envelope": 0.6805121844795292,
+        "guard_sym": 0.6805121844795292,
+        "robust_guaranteed_reject": 0,
+        "status_good": 0,
+        "worst_directional_margin": -0.46982806145376027
+      },
+      "exact_ridge_unguarded": {
+        "bound": 2.1225780939321615,
+        "counts": [
+          0,
+          0,
+          4,
+          4
+        ],
+        "cumulative_true_gap": 2.584,
+        "envelope": 0.6805121844795292,
+        "guard_sym": 0.6805121844795292,
+        "robust_guaranteed_reject": 0,
+        "status_good": 0,
+        "worst_directional_margin": -0.68
+      },
+      "mvr_optimized": {
+        "bound": 1.861788681017692,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "cumulative_true_gap": 2.584,
+        "envelope": 0.68,
+        "guard_sym": 0.68,
+        "robust_guaranteed_reject": 0,
+        "status_good": 6,
+        "worst_directional_margin": -0.68
+      },
+      "mvr_ridge": {
+        "bound": 1.861788681017692,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "cumulative_true_gap": 2.584,
+        "envelope": 0.8760393873085339,
+        "guard_sym": 0.8760393873085339,
+        "robust_guaranteed_reject": 0,
+        "status_good": 0,
+        "worst_directional_margin": -0.8029989059080962
+      },
+      "n_count_schedules": 165,
+      "ridge_feasible_count": 165,
+      "witness_feasible_count": 165
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "pairs": 768,
+  "finite_norm_min": 0.5863989063595773,
+  "finite_norm_max": 1.2814239367757134,
+  "max_gram_condition": 1036113132.3381169,
+  "min_pair_correlation_delta": 0.714711867526517,
+  "max_independent_norm_squared_error": 9.221023944405715e-11,
+  "bitwise_legacy_cases": 256
+}
