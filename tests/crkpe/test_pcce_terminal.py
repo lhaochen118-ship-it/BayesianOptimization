@@ -3,7 +3,7 @@ import itertools,sys,unittest
 from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"experiments"/"crkpe"))
-from pcce_terminal_pilot import rank,bounds,test_pair,decisions,run
+from pcce_terminal_pilot import rank,bounds,test_pair as pair_lower_bound,decisions,run
 class TerminalPilotTest(unittest.TestCase):
     def test_binomial_ranks(self):
         self.assertEqual(rank(4,2,.1),0);self.assertEqual(rank(10,2,.1),2);self.assertEqual(rank(10,2,.001),0)
@@ -11,7 +11,7 @@ class TerminalPilotTest(unittest.TestCase):
         x=np.arange(32.);y=1.5*np.arange(32)
         for c in [0,2,4,12,40]:
             allvals=[bounds(x,rank(32,2,.1),i)[0]-bounds(y,rank(32,2,.1),j)[1] for i in range(c+1) for j in range(c+1-i)]
-            self.assertEqual(test_pair(x,y,c,2),min(allvals))
+            self.assertEqual(pair_lower_bound(x,y,c,2),min(allvals))
     def test_contaminated_order_cover(self):
         clean=np.array([-2.,-1.,0,1,2]);r=2
         for key in itertools.product((-5.,0.,5.),repeat=2):
