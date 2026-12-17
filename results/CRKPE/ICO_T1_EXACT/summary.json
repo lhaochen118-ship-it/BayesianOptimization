@@ -1,0 +1,36 @@
+{
+  "adaptive_rows": 930,
+  "distinct_clean_routes": 180,
+  "changed_transcript_TV_positive": 363,
+  "unchanged_transcript_TV": 567,
+  "strict_coupling_inequality": 205,
+  "zero_violations": true,
+  "gaussian_integer_rows": 240,
+  "feasible": 156,
+  "hybrid_counterexample": {
+    "erased_energy": 0.09929999999999997,
+    "erased_exact_error_lower": 0.4374019546353747,
+    "required_energy": 10.822173816381643,
+    "sigma": 0.1,
+    "clean_means": [
+      0.1,
+      0
+    ],
+    "alternate_means": [
+      0.101,
+      1
+    ],
+    "counts": [
+      1000,
+      1
+    ],
+    "C": 4,
+    "delta": 0.05,
+    "clean_kl": 50.04999999999999,
+    "kl_required": 2.6499950812497963,
+    "tv_supply": 4.989405608178437,
+    "tv_required": 4.5,
+    "after_edit_kl": 0.04999999999999999,
+    "error_lower": 0.4209430584957905
+  }
+}

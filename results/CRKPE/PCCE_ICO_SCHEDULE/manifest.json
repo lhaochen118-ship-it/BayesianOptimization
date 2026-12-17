@@ -1,0 +1,40 @@
+{
+  "T": 1023,
+  "K": 12,
+  "sigma": 0.25,
+  "B": 1.5,
+  "delta": 0.1,
+  "caps": [
+    4,
+    16
+  ],
+  "seeds": [
+    30201,
+    30202,
+    30203,
+    30204,
+    30205,
+    30206
+  ],
+  "regimes": [
+    "rkhs",
+    "near-tie-correlated"
+  ],
+  "attacks": [
+    "clean",
+    "qa",
+    "va"
+  ],
+  "methods": [
+    "stock",
+    "ico",
+    "direct",
+    "no-cost"
+  ],
+  "gap": 0.075,
+  "base": "722f640b0c890005b8996af5c71ec172aebc435d",
+  "primary": "ico vs stock cumulative+terminal at same horizon; scenario medians and seed-cluster intervals exploratory, not holdout",
+  "promote": "Next unseen pilot only with evidence >=10% terminal mean reduction and <=5% mean cumulative degradation, at least one positive-cap corrupted stratum does not worsen on either mean, no coverage/guard/cost invariant violations. Strong efficacy requires another registered independent validation.",
+  "note": "Existing signed certificate exactly shared. Opportunity allocation experiments only; no pooled witness.",
+  "workers": 2
+}

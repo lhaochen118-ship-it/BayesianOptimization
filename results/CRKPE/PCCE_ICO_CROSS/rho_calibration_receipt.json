@@ -1,0 +1,13 @@
+{
+  "initial_raw_sha256": "7d32c784b23ce58d6b744a452cfda15e860359d11857e1ac1cb61e1e5f9f5251",
+  "initial_terminal_certified_counts": [
+    1136,
+    0,
+    591,
+    516
+  ],
+  "initial_rho": "(T/4)*sigma^2/3 for both cumulative methods; mismatched for equal-block weight scale",
+  "correction": "equal-block rho=sigma^2*sum_b(4/n_b)/3, pre-observation and design-layout fixed",
+  "other_methods_and_trajectories_bitreplay_identical": true,
+  "cases": 3584
+}

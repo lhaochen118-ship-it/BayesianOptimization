@@ -1,0 +1,1 @@
+{"arms":[2,4],"cap":[0,4,16,32],"delta":0.1,"eta_ratio":[0.025,0.1,0.3,0.8],"factors":[0.45,0.8,1.05,1.55,2.3],"gap":[0.125,0.25,0.5,1.0],"methods":["direct","uniform","tvkl","guard","minimax"],"orientations":[1,-1],"reps":2000,"scenarios":["clean","va-cross"],"seed":2026122303}

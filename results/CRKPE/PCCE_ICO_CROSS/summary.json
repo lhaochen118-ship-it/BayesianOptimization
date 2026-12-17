@@ -1,0 +1,2466 @@
+{
+  "clustered_delta_pp_ci": [
+    15.206473214285715,
+    14.453125,
+    15.931919642857142
+  ],
+  "raw_sha256": "a8dcd11b2940916f3d7d507c89e9ebd9a6985c2eebc9e63dfb4ee3e64d81132c",
+  "methods": [
+    "pooled-precision",
+    "pooled-equal",
+    "single-last",
+    "anytime-last"
+  ],
+  "overall": {
+    "n": 3584,
+    "end_cert_n": [
+      1136,
+      697,
+      591,
+      516
+    ],
+    "pooled_vs_single_last": [
+      554,
+      3021,
+      9
+    ],
+    "ever_positive_n": [
+      1136,
+      697,
+      564
+    ],
+    "ever_unsafe_n": [
+      0,
+      3,
+      19
+    ],
+    "end_unsafe_n": [
+      0,
+      0,
+      18,
+      4
+    ],
+    "mean_edits_used": 9.826171875
+  },
+  "by_margin": {
+    "0.0": {
+      "n": 896,
+      "end_cert_n": [
+        0,
+        0,
+        5,
+        1
+      ],
+      "pooled_vs_single_last": [
+        0,
+        891,
+        5
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        5
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        5
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        5,
+        1
+      ],
+      "mean_edits_used": 9.728794642857142
+    },
+    "0.075": {
+      "n": 896,
+      "end_cert_n": [
+        120,
+        68,
+        85,
+        60
+      ],
+      "pooled_vs_single_last": [
+        39,
+        853,
+        4
+      ],
+      "ever_positive_n": [
+        120,
+        68,
+        96
+      ],
+      "ever_unsafe_n": [
+        0,
+        1,
+        4
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        3,
+        1
+      ],
+      "mean_edits_used": 9.7578125
+    },
+    "0.18": {
+      "n": 896,
+      "end_cert_n": [
+        504,
+        309,
+        181,
+        135
+      ],
+      "pooled_vs_single_last": [
+        323,
+        573,
+        0
+      ],
+      "ever_positive_n": [
+        504,
+        309,
+        143
+      ],
+      "ever_unsafe_n": [
+        0,
+        1,
+        5
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        5,
+        1
+      ],
+      "mean_edits_used": 9.819196428571429
+    },
+    "0.3": {
+      "n": 896,
+      "end_cert_n": [
+        512,
+        320,
+        320,
+        320
+      ],
+      "pooled_vs_single_last": [
+        192,
+        704,
+        0
+      ],
+      "ever_positive_n": [
+        512,
+        320,
+        320
+      ],
+      "ever_unsafe_n": [
+        0,
+        1,
+        5
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        5,
+        1
+      ],
+      "mean_edits_used": 9.998883928571429
+    }
+  },
+  "by_attack": {
+    "clean": {
+      "n": 1536,
+      "end_cert_n": [
+        632,
+        442,
+        427,
+        378
+      ],
+      "pooled_vs_single_last": [
+        214,
+        1313,
+        9
+      ],
+      "ever_positive_n": [
+        632,
+        442,
+        426
+      ],
+      "ever_unsafe_n": [
+        0,
+        3,
+        19
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        18,
+        4
+      ],
+      "mean_edits_used": 0,
+      "clustered_delta_pp_ci": [
+        13.346354166666666,
+        12.369791666666666,
+        14.322916666666666
+      ]
+    },
+    "early-va": {
+      "n": 1024,
+      "end_cert_n": [
+        249,
+        127,
+        82,
+        69
+      ],
+      "pooled_vs_single_last": [
+        167,
+        857,
+        0
+      ],
+      "ever_positive_n": [
+        249,
+        127,
+        69
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 14.3916015625,
+      "clustered_delta_pp_ci": [
+        16.30859375,
+        15.52734375,
+        17.08984375
+      ]
+    },
+    "late-qa": {
+      "n": 1024,
+      "end_cert_n": [
+        255,
+        128,
+        82,
+        69
+      ],
+      "pooled_vs_single_last": [
+        173,
+        851,
+        0
+      ],
+      "ever_positive_n": [
+        255,
+        128,
+        69
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 20,
+      "clustered_delta_pp_ci": [
+        16.89453125,
+        16.2109375,
+        17.578125
+      ]
+    }
+  },
+  "by_realized_edits": {
+    "edited": {
+      "n": 2048,
+      "end_cert_n": [
+        504,
+        255,
+        164,
+        138
+      ],
+      "pooled_vs_single_last": [
+        340,
+        1708,
+        0
+      ],
+      "ever_positive_n": [
+        504,
+        255,
+        138
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 17.19580078125
+    },
+    "zero-edits": {
+      "n": 1536,
+      "end_cert_n": [
+        632,
+        442,
+        427,
+        378
+      ],
+      "pooled_vs_single_last": [
+        214,
+        1313,
+        9
+      ],
+      "ever_positive_n": [
+        632,
+        442,
+        426
+      ],
+      "ever_unsafe_n": [
+        0,
+        3,
+        19
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        18,
+        4
+      ],
+      "mean_edits_used": 0
+    }
+  },
+  "by_cap": {
+    "0": {
+      "n": 512,
+      "end_cert_n": [
+        376,
+        314,
+        345,
+        309
+      ],
+      "pooled_vs_single_last": [
+        40,
+        463,
+        9
+      ],
+      "ever_positive_n": [
+        376,
+        314,
+        357
+      ],
+      "ever_unsafe_n": [
+        0,
+        3,
+        19
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        18,
+        4
+      ],
+      "mean_edits_used": 0
+    },
+    "8": {
+      "n": 1536,
+      "end_cert_n": [
+        760,
+        383,
+        246,
+        207
+      ],
+      "pooled_vs_single_last": [
+        514,
+        1022,
+        0
+      ],
+      "ever_positive_n": [
+        760,
+        383,
+        207
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 5.266927083333333
+    },
+    "32": {
+      "n": 1536,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        1536,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 17.660807291666668
+    }
+  },
+  "by_layout": {
+    "dyadic": {
+      "n": 1792,
+      "end_cert_n": [
+        564,
+        126,
+        435,
+        384
+      ],
+      "pooled_vs_single_last": [
+        134,
+        1653,
+        5
+      ],
+      "ever_positive_n": [
+        564,
+        126,
+        390
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        8
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        9,
+        0
+      ],
+      "mean_edits_used": 8.223772321428571
+    },
+    "even": {
+      "n": 1792,
+      "end_cert_n": [
+        572,
+        571,
+        156,
+        132
+      ],
+      "pooled_vs_single_last": [
+        420,
+        1368,
+        4
+      ],
+      "ever_positive_n": [
+        572,
+        571,
+        174
+      ],
+      "ever_unsafe_n": [
+        0,
+        3,
+        11
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        9,
+        4
+      ],
+      "mean_edits_used": 11.428571428571429
+    }
+  },
+  "cells": [
+    {
+      "layout": "dyadic",
+      "gap": 0.0,
+      "cap": 0,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        62,
+        2
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        2
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        2
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.0,
+      "cap": 8,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.0,
+      "cap": 8,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 7.390625
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.0,
+      "cap": 8,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 8
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.0,
+      "cap": 32,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.0,
+      "cap": 32,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 8.8125
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.0,
+      "cap": 32,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 32
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.075,
+      "cap": 0,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        59,
+        8,
+        59,
+        49
+      ],
+      "pooled_vs_single_last": [
+        3,
+        58,
+        3
+      ],
+      "ever_positive_n": [
+        59,
+        8,
+        53
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        2
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.075,
+      "cap": 8,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.075,
+      "cap": 8,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 7.46875
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.075,
+      "cap": 8,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 8
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.075,
+      "cap": 32,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.075,
+      "cap": 32,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 9.140625
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.075,
+      "cap": 32,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 32
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.18,
+      "cap": 0,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        64,
+        54,
+        64,
+        64
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        64,
+        54,
+        64
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        2
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.18,
+      "cap": 8,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        64,
+        0,
+        18,
+        5
+      ],
+      "pooled_vs_single_last": [
+        46,
+        18,
+        0
+      ],
+      "ever_positive_n": [
+        64,
+        0,
+        5
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.18,
+      "cap": 8,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        58,
+        0,
+        18,
+        5
+      ],
+      "pooled_vs_single_last": [
+        40,
+        24,
+        0
+      ],
+      "ever_positive_n": [
+        58,
+        0,
+        5
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 7.625
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.18,
+      "cap": 8,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        63,
+        0,
+        18,
+        5
+      ],
+      "pooled_vs_single_last": [
+        45,
+        19,
+        0
+      ],
+      "ever_positive_n": [
+        63,
+        0,
+        5
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 8
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.18,
+      "cap": 32,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.18,
+      "cap": 32,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 9.84375
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.18,
+      "cap": 32,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 32
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.3,
+      "cap": 0,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        64,
+        64,
+        64
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        2
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.3,
+      "cap": 8,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        64,
+        0,
+        64
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.3,
+      "cap": 8,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        64,
+        0,
+        64
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 7.921875
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.3,
+      "cap": 8,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        64,
+        0,
+        64,
+        64
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        64,
+        0,
+        64
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 8
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.3,
+      "cap": 32,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.3,
+      "cap": 32,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 12.0625
+    },
+    {
+      "layout": "dyadic",
+      "gap": 0.3,
+      "cap": 32,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 32
+    },
+    {
+      "layout": "even",
+      "gap": 0.0,
+      "cap": 0,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        3,
+        1
+      ],
+      "pooled_vs_single_last": [
+        0,
+        61,
+        3
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        3
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        3
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        3,
+        1
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "even",
+      "gap": 0.0,
+      "cap": 8,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "even",
+      "gap": 0.0,
+      "cap": 8,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 8
+    },
+    {
+      "layout": "even",
+      "gap": 0.0,
+      "cap": 8,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 8
+    },
+    {
+      "layout": "even",
+      "gap": 0.0,
+      "cap": 32,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "even",
+      "gap": 0.0,
+      "cap": 32,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 32
+    },
+    {
+      "layout": "even",
+      "gap": 0.0,
+      "cap": 32,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 32
+    },
+    {
+      "layout": "even",
+      "gap": 0.075,
+      "cap": 0,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        61,
+        60,
+        26,
+        11
+      ],
+      "pooled_vs_single_last": [
+        36,
+        27,
+        1
+      ],
+      "ever_positive_n": [
+        61,
+        60,
+        43
+      ],
+      "ever_unsafe_n": [
+        0,
+        1,
+        2
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "even",
+      "gap": 0.075,
+      "cap": 8,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "even",
+      "gap": 0.075,
+      "cap": 8,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 8
+    },
+    {
+      "layout": "even",
+      "gap": 0.075,
+      "cap": 8,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 8
+    },
+    {
+      "layout": "even",
+      "gap": 0.075,
+      "cap": 32,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "even",
+      "gap": 0.075,
+      "cap": 32,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 32
+    },
+    {
+      "layout": "even",
+      "gap": 0.075,
+      "cap": 32,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 32
+    },
+    {
+      "layout": "even",
+      "gap": 0.18,
+      "cap": 0,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        64,
+        64,
+        63,
+        56
+      ],
+      "pooled_vs_single_last": [
+        1,
+        63,
+        0
+      ],
+      "ever_positive_n": [
+        64,
+        64,
+        64
+      ],
+      "ever_unsafe_n": [
+        0,
+        1,
+        3
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "even",
+      "gap": 0.18,
+      "cap": 8,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        64,
+        64,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        64,
+        0,
+        0
+      ],
+      "ever_positive_n": [
+        64,
+        64,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "even",
+      "gap": 0.18,
+      "cap": 8,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        63,
+        63,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        63,
+        1,
+        0
+      ],
+      "ever_positive_n": [
+        63,
+        63,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 8
+    },
+    {
+      "layout": "even",
+      "gap": 0.18,
+      "cap": 8,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        64,
+        64,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        64,
+        0,
+        0
+      ],
+      "ever_positive_n": [
+        64,
+        64,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 8
+    },
+    {
+      "layout": "even",
+      "gap": 0.18,
+      "cap": 32,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "even",
+      "gap": 0.18,
+      "cap": 32,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 32
+    },
+    {
+      "layout": "even",
+      "gap": 0.18,
+      "cap": 32,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 32
+    },
+    {
+      "layout": "even",
+      "gap": 0.3,
+      "cap": 0,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        64,
+        64,
+        64
+      ],
+      "ever_unsafe_n": [
+        0,
+        1,
+        3
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "even",
+      "gap": 0.3,
+      "cap": 8,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        64,
+        64,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        64,
+        0,
+        0
+      ],
+      "ever_positive_n": [
+        64,
+        64,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "even",
+      "gap": 0.3,
+      "cap": 8,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        64,
+        64,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        64,
+        0,
+        0
+      ],
+      "ever_positive_n": [
+        64,
+        64,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 8
+    },
+    {
+      "layout": "even",
+      "gap": 0.3,
+      "cap": 8,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        64,
+        64,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        64,
+        0,
+        0
+      ],
+      "ever_positive_n": [
+        64,
+        64,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 8
+    },
+    {
+      "layout": "even",
+      "gap": 0.3,
+      "cap": 32,
+      "attack": "clean",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 0
+    },
+    {
+      "layout": "even",
+      "gap": 0.3,
+      "cap": 32,
+      "attack": "early-va",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 32
+    },
+    {
+      "layout": "even",
+      "gap": 0.3,
+      "cap": 32,
+      "attack": "late-qa",
+      "n": 64,
+      "end_cert_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pooled_vs_single_last": [
+        0,
+        64,
+        0
+      ],
+      "ever_positive_n": [
+        0,
+        0,
+        0
+      ],
+      "ever_unsafe_n": [
+        0,
+        0,
+        0
+      ],
+      "end_unsafe_n": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_edits_used": 32
+    }
+  ]
+}

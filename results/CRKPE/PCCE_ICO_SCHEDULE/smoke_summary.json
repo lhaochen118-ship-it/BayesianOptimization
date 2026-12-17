@@ -1,0 +1,1198 @@
+{
+  "paired_cases": 2,
+  "trials": 8,
+  "wall_s": 0.6039074049999726,
+  "raw_sha": "1cc4d476db19fb208f83bfc4cfed553a1f2e1f4e5c034a8042a12213e8375c63",
+  "groups": {
+    "all": {
+      "stock": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 0,
+        "selected": 0,
+        "indirect": 0,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            2,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.2160670367444045,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": 0.0,
+          "w_t_l": [
+            0,
+            2,
+            0
+          ]
+        },
+        "wall_sum": 0.23731689100009135,
+        "cost_sum": 0,
+        "actual_cost_sum": 0,
+        "forecast_gain_sum": 0
+      },
+      "ico": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 12,
+        "selected": 9,
+        "indirect": 2,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            2,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.21888912842967007,
+          "delta": 0.0028220916852655584,
+          "ci": [
+            0.0005281887523002488,
+            0.005115994618230868
+          ],
+          "relative": 0.013061185675462095,
+          "w_t_l": [
+            0,
+            0,
+            2
+          ]
+        },
+        "wall_sum": 0.3062173590000157,
+        "cost_sum": 42.50590280673534,
+        "actual_cost_sum": 5.512550109171843,
+        "forecast_gain_sum": 1.7939563646527
+      },
+      "direct": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 12,
+        "selected": 9,
+        "indirect": 0,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            2,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.21916602556388662,
+          "delta": 0.003098988819482118,
+          "ci": [
+            0.0011039463401872895,
+            0.0050940312987769465
+          ],
+          "relative": 0.014342719121695793,
+          "w_t_l": [
+            0,
+            0,
+            2
+          ]
+        },
+        "wall_sum": 0.20560331199999382,
+        "cost_sum": 54.20464950025996,
+        "actual_cost_sum": 6.0790816457789205,
+        "forecast_gain_sum": 1.797590163649934
+      },
+      "no-cost": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 12,
+        "selected": 12,
+        "indirect": 3,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            2,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.2337070920001542,
+          "delta": 0.017640055255749687,
+          "ci": [
+            0.01672835746813145,
+            0.018551753043367925
+          ],
+          "relative": 0.08164158458199669,
+          "w_t_l": [
+            0,
+            0,
+            2
+          ]
+        },
+        "wall_sum": 0.32562486300003,
+        "cost_sum": 238.51717033258802,
+        "actual_cost_sum": 36.09155305326387,
+        "forecast_gain_sum": 3.947256342142044
+      }
+    },
+    "attack=clean": {
+      "stock": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 0,
+        "selected": 0,
+        "indirect": 0,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.332532518674085,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": 0.0,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "wall_sum": 0.11338047500009907,
+        "cost_sum": 0,
+        "actual_cost_sum": 0,
+        "forecast_gain_sum": 0
+      },
+      "ico": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 6,
+        "indirect": 1,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.3376485132923159,
+          "delta": 0.005115994618230868,
+          "ci": [
+            0.005115994618230868,
+            0.005115994618230868
+          ],
+          "relative": 0.015384945323934024,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.15037802000006195,
+        "cost_sum": 28.40922147958462,
+        "actual_cost_sum": 4.972213015568694,
+        "forecast_gain_sum": 1.3925345668142068
+      },
+      "direct": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 5,
+        "indirect": 0,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.33762654997286196,
+          "delta": 0.0050940312987769465,
+          "ci": [
+            0.0050940312987769465,
+            0.0050940312987769465
+          ],
+          "relative": 0.015318896687423237,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.0959354679999933,
+        "cost_sum": 28.094932005527856,
+        "actual_cost_sum": 4.949744539767325,
+        "forecast_gain_sum": 1.3925186545343693
+      },
+      "no-cost": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 6,
+        "indirect": 2,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.34926087614221646,
+          "delta": 0.01672835746813145,
+          "ci": [
+            0.01672835746813145,
+            0.01672835746813145
+          ],
+          "relative": 0.0503059295819634,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.14515010700006314,
+        "cost_sum": 85.01320964200748,
+        "actual_cost_sum": 17.113109689898476,
+        "forecast_gain_sum": 2.1395747056751557
+      }
+    },
+    "attack=va": {
+      "stock": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 0,
+        "selected": 0,
+        "indirect": 0,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.09960155481472398,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": 0.0,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "wall_sum": 0.12393641599999228,
+        "cost_sum": 0,
+        "actual_cost_sum": 0,
+        "forecast_gain_sum": 0
+      },
+      "ico": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 3,
+        "indirect": 1,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.10012974356702423,
+          "delta": 0.0005281887523002488,
+          "ci": [
+            0.0005281887523002488,
+            0.0005281887523002488
+          ],
+          "relative": 0.005303017139469064,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.15583933899995372,
+        "cost_sum": 14.096681327150721,
+        "actual_cost_sum": 0.5403370936031493,
+        "forecast_gain_sum": 0.4014217978384931
+      },
+      "direct": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 4,
+        "indirect": 0,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.10070550115491127,
+          "delta": 0.0011039463401872895,
+          "ci": [
+            0.0011039463401872895,
+            0.0011039463401872895
+          ],
+          "relative": 0.011083625574327826,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.10966784400000051,
+        "cost_sum": 26.10971749473211,
+        "actual_cost_sum": 1.129337106011595,
+        "forecast_gain_sum": 0.4050715091155648
+      },
+      "no-cost": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 6,
+        "indirect": 1,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.1181533078580919,
+          "delta": 0.018551753043367925,
+          "ci": [
+            0.018551753043367925,
+            0.018551753043367925
+          ],
+          "relative": 0.1862596731333901,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.18047475599996687,
+        "cost_sum": 153.50396069058053,
+        "actual_cost_sum": 18.978443363365397,
+        "forecast_gain_sum": 1.8076816364668882
+      }
+    },
+    "regime=near-tie-correlated": {
+      "stock": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 0,
+        "selected": 0,
+        "indirect": 0,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.09960155481472398,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": 0.0,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "wall_sum": 0.12393641599999228,
+        "cost_sum": 0,
+        "actual_cost_sum": 0,
+        "forecast_gain_sum": 0
+      },
+      "ico": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 3,
+        "indirect": 1,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.10012974356702423,
+          "delta": 0.0005281887523002488,
+          "ci": [
+            0.0005281887523002488,
+            0.0005281887523002488
+          ],
+          "relative": 0.005303017139469064,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.15583933899995372,
+        "cost_sum": 14.096681327150721,
+        "actual_cost_sum": 0.5403370936031493,
+        "forecast_gain_sum": 0.4014217978384931
+      },
+      "direct": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 4,
+        "indirect": 0,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.10070550115491127,
+          "delta": 0.0011039463401872895,
+          "ci": [
+            0.0011039463401872895,
+            0.0011039463401872895
+          ],
+          "relative": 0.011083625574327826,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.10966784400000051,
+        "cost_sum": 26.10971749473211,
+        "actual_cost_sum": 1.129337106011595,
+        "forecast_gain_sum": 0.4050715091155648
+      },
+      "no-cost": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 6,
+        "indirect": 1,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.1181533078580919,
+          "delta": 0.018551753043367925,
+          "ci": [
+            0.018551753043367925,
+            0.018551753043367925
+          ],
+          "relative": 0.1862596731333901,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.18047475599996687,
+        "cost_sum": 153.50396069058053,
+        "actual_cost_sum": 18.978443363365397,
+        "forecast_gain_sum": 1.8076816364668882
+      }
+    },
+    "regime=rkhs": {
+      "stock": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 0,
+        "selected": 0,
+        "indirect": 0,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.332532518674085,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": 0.0,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "wall_sum": 0.11338047500009907,
+        "cost_sum": 0,
+        "actual_cost_sum": 0,
+        "forecast_gain_sum": 0
+      },
+      "ico": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 6,
+        "indirect": 1,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.3376485132923159,
+          "delta": 0.005115994618230868,
+          "ci": [
+            0.005115994618230868,
+            0.005115994618230868
+          ],
+          "relative": 0.015384945323934024,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.15037802000006195,
+        "cost_sum": 28.40922147958462,
+        "actual_cost_sum": 4.972213015568694,
+        "forecast_gain_sum": 1.3925345668142068
+      },
+      "direct": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 5,
+        "indirect": 0,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.33762654997286196,
+          "delta": 0.0050940312987769465,
+          "ci": [
+            0.0050940312987769465,
+            0.0050940312987769465
+          ],
+          "relative": 0.015318896687423237,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.0959354679999933,
+        "cost_sum": 28.094932005527856,
+        "actual_cost_sum": 4.949744539767325,
+        "forecast_gain_sum": 1.3925186545343693
+      },
+      "no-cost": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 6,
+        "indirect": 2,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.34926087614221646,
+          "delta": 0.01672835746813145,
+          "ci": [
+            0.01672835746813145,
+            0.01672835746813145
+          ],
+          "relative": 0.0503059295819634,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.14515010700006314,
+        "cost_sum": 85.01320964200748,
+        "actual_cost_sum": 17.113109689898476,
+        "forecast_gain_sum": 2.1395747056751557
+      }
+    },
+    "cap=4": {
+      "stock": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 0,
+        "selected": 0,
+        "indirect": 0,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.332532518674085,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": 0.0,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "wall_sum": 0.11338047500009907,
+        "cost_sum": 0,
+        "actual_cost_sum": 0,
+        "forecast_gain_sum": 0
+      },
+      "ico": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 6,
+        "indirect": 1,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.3376485132923159,
+          "delta": 0.005115994618230868,
+          "ci": [
+            0.005115994618230868,
+            0.005115994618230868
+          ],
+          "relative": 0.015384945323934024,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.15037802000006195,
+        "cost_sum": 28.40922147958462,
+        "actual_cost_sum": 4.972213015568694,
+        "forecast_gain_sum": 1.3925345668142068
+      },
+      "direct": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 5,
+        "indirect": 0,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.33762654997286196,
+          "delta": 0.0050940312987769465,
+          "ci": [
+            0.0050940312987769465,
+            0.0050940312987769465
+          ],
+          "relative": 0.015318896687423237,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.0959354679999933,
+        "cost_sum": 28.094932005527856,
+        "actual_cost_sum": 4.949744539767325,
+        "forecast_gain_sum": 1.3925186545343693
+      },
+      "no-cost": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 6,
+        "indirect": 2,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.34926087614221646,
+          "delta": 0.01672835746813145,
+          "ci": [
+            0.01672835746813145,
+            0.01672835746813145
+          ],
+          "relative": 0.0503059295819634,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.14515010700006314,
+        "cost_sum": 85.01320964200748,
+        "actual_cost_sum": 17.113109689898476,
+        "forecast_gain_sum": 2.1395747056751557
+      }
+    },
+    "cap=16": {
+      "stock": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 0,
+        "selected": 0,
+        "indirect": 0,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.09960155481472398,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": 0.0,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "wall_sum": 0.12393641599999228,
+        "cost_sum": 0,
+        "actual_cost_sum": 0,
+        "forecast_gain_sum": 0
+      },
+      "ico": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 3,
+        "indirect": 1,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.10012974356702423,
+          "delta": 0.0005281887523002488,
+          "ci": [
+            0.0005281887523002488,
+            0.0005281887523002488
+          ],
+          "relative": 0.005303017139469064,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.15583933899995372,
+        "cost_sum": 14.096681327150721,
+        "actual_cost_sum": 0.5403370936031493,
+        "forecast_gain_sum": 0.4014217978384931
+      },
+      "direct": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 4,
+        "indirect": 0,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.10070550115491127,
+          "delta": 0.0011039463401872895,
+          "ci": [
+            0.0011039463401872895,
+            0.0011039463401872895
+          ],
+          "relative": 0.011083625574327826,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.10966784400000051,
+        "cost_sum": 26.10971749473211,
+        "actual_cost_sum": 1.129337106011595,
+        "forecast_gain_sum": 0.4050715091155648
+      },
+      "no-cost": {
+        "cost_violations": 0,
+        "guard_violations": 0,
+        "budget_violations": 0,
+        "certificate_failure": 0,
+        "policy_failure": 0,
+        "eligible": 6,
+        "selected": 6,
+        "indirect": 1,
+        "simple": {
+          "mean": 0.0,
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "relative": null,
+          "w_t_l": [
+            0,
+            1,
+            0
+          ]
+        },
+        "cumulative": {
+          "mean": 0.1181533078580919,
+          "delta": 0.018551753043367925,
+          "ci": [
+            0.018551753043367925,
+            0.018551753043367925
+          ],
+          "relative": 0.1862596731333901,
+          "w_t_l": [
+            0,
+            0,
+            1
+          ]
+        },
+        "wall_sum": 0.18047475599996687,
+        "cost_sum": 153.50396069058053,
+        "actual_cost_sum": 18.978443363365397,
+        "forecast_gain_sum": 1.8076816364668882
+      }
+    }
+  }
+}
