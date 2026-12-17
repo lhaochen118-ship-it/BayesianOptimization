@@ -1,0 +1,259 @@
+{
+  "all": {
+    "n": 96,
+    "regret_rf": 0.0452004969211594,
+    "regret_r": 0.07505156094857858,
+    "regret_cw": 0.11599546092661002,
+    "n_blocks": 1152,
+    "median_ratio": 1.0,
+    "eligible_blocks": 672,
+    "median_ratio_eligible": 0.5983449265870869,
+    "median_of_case_median_ratios": 0.9995188896352697,
+    "R": {
+      "wins": 60,
+      "ties": 36,
+      "losses": 0,
+      "relative_reduction": 0.39774074849517893
+    },
+    "CW": {
+      "wins": 95,
+      "ties": 0,
+      "losses": 1,
+      "relative_reduction": 0.6103252958341394
+    }
+  },
+  "attacked": {
+    "n": 64,
+    "regret_rf": 0.030472882291097833,
+    "regret_r": 0.07524947833222662,
+    "regret_cw": 0.11691929876080853,
+    "n_blocks": 768,
+    "median_ratio": 0.7824775374754915,
+    "eligible_blocks": 448,
+    "median_ratio_eligible": 0.44688732596766645,
+    "median_of_case_median_ratios": 0.8433381575238976,
+    "R": {
+      "wins": 60,
+      "ties": 4,
+      "losses": 0,
+      "relative_reduction": 0.5950419462503116
+    },
+    "CW": {
+      "wins": 64,
+      "ties": 0,
+      "losses": 0,
+      "relative_reduction": 0.7393682427617128
+    }
+  },
+  "attack=clean": {
+    "n": 32,
+    "regret_rf": 0.07465572618128252,
+    "regret_r": 0.07465572618128252,
+    "regret_cw": 0.11414778525821304,
+    "n_blocks": 384,
+    "median_ratio": 1.0,
+    "eligible_blocks": 224,
+    "median_ratio_eligible": 1.0,
+    "median_of_case_median_ratios": 1.0,
+    "R": {
+      "wins": 0,
+      "ties": 32,
+      "losses": 0,
+      "relative_reduction": 0.0
+    },
+    "CW": {
+      "wins": 31,
+      "ties": 0,
+      "losses": 1,
+      "relative_reduction": 0.3459730645460686
+    }
+  },
+  "attack=qa-best": {
+    "n": 32,
+    "regret_rf": 0.029912397892668627,
+    "regret_r": 0.07456947385338208,
+    "regret_cw": 0.11649304569859913,
+    "n_blocks": 384,
+    "median_ratio": 0.6260979782631569,
+    "eligible_blocks": 224,
+    "median_ratio_eligible": 0.43196122219755323,
+    "median_of_case_median_ratios": 0.7063811947907139,
+    "R": {
+      "wins": 30,
+      "ties": 2,
+      "losses": 0,
+      "relative_reduction": 0.5988653755089898
+    },
+    "CW": {
+      "wins": 32,
+      "ties": 0,
+      "losses": 0,
+      "relative_reduction": 0.743225892041139
+    }
+  },
+  "attack=va-positive": {
+    "n": 32,
+    "regret_rf": 0.03103336668952703,
+    "regret_r": 0.07592948281107116,
+    "regret_cw": 0.11734555182301795,
+    "n_blocks": 384,
+    "median_ratio": 0.9176375599113585,
+    "eligible_blocks": 224,
+    "median_ratio_eligible": 0.45183084529092854,
+    "median_of_case_median_ratios": 0.9605839616994869,
+    "R": {
+      "wins": 30,
+      "ties": 2,
+      "losses": 0,
+      "relative_reduction": 0.5912870002454158
+    },
+    "CW": {
+      "wins": 32,
+      "ties": 0,
+      "losses": 0,
+      "relative_reduction": 0.7355386189982561
+    }
+  },
+  "cap=8": {
+    "n": 48,
+    "regret_rf": 0.032326514912295164,
+    "regret_r": 0.058254027686152086,
+    "regret_cw": 0.07160588957666532,
+    "n_blocks": 576,
+    "median_ratio": 1.0,
+    "eligible_blocks": 336,
+    "median_ratio_eligible": 0.5250736877841763,
+    "median_of_case_median_ratios": 0.597557980514152,
+    "R": {
+      "wins": 32,
+      "ties": 16,
+      "losses": 0,
+      "relative_reduction": 0.44507674067694214
+    },
+    "CW": {
+      "wins": 47,
+      "ties": 0,
+      "losses": 1,
+      "relative_reduction": 0.5485494963695051
+    }
+  },
+  "cap=64": {
+    "n": 48,
+    "regret_rf": 0.058074478930023626,
+    "regret_r": 0.09184909421100511,
+    "regret_cw": 0.16038503227655473,
+    "n_blocks": 576,
+    "median_ratio": 1.0,
+    "eligible_blocks": 336,
+    "median_ratio_eligible": 0.8667513037110421,
+    "median_of_case_median_ratios": 1.0,
+    "R": {
+      "wins": 28,
+      "ties": 20,
+      "losses": 0,
+      "relative_reduction": 0.3677185449797794
+    },
+    "CW": {
+      "wins": 48,
+      "ties": 0,
+      "losses": 0,
+      "relative_reduction": 0.6379058687354018
+    }
+  },
+  "kernel=matern32": {
+    "n": 48,
+    "regret_rf": 0.043416034393056885,
+    "regret_r": 0.07269046850915485,
+    "regret_cw": 0.11965757823995919,
+    "n_blocks": 576,
+    "median_ratio": 1.0,
+    "eligible_blocks": 336,
+    "median_ratio_eligible": 0.595725856271097,
+    "median_of_case_median_ratios": 0.9994277970195089,
+    "R": {
+      "wins": 30,
+      "ties": 18,
+      "losses": 0,
+      "relative_reduction": 0.4027272724540365
+    },
+    "CW": {
+      "wins": 48,
+      "ties": 0,
+      "losses": 0,
+      "relative_reduction": 0.6371643565609264
+    }
+  },
+  "kernel=matern52": {
+    "n": 48,
+    "regret_rf": 0.0469849594492619,
+    "regret_r": 0.07741265338800234,
+    "regret_cw": 0.1123333436132609,
+    "n_blocks": 576,
+    "median_ratio": 1.0,
+    "eligible_blocks": 336,
+    "median_ratio_eligible": 0.598382047143813,
+    "median_of_case_median_ratios": 0.9995188896352697,
+    "R": {
+      "wins": 30,
+      "ties": 18,
+      "losses": 0,
+      "relative_reduction": 0.39305840333663356
+    },
+    "CW": {
+      "wins": 47,
+      "ties": 0,
+      "losses": 1,
+      "relative_reduction": 0.5817363043067532
+    }
+  },
+  "T=2047": {
+    "n": 48,
+    "regret_rf": 0.05576215386289079,
+    "regret_r": 0.08178235264195889,
+    "regret_cw": 0.1412588724802257,
+    "n_blocks": 528,
+    "median_ratio": 1.0,
+    "eligible_blocks": 288,
+    "median_ratio_eligible": 0.6081887643454603,
+    "median_of_case_median_ratios": 1.0,
+    "R": {
+      "wins": 28,
+      "ties": 20,
+      "losses": 0,
+      "relative_reduction": 0.3181639796177531
+    },
+    "CW": {
+      "wins": 47,
+      "ties": 0,
+      "losses": 1,
+      "relative_reduction": 0.6052484853955158
+    }
+  },
+  "T=8191": {
+    "n": 48,
+    "regret_rf": 0.034638839979428,
+    "regret_r": 0.06832076925519827,
+    "regret_cw": 0.09073204937299435,
+    "n_blocks": 624,
+    "median_ratio": 1.0,
+    "eligible_blocks": 384,
+    "median_ratio_eligible": 0.5935130542668352,
+    "median_of_case_median_ratios": 0.9164166469980464,
+    "R": {
+      "wins": 32,
+      "ties": 16,
+      "losses": 0,
+      "relative_reduction": 0.4929969267465111
+    },
+    "CW": {
+      "wins": 48,
+      "ties": 0,
+      "losses": 0,
+      "relative_reduction": 0.6182292782010281
+    }
+  },
+  "stress_identity": {
+    "n_analytically_checked": 96,
+    "min_margin": 0.37420645727376245
+  }
+}

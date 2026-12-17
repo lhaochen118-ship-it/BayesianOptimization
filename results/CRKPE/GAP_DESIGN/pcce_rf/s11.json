@@ -1,0 +1,36 @@
+{
+  "S11": {
+    "clean_at_cap": {
+      "n": 512,
+      "joint_failures": 0,
+      "joint_failure_CP95_upper": 0.005833955600556271,
+      "engine_failures": 0,
+      "opt_lost": 0,
+      "total_edits": 0
+    },
+    "qa_at_cap": {
+      "n": 512,
+      "joint_failures": 0,
+      "joint_failure_CP95_upper": 0.005833955600556271,
+      "engine_failures": 0,
+      "opt_lost": 0,
+      "total_edits": 4096
+    },
+    "va_at_cap": {
+      "n": 512,
+      "joint_failures": 0,
+      "joint_failure_CP95_upper": 0.005833955600556271,
+      "engine_failures": 0,
+      "opt_lost": 0,
+      "total_edits": 3990
+    },
+    "va_below_cap": {
+      "n": 512,
+      "joint_failures": 0,
+      "joint_failure_CP95_upper": 0.005833955600556271,
+      "engine_failures": 0,
+      "opt_lost": 0,
+      "total_edits": 1534
+    }
+  }
+}

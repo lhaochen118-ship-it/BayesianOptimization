@@ -1,0 +1,175 @@
+{
+  "scope": "post-run descriptive panel diagnostic, not additional policy runs",
+  "all": {
+    "pcce_minus_clip_by_cfg_panel": [
+      {
+        "panel": 0,
+        "pairs": 54,
+        "wins": 14,
+        "mean_delta": 0.03833754836732361,
+        "min_delta": -0.0456226583178192,
+        "max_delta": 0.08571358360388792
+      },
+      {
+        "panel": 1,
+        "pairs": 54,
+        "wins": 5,
+        "mean_delta": 0.04031143891131433,
+        "min_delta": -0.10033462780702551,
+        "max_delta": 0.11434189565379949
+      },
+      {
+        "panel": 2,
+        "pairs": 54,
+        "wins": 54,
+        "mean_delta": -0.2503741200639555,
+        "min_delta": -0.37852928814847925,
+        "max_delta": -0.04142642338640301
+      }
+    ],
+    "policies": {
+      "pcce-r": {
+        "terminal_top1_count": 128,
+        "mean_optimal_pulls": 57.41358024691358
+      },
+      "clip": {
+        "terminal_top1_count": 145,
+        "mean_optimal_pulls": 25.938271604938272
+      },
+      "mvr": {
+        "terminal_top1_count": 141,
+        "mean_optimal_pulls": 22.925925925925927
+      }
+    },
+    "cells": 162
+  },
+  "clean": {
+    "pcce_minus_clip_by_cfg_panel": [
+      {
+        "panel": 0,
+        "pairs": 18,
+        "wins": 5,
+        "mean_delta": 0.035660017548175445,
+        "min_delta": -0.013704984063689585,
+        "max_delta": 0.0730811237811122
+      },
+      {
+        "panel": 1,
+        "pairs": 18,
+        "wins": 1,
+        "mean_delta": 0.0438955493631987,
+        "min_delta": -0.04835264896210434,
+        "max_delta": 0.10469786301896555
+      },
+      {
+        "panel": 2,
+        "pairs": 18,
+        "wins": 18,
+        "mean_delta": -0.21728416679953655,
+        "min_delta": -0.29218253963069596,
+        "max_delta": -0.0726346209701878
+      }
+    ],
+    "policies": {
+      "pcce-r": {
+        "terminal_top1_count": 41,
+        "mean_optimal_pulls": 42.24074074074074
+      },
+      "clip": {
+        "terminal_top1_count": 48,
+        "mean_optimal_pulls": 26.037037037037038
+      },
+      "mvr": {
+        "terminal_top1_count": 47,
+        "mean_optimal_pulls": 22.925925925925927
+      }
+    },
+    "cells": 54
+  },
+  "qa-inner": {
+    "pcce_minus_clip_by_cfg_panel": [
+      {
+        "panel": 0,
+        "pairs": 18,
+        "wins": 5,
+        "mean_delta": 0.04348675428379121,
+        "min_delta": -0.0456226583178192,
+        "max_delta": 0.08571358360388792
+      },
+      {
+        "panel": 1,
+        "pairs": 18,
+        "wins": 3,
+        "mean_delta": 0.0334239700751395,
+        "min_delta": -0.04042678434945257,
+        "max_delta": 0.1035393138976739
+      },
+      {
+        "panel": 2,
+        "pairs": 18,
+        "wins": 18,
+        "mean_delta": -0.2828814107149864,
+        "min_delta": -0.37852928814847925,
+        "max_delta": -0.10620334960242617
+      }
+    ],
+    "policies": {
+      "pcce-r": {
+        "terminal_top1_count": 44,
+        "mean_optimal_pulls": 72.5925925925926
+      },
+      "clip": {
+        "terminal_top1_count": 46,
+        "mean_optimal_pulls": 25.85185185185185
+      },
+      "mvr": {
+        "terminal_top1_count": 47,
+        "mean_optimal_pulls": 22.925925925925927
+      }
+    },
+    "cells": 54
+  },
+  "va-inner": {
+    "pcce_minus_clip_by_cfg_panel": [
+      {
+        "panel": 0,
+        "pairs": 18,
+        "wins": 4,
+        "mean_delta": 0.035865873270004164,
+        "min_delta": -0.030580908542513052,
+        "max_delta": 0.07122458479105953
+      },
+      {
+        "panel": 1,
+        "pairs": 18,
+        "wins": 1,
+        "mean_delta": 0.043614797295604774,
+        "min_delta": -0.10033462780702551,
+        "max_delta": 0.11434189565379949
+      },
+      {
+        "panel": 2,
+        "pairs": 18,
+        "wins": 18,
+        "mean_delta": -0.25095678267734356,
+        "min_delta": -0.3386100016132117,
+        "max_delta": -0.04142642338640301
+      }
+    ],
+    "policies": {
+      "pcce-r": {
+        "terminal_top1_count": 43,
+        "mean_optimal_pulls": 57.407407407407405
+      },
+      "clip": {
+        "terminal_top1_count": 51,
+        "mean_optimal_pulls": 25.925925925925927
+      },
+      "mvr": {
+        "terminal_top1_count": 47,
+        "mean_optimal_pulls": 22.925925925925927
+      }
+    },
+    "cells": 54
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "C": 2,
+  "allocations": 35,
+  "lambda": 1.0,
+  "lengthscale": 0.45,
+  "min_offdiag_G": 0.2880297924974456,
+  "n": 8,
+  "relative_signed_saving": 0.016480194359001055,
+  "scope": "constructed finite static certificate, no reward or regret",
+  "signed_minimizer": {
+    "counts": [
+      2,
+      1,
+      1,
+      4
+    ],
+    "signed": 3.0852652716904982,
+    "symmetric": 3.344469872705048
+  },
+  "symmetric_minimizer": {
+    "counts": [
+      3,
+      1,
+      1,
+      3
+    ],
+    "signed": 3.136963032157454,
+    "symmetric": 3.2187554786804338
+  },
+  "x": [
+    0.0,
+    0.12,
+    0.34,
+    0.71
+  ]
+}

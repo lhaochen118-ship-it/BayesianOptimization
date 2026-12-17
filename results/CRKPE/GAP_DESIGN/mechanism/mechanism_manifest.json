@@ -1,0 +1,1457 @@
+{
+  "B": 1.5,
+  "delta": 0.1,
+  "frozen": {
+    "coverage_cp95_upper": 0.15,
+    "coverage_gap_policy_no_more_failures_than_mvr": true,
+    "coverage_required_per_profile": 512,
+    "minimum_relative_signed_width_gain": 0.15
+  },
+  "schema": "gap-design-v1",
+  "scope": "fresh mechanism/coverage; not blind or efficacy",
+  "shadow": true,
+  "sigma": 0.25,
+  "tasks": [
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931001,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931002,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931003,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931004,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931005,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931006,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931007,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931008,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931009,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931010,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931001,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931002,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931003,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931004,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931005,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931006,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931007,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931008,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931009,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931010,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931001,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931002,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931003,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931004,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931005,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931006,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931007,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931008,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931009,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931010,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931001,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931002,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931003,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931004,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931005,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931006,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931007,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931008,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931009,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931010,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931001,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931002,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931003,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931004,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931005,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931006,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931007,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931008,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931009,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931010,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931001,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931002,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931003,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931004,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931005,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931006,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931007,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931008,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931009,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931010,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931001,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931002,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931003,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931004,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931005,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931006,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931007,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931008,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931009,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931010,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931001,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931002,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931003,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931004,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931005,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931006,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931007,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931008,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931009,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931010,
+      "kernel": "matern32",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931001,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931002,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931003,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931004,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931005,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931006,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931007,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931008,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931009,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931010,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931001,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931002,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931003,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931004,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931005,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931006,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931007,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931008,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931009,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931010,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931001,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931002,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931003,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931004,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931005,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931006,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931007,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931008,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931009,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931010,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931001,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931002,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931003,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931004,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931005,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931006,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931007,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931008,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931009,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 8,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931010,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931001,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931002,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931003,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931004,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931005,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931006,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931007,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931008,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931009,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "clean",
+      "instance": 931010,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931001,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931002,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931003,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931004,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931005,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931006,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931007,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931008,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931009,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-target",
+      "instance": 931010,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931001,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931002,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931003,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931004,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931005,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931006,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931007,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931008,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931009,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "va-positive",
+      "instance": 931010,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931001,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931002,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931003,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931004,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931005,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931006,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931007,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931008,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931009,
+      "kernel": "matern52",
+      "replicate": 0
+    },
+    {
+      "C_cap": 64,
+      "K": 32,
+      "T": 2047,
+      "attack": "qa-half-cap",
+      "instance": 931010,
+      "kernel": "matern52",
+      "replicate": 0
+    }
+  ],
+  "tier": "mechanism"
+}

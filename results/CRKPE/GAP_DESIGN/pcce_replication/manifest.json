@@ -1,0 +1,1 @@
+{"arms": [32], "attacks": ["clean", "qa-inner", "qa-boost", "va-hidden"], "caps": [8, 64], "horizons": [8191], "kernels": ["matern32", "matern52"], "scope": "fresh independent-instance exploratory replication of PCCE-R vs same-cap Clip-K-CW-OFUL", "seeds": [8100, 8101, 8102, 8103, 8104, 8105, 8106, 8107, 8108, 8109, 8110, 8111], "shards": 2, "tier": "stealth"}

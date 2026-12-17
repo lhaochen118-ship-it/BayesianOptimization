@@ -1,0 +1,56 @@
+{
+  "source": "https://huggingface.co/datasets/KleinWu/llmsys-hpobench",
+  "revision": "d8f9ee604fd29add380ac3120a58d3e6f1539ea5",
+  "license": "CC-BY-4.0",
+  "checksums": {
+    "15.0-1.0-16-16-1024.csv": "50d54acc033083bf4278a5a7240b1faee21c8cccd832787639498faec3e60862",
+    "15.0-1.0-16-16-2048.csv": "4118e13df2850577f1dc827fc0ad4eec70ec227742742bfca090de2466ba04a4",
+    "15.0-1.0-16-16-4096.csv": "6aa0f03fe6212c50f2f7b713b728c415f4a25f3ce035b2f91e9b46474c8c9367",
+    "5.0-1.0-16-16-1024.csv": "2fd1ff5c73e00d1df71f98f4449693f6941f4acf7334dba062d9f46b9faf63a3",
+    "5.0-1.0-16-16-2048.csv": "f517f112a93c793d8f9e241deb79b3c1f21398d69b6e577aad49de0c4dae796f",
+    "5.0-1.0-16-16-4096.csv": "0f9022d0633d8ec89bdea6587c43d5023a4577549c933dc00cb5a97e91601d6a",
+    "inf-1.0-16-16-1024.csv": "0866b2d1a71c765a793b979640a56261ea31e444d517032f47a4846ab9c1ee1c",
+    "inf-1.0-16-16-2048.csv": "b49d508bdcc2b0a4c7d2bc23c8aff7efd86b3355d4301ccb3925b9a0c9ebdd74",
+    "inf-1.0-16-16-4096.csv": "66c5302ce2b4a0ad3c688e52cf257ae8b03912d89c5445738b44ad6ae6b59d28",
+    "15.0-1.0-16-16-1024.metadata.json": "0cfc39d18aa8936b957959ee35010ad47479eaae6fab98d338d3b92cf27b1f3d",
+    "15.0-1.0-16-16-2048.metadata.json": "a2f56f4a3c41a28702deb110f1b435a68b389549f866a75a2aec85122ed74a4b",
+    "15.0-1.0-16-16-4096.metadata.json": "f71049659519486d35ce5bafb6e75589a43366cc4e7b98bd456154179e4e22e2",
+    "5.0-1.0-16-16-1024.metadata.json": "895bee531fff62879c9b9a1cc029058f1b0b964162e087d6fbae1eeaf6db0533",
+    "5.0-1.0-16-16-2048.metadata.json": "e4273572be583867567924da95820870908f618ebee303588ef8e367a64dc7f4",
+    "5.0-1.0-16-16-4096.metadata.json": "e2856801688353b503823dc42cadfaafc4f3546d0beb8cf176b25f36bebf3dfc",
+    "inf-1.0-16-16-1024.metadata.json": "dcfe3aec3b8274a76007de2dc27d4dd7cda24bbb3f0705f234701a394e9f22f8",
+    "inf-1.0-16-16-2048.metadata.json": "86024ac52ff5b773f61a77d951e66ee659565b29736efa1b5c09b35bf63936d6",
+    "inf-1.0-16-16-4096.metadata.json": "c63ad96ee4aab9df54ce0f3f728777a06de97773fa7489e39282ff8819380b1a"
+  },
+  "source_checksums": {
+    "pcce.py": "7d26dc6a31277ebd20060d55af34cce02f3bec148f5025a90b9132792dbcf420",
+    "prototype.py": "8aa7a264029b93f52fb84235fa63a4143df796ab1f062c287b031c78ce027a9e",
+    "clip_kcw_oful.py": "7fa787377455829dfe1b75ae66e8c6820ab64b94f8ae7c9dae8afdf5e08a65c2",
+    "count_protocol.py": "def20ba7ad7f9f55cb2bbf40ba6106da82d5ea2deea53d320c77f4e920c4cda0",
+    "freq_env.py": "c8f68810059d2ac3a7a6179f0b45d957b7c8d4850cc7276992c14c5b1aa1b844"
+  },
+  "T": 511,
+  "C_cap": 8,
+  "actual": {
+    "clean": 0,
+    "qa-inner": 8,
+    "va-inner": 8
+  },
+  "sigma": 0.025,
+  "B": 1.5,
+  "delta": 0.1,
+  "kernel": "Matern32 on RMS min-max feature distance",
+  "length": 0.6,
+  "objective": "obj-output_throughput+",
+  "reward_scale": 4096,
+  "seeds": [
+    2636,
+    2637
+  ],
+  "panels_per_workload": 3,
+  "n_policy": 3,
+  "qa": "replace with -.05 if queried a top-six arm, no current noise",
+  "va": "replace with y_clean -.12 only if queried top six and current noise positive",
+  "scopes": "fixed measured objective, synthetic noise/calibrations only; not RKHS coverage, not proof, not blind",
+  "runner_sha": "54a33f4c76c14487a4569c10ce43980baccda89e515e9dd90247b8080ce202d0"
+}
