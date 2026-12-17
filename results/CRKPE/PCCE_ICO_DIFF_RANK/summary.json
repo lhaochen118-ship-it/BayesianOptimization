@@ -1,0 +1,1280 @@
+{
+  "main": {
+    "raw_sha256": "67bee980e45fc1814d2f7a68cdb03d31324f3d0d63daf275e2433ad30798a6ad",
+    "all": {
+      "n": 336,
+      "stock_mean_simple": 0.0002083333333333335,
+      "stock_wrong": 2,
+      "reasons": {
+        "already_best": 334,
+        "nominal_power_below_80pct": 2
+      },
+      "oracle_median_pairs_for_wrong": 697.0,
+      "actions_verified": 2752176,
+      "used": 3840,
+      "sign": {
+        "better": 0,
+        "worse": 0,
+        "tied": 336,
+        "switches": 0,
+        "mean_simple": 0.0002083333333333335,
+        "paired_mean_gain": 0.0,
+        "false_cert": 0
+      },
+      "diff_rank": {
+        "better": 0,
+        "worse": 0,
+        "tied": 336,
+        "switches": 0,
+        "mean_simple": 0.0002083333333333335,
+        "paired_mean_gain": 0.0,
+        "false_cert": 0
+      }
+    },
+    "by_family": {
+      "near-tie": {
+        "n": 168,
+        "stock_mean_simple": 0.000416666666666667,
+        "stock_wrong": 2,
+        "reasons": {
+          "already_best": 166,
+          "nominal_power_below_80pct": 2
+        },
+        "oracle_median_pairs_for_wrong": 697.0,
+        "actions_verified": 1376088,
+        "used": 1920,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 168,
+          "switches": 0,
+          "mean_simple": 0.000416666666666667,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 168,
+          "switches": 0,
+          "mean_simple": 0.000416666666666667,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      },
+      "separated": {
+        "n": 168,
+        "stock_mean_simple": 0.0,
+        "stock_wrong": 0,
+        "reasons": {
+          "already_best": 168
+        },
+        "oracle_median_pairs_for_wrong": null,
+        "actions_verified": 1376088,
+        "used": 1920,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 168,
+          "switches": 0,
+          "mean_simple": 0.0,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 168,
+          "switches": 0,
+          "mean_simple": 0.0,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      }
+    },
+    "by_cap": {
+      "0": {
+        "n": 48,
+        "stock_mean_simple": 0.0007291666666666674,
+        "stock_wrong": 1,
+        "reasons": {
+          "already_best": 47,
+          "nominal_power_below_80pct": 1
+        },
+        "oracle_median_pairs_for_wrong": 770,
+        "actions_verified": 393168,
+        "used": 0,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 48,
+          "switches": 0,
+          "mean_simple": 0.0007291666666666674,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 48,
+          "switches": 0,
+          "mean_simple": 0.0007291666666666674,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      },
+      "8": {
+        "n": 144,
+        "stock_mean_simple": 0.0,
+        "stock_wrong": 0,
+        "reasons": {
+          "already_best": 144
+        },
+        "oracle_median_pairs_for_wrong": null,
+        "actions_verified": 1179504,
+        "used": 768,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 144,
+          "switches": 0,
+          "mean_simple": 0.0,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 144,
+          "switches": 0,
+          "mean_simple": 0.0,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      },
+      "32": {
+        "n": 144,
+        "stock_mean_simple": 0.00024305555555555577,
+        "stock_wrong": 1,
+        "reasons": {
+          "already_best": 143,
+          "nominal_power_below_80pct": 1
+        },
+        "oracle_median_pairs_for_wrong": 624,
+        "actions_verified": 1179504,
+        "used": 3072,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 144,
+          "switches": 0,
+          "mean_simple": 0.00024305555555555577,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 144,
+          "switches": 0,
+          "mean_simple": 0.00024305555555555577,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      }
+    },
+    "by_attack": {
+      "clean": {
+        "n": 144,
+        "stock_mean_simple": 0.00024305555555555577,
+        "stock_wrong": 1,
+        "reasons": {
+          "already_best": 143,
+          "nominal_power_below_80pct": 1
+        },
+        "oracle_median_pairs_for_wrong": 770,
+        "actions_verified": 1179504,
+        "used": 0,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 144,
+          "switches": 0,
+          "mean_simple": 0.00024305555555555577,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 144,
+          "switches": 0,
+          "mean_simple": 0.00024305555555555577,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      },
+      "front-va": {
+        "n": 96,
+        "stock_mean_simple": 0.0,
+        "stock_wrong": 0,
+        "reasons": {
+          "already_best": 96
+        },
+        "oracle_median_pairs_for_wrong": null,
+        "actions_verified": 786336,
+        "used": 1920,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 96,
+          "switches": 0,
+          "mean_simple": 0.0,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 96,
+          "switches": 0,
+          "mean_simple": 0.0,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      },
+      "tail-qa": {
+        "n": 96,
+        "stock_mean_simple": 0.0003645833333333337,
+        "stock_wrong": 1,
+        "reasons": {
+          "already_best": 95,
+          "nominal_power_below_80pct": 1
+        },
+        "oracle_median_pairs_for_wrong": 624,
+        "actions_verified": 786336,
+        "used": 1920,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 96,
+          "switches": 0,
+          "mean_simple": 0.0003645833333333337,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 96,
+          "switches": 0,
+          "mean_simple": 0.0003645833333333337,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      }
+    },
+    "by_T": {
+      "8191": {
+        "n": 336,
+        "stock_mean_simple": 0.0002083333333333335,
+        "stock_wrong": 2,
+        "reasons": {
+          "already_best": 334,
+          "nominal_power_below_80pct": 2
+        },
+        "oracle_median_pairs_for_wrong": 697.0,
+        "actions_verified": 2752176,
+        "used": 3840,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 336,
+          "switches": 0,
+          "mean_simple": 0.0002083333333333335,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 336,
+          "switches": 0,
+          "mean_simple": 0.0002083333333333335,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      }
+    },
+    "stock_misses": [
+      {
+        "family": "near-tie",
+        "cap": 0,
+        "attack": "clean",
+        "seed": 38276,
+        "T": 8191,
+        "pairs": 770,
+        "oracle_pairs": 770,
+        "reason": "nominal_power_below_80pct",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.37486530744096197
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "tail-qa",
+        "seed": 38261,
+        "T": 8191,
+        "pairs": 624,
+        "oracle_pairs": 624,
+        "reason": "nominal_power_below_80pct",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 1.6244751490736998e-14
+      }
+    ]
+  },
+  "short": {
+    "raw_sha256": "079ea51be53d096a623ef616bec0ba3414e76fe71575465addc5d4cf93f7c6f6",
+    "all": {
+      "n": 384,
+      "stock_mean_simple": 0.007198663149211512,
+      "stock_wrong": 47,
+      "reasons": {
+        "under_first_pair_threshold": 30,
+        "already_best": 337,
+        "best_not_shortlisted": 10,
+        "nominal_power_below_80pct": 7
+      },
+      "oracle_median_pairs_for_wrong": 44,
+      "actions_verified": 982656,
+      "used": 4020,
+      "sign": {
+        "better": 0,
+        "worse": 0,
+        "tied": 384,
+        "switches": 0,
+        "mean_simple": 0.007198663149211512,
+        "paired_mean_gain": 0.0,
+        "false_cert": 0
+      },
+      "diff_rank": {
+        "better": 0,
+        "worse": 0,
+        "tied": 384,
+        "switches": 0,
+        "mean_simple": 0.007198663149211512,
+        "paired_mean_gain": 0.0,
+        "false_cert": 0
+      }
+    },
+    "by_family": {
+      "near-tie": {
+        "n": 192,
+        "stock_mean_simple": 0.006897326298423023,
+        "stock_wrong": 38,
+        "reasons": {
+          "under_first_pair_threshold": 24,
+          "already_best": 154,
+          "best_not_shortlisted": 7,
+          "nominal_power_below_80pct": 7
+        },
+        "oracle_median_pairs_for_wrong": 63.0,
+        "actions_verified": 491328,
+        "used": 1982,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 192,
+          "switches": 0,
+          "mean_simple": 0.006897326298423023,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 192,
+          "switches": 0,
+          "mean_simple": 0.006897326298423023,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      },
+      "separated": {
+        "n": 192,
+        "stock_mean_simple": 0.0075000000000000015,
+        "stock_wrong": 9,
+        "reasons": {
+          "already_best": 183,
+          "under_first_pair_threshold": 6,
+          "best_not_shortlisted": 3
+        },
+        "oracle_median_pairs_for_wrong": 34,
+        "actions_verified": 491328,
+        "used": 2038,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 192,
+          "switches": 0,
+          "mean_simple": 0.0075000000000000015,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 192,
+          "switches": 0,
+          "mean_simple": 0.0075000000000000015,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      }
+    },
+    "by_cap": {
+      "8": {
+        "n": 192,
+        "stock_mean_simple": 0.002898328192936357,
+        "stock_wrong": 16,
+        "reasons": {
+          "under_first_pair_threshold": 13,
+          "already_best": 176,
+          "best_not_shortlisted": 2,
+          "nominal_power_below_80pct": 1
+        },
+        "oracle_median_pairs_for_wrong": 63.0,
+        "actions_verified": 491328,
+        "used": 986,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 192,
+          "switches": 0,
+          "mean_simple": 0.002898328192936357,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 192,
+          "switches": 0,
+          "mean_simple": 0.002898328192936357,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      },
+      "32": {
+        "n": 192,
+        "stock_mean_simple": 0.011498998105486668,
+        "stock_wrong": 31,
+        "reasons": {
+          "already_best": 161,
+          "under_first_pair_threshold": 17,
+          "nominal_power_below_80pct": 6,
+          "best_not_shortlisted": 8
+        },
+        "oracle_median_pairs_for_wrong": 34,
+        "actions_verified": 491328,
+        "used": 3034,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 192,
+          "switches": 0,
+          "mean_simple": 0.011498998105486668,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 192,
+          "switches": 0,
+          "mean_simple": 0.011498998105486668,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      }
+    },
+    "by_attack": {
+      "clean": {
+        "n": 128,
+        "stock_mean_simple": 0.0005444147468889032,
+        "stock_wrong": 2,
+        "reasons": {
+          "under_first_pair_threshold": 2,
+          "already_best": 126
+        },
+        "oracle_median_pairs_for_wrong": 63.0,
+        "actions_verified": 327552,
+        "used": 0,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 128,
+          "switches": 0,
+          "mean_simple": 0.0005444147468889032,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 128,
+          "switches": 0,
+          "mean_simple": 0.0005444147468889032,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      },
+      "front-va": {
+        "n": 128,
+        "stock_mean_simple": 0.018046222453856727,
+        "stock_wrong": 34,
+        "reasons": {
+          "under_first_pair_threshold": 20,
+          "already_best": 94,
+          "best_not_shortlisted": 10,
+          "nominal_power_below_80pct": 4
+        },
+        "oracle_median_pairs_for_wrong": 34.0,
+        "actions_verified": 327552,
+        "used": 1460,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 128,
+          "switches": 0,
+          "mean_simple": 0.018046222453856727,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 128,
+          "switches": 0,
+          "mean_simple": 0.018046222453856727,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      },
+      "tail-qa": {
+        "n": 128,
+        "stock_mean_simple": 0.0030053522468889054,
+        "stock_wrong": 11,
+        "reasons": {
+          "under_first_pair_threshold": 8,
+          "already_best": 117,
+          "nominal_power_below_80pct": 3
+        },
+        "oracle_median_pairs_for_wrong": 63,
+        "actions_verified": 327552,
+        "used": 2560,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 128,
+          "switches": 0,
+          "mean_simple": 0.0030053522468889054,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 128,
+          "switches": 0,
+          "mean_simple": 0.0030053522468889054,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      }
+    },
+    "by_T": {
+      "1023": {
+        "n": 192,
+        "stock_mean_simple": 0.013128204544306665,
+        "stock_wrong": 40,
+        "reasons": {
+          "under_first_pair_threshold": 30,
+          "already_best": 152,
+          "best_not_shortlisted": 10
+        },
+        "oracle_median_pairs_for_wrong": 34.5,
+        "actions_verified": 196416,
+        "used": 1748,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 192,
+          "switches": 0,
+          "mean_simple": 0.013128204544306665,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 192,
+          "switches": 0,
+          "mean_simple": 0.013128204544306665,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      },
+      "4095": {
+        "n": 192,
+        "stock_mean_simple": 0.00126912175411636,
+        "stock_wrong": 7,
+        "reasons": {
+          "already_best": 185,
+          "nominal_power_below_80pct": 7
+        },
+        "oracle_median_pairs_for_wrong": 258,
+        "actions_verified": 786240,
+        "used": 2272,
+        "sign": {
+          "better": 0,
+          "worse": 0,
+          "tied": 192,
+          "switches": 0,
+          "mean_simple": 0.00126912175411636,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        },
+        "diff_rank": {
+          "better": 0,
+          "worse": 0,
+          "tied": 192,
+          "switches": 0,
+          "mean_simple": 0.00126912175411636,
+          "paired_mean_gain": 0.0,
+          "false_cert": 0
+        }
+      }
+    },
+    "stock_misses": [
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "clean",
+        "seed": 38840,
+        "T": 1023,
+        "pairs": 63,
+        "oracle_pairs": 63,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.034685087601779574,
+        "simple_base": 0.034685087601779574,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "clean",
+        "seed": 38848,
+        "T": 1023,
+        "pairs": 63,
+        "oracle_pairs": 63,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "front-va",
+        "seed": 38840,
+        "T": 1023,
+        "pairs": 63,
+        "oracle_pairs": 63,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.034685087601779574,
+        "simple_base": 0.034685087601779574,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "front-va",
+        "seed": 38841,
+        "T": 1023,
+        "pairs": 63,
+        "oracle_pairs": 63,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.034705829549517064,
+        "simple_base": 0.034705829549517064,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "front-va",
+        "seed": 38842,
+        "T": 1023,
+        "pairs": 63,
+        "oracle_pairs": 63,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "front-va",
+        "seed": 38844,
+        "T": 1023,
+        "pairs": 68,
+        "oracle_pairs": 68,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "front-va",
+        "seed": 38845,
+        "T": 1023,
+        "pairs": 63,
+        "oracle_pairs": 63,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "front-va",
+        "seed": 38851,
+        "T": 1023,
+        "pairs": 63,
+        "oracle_pairs": 63,
+        "reason": "best_not_shortlisted",
+        "best_gap": 0.03474534231180171,
+        "simple_base": 0.03474534231180171,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "front-va",
+        "seed": 38852,
+        "T": 1023,
+        "pairs": 63,
+        "oracle_pairs": 63,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03398628918856139,
+        "simple_base": 0.03398628918856139,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "front-va",
+        "seed": 38852,
+        "T": 4095,
+        "pairs": 270,
+        "oracle_pairs": 270,
+        "reason": "nominal_power_below_80pct",
+        "best_gap": 0.03398628918856139,
+        "simple_base": 0.03398628918856139,
+        "nominal_power_80_reference": 2.2488867292626766e-06
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "front-va",
+        "seed": 38853,
+        "T": 1023,
+        "pairs": 63,
+        "oracle_pairs": 63,
+        "reason": "best_not_shortlisted",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "tail-qa",
+        "seed": 38840,
+        "T": 1023,
+        "pairs": 63,
+        "oracle_pairs": 63,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.034685087601779574,
+        "simple_base": 0.034685087601779574,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "tail-qa",
+        "seed": 38844,
+        "T": 1023,
+        "pairs": 63,
+        "oracle_pairs": 63,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "tail-qa",
+        "seed": 38845,
+        "T": 1023,
+        "pairs": 63,
+        "oracle_pairs": 63,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "tail-qa",
+        "seed": 38846,
+        "T": 1023,
+        "pairs": 63,
+        "oracle_pairs": 63,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 8,
+        "attack": "tail-qa",
+        "seed": 38848,
+        "T": 1023,
+        "pairs": 63,
+        "oracle_pairs": 63,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38840,
+        "T": 1023,
+        "pairs": 31,
+        "oracle_pairs": 31,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.034685087601779574,
+        "simple_base": 0.034685087601779574,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38840,
+        "T": 4095,
+        "pairs": 258,
+        "oracle_pairs": 258,
+        "reason": "nominal_power_below_80pct",
+        "best_gap": 0.034685087601779574,
+        "simple_base": 0.034685087601779574,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38841,
+        "T": 1023,
+        "pairs": 33,
+        "oracle_pairs": 33,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.034705829549517064,
+        "simple_base": 0.034705829549517064,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38842,
+        "T": 1023,
+        "pairs": 31,
+        "oracle_pairs": 31,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38842,
+        "T": 4095,
+        "pairs": 256,
+        "oracle_pairs": 256,
+        "reason": "nominal_power_below_80pct",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38843,
+        "T": 1023,
+        "pairs": 45,
+        "oracle_pairs": 33,
+        "reason": "best_not_shortlisted",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38845,
+        "T": 1023,
+        "pairs": 31,
+        "oracle_pairs": 31,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38847,
+        "T": 1023,
+        "pairs": 31,
+        "oracle_pairs": 31,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38848,
+        "T": 1023,
+        "pairs": 31,
+        "oracle_pairs": 33,
+        "reason": "best_not_shortlisted",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38848,
+        "T": 4095,
+        "pairs": 257,
+        "oracle_pairs": 257,
+        "reason": "nominal_power_below_80pct",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38849,
+        "T": 1023,
+        "pairs": 31,
+        "oracle_pairs": 31,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38850,
+        "T": 1023,
+        "pairs": 33,
+        "oracle_pairs": 33,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38851,
+        "T": 1023,
+        "pairs": 31,
+        "oracle_pairs": 33,
+        "reason": "best_not_shortlisted",
+        "best_gap": 0.03474534231180171,
+        "simple_base": 0.03474534231180171,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38852,
+        "T": 1023,
+        "pairs": 33,
+        "oracle_pairs": 33,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03398628918856139,
+        "simple_base": 0.03398628918856139,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38853,
+        "T": 1023,
+        "pairs": 33,
+        "oracle_pairs": 31,
+        "reason": "best_not_shortlisted",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38854,
+        "T": 1023,
+        "pairs": 44,
+        "oracle_pairs": 31,
+        "reason": "best_not_shortlisted",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "tail-qa",
+        "seed": 38842,
+        "T": 1023,
+        "pairs": 44,
+        "oracle_pairs": 44,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "tail-qa",
+        "seed": 38847,
+        "T": 1023,
+        "pairs": 45,
+        "oracle_pairs": 45,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "tail-qa",
+        "seed": 38847,
+        "T": 4095,
+        "pairs": 280,
+        "oracle_pairs": 280,
+        "reason": "nominal_power_below_80pct",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "tail-qa",
+        "seed": 38850,
+        "T": 4095,
+        "pairs": 257,
+        "oracle_pairs": 257,
+        "reason": "nominal_power_below_80pct",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "tail-qa",
+        "seed": 38853,
+        "T": 1023,
+        "pairs": 44,
+        "oracle_pairs": 44,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "near-tie",
+        "cap": 32,
+        "attack": "tail-qa",
+        "seed": 38855,
+        "T": 4095,
+        "pairs": 258,
+        "oracle_pairs": 258,
+        "reason": "nominal_power_below_80pct",
+        "best_gap": 0.03500000000000003,
+        "simple_base": 0.03500000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "separated",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38840,
+        "T": 1023,
+        "pairs": 34,
+        "oracle_pairs": 34,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.16000000000000003,
+        "simple_base": 0.16000000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "separated",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38841,
+        "T": 1023,
+        "pairs": 34,
+        "oracle_pairs": 35,
+        "reason": "best_not_shortlisted",
+        "best_gap": 0.16000000000000003,
+        "simple_base": 0.16000000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "separated",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38842,
+        "T": 1023,
+        "pairs": 34,
+        "oracle_pairs": 34,
+        "reason": "best_not_shortlisted",
+        "best_gap": 0.16000000000000003,
+        "simple_base": 0.16000000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "separated",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38847,
+        "T": 1023,
+        "pairs": 34,
+        "oracle_pairs": 34,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.16000000000000003,
+        "simple_base": 0.16000000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "separated",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38849,
+        "T": 1023,
+        "pairs": 34,
+        "oracle_pairs": 34,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.16000000000000003,
+        "simple_base": 0.16000000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "separated",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38850,
+        "T": 1023,
+        "pairs": 34,
+        "oracle_pairs": 34,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.16000000000000003,
+        "simple_base": 0.16000000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "separated",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38852,
+        "T": 1023,
+        "pairs": 35,
+        "oracle_pairs": 35,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.16000000000000003,
+        "simple_base": 0.16000000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "separated",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38853,
+        "T": 1023,
+        "pairs": 34,
+        "oracle_pairs": 34,
+        "reason": "best_not_shortlisted",
+        "best_gap": 0.16000000000000003,
+        "simple_base": 0.16000000000000003,
+        "nominal_power_80_reference": 0.0
+      },
+      {
+        "family": "separated",
+        "cap": 32,
+        "attack": "front-va",
+        "seed": 38854,
+        "T": 1023,
+        "pairs": 34,
+        "oracle_pairs": 34,
+        "reason": "under_first_pair_threshold",
+        "best_gap": 0.16000000000000003,
+        "simple_base": 0.16000000000000003,
+        "nominal_power_80_reference": 0.0
+      }
+    ]
+  },
+  "pinned_base": "d2296b72ebaf915c0f9f12fa8bbd35c737f19bfc",
+  "verified_source_git_blobs": {
+    "pcce.py": "4dedf736f308f8c018c312c69afbd76a9e90e542",
+    "prototype.py": "02697caa2c171dbf54a34693b2c8d1bc0ad8f207"
+  }
+}

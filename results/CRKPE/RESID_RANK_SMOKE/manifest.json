@@ -1,0 +1,34 @@
+{
+  "T": 2047,
+  "K": 16,
+  "B": 1.5,
+  "sigma": 0.25,
+  "base_delta": 0.05,
+  "rank_delta": 0.05,
+  "regimes": [
+    "rkhs",
+    "near-tie-correlated"
+  ],
+  "seeds": [
+    48871,
+    48872,
+    48873,
+    48874,
+    48875,
+    48876
+  ],
+  "caps": [
+    4,
+    16
+  ],
+  "attacks": [
+    "clean",
+    "qa-interior",
+    "va-interior"
+  ],
+  "gate": "Advance only after nonvacuity: >=10% width reduction on identical block relative to signed KRR in at least one predeclared cap-positive correlated/attack cell, plus at least one nontrivial newly certified decision and no coverage issues. Not a final method PASS.",
+  "groups": "direct vs pooled geometry-only vs pooled prior; identical cap and delta; direct KS sensitivity control",
+  "source": "722f640b0c890005b8996af5c71ec172aebc435d",
+  "workers": 2,
+  "smoke": true
+}
