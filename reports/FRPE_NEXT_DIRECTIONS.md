@@ -262,3 +262,20 @@ Z_rep, because Z ≈ 25 (F10: 25.0–25.4) makes the width 192–330 at C = 64.
 3. D3 locally.
 4. D9, conditional on D4.
 5. D6 / D7, only if gates pass.
+
+## Nối tiếp V3 — CR-KPE, known cap trước và unknown-cap frontier sau (2026-12-17)
+
+Nền audit: `0ce5c21f431ff538bc4f765da5d8fd106de02535`. Chi tiết: [Research Execution Specification V3](./BO_CRKPE_RESEARCH_EXECUTION_SPEC_V3.md). **Chưa có verdict benchmark mới của CR-KPE.** Đọc `OPERATING_RULES.md`; không rerun báo cáo cũ. Ghi progress %, logs vào results. Không chỉnh nấc frozen PASS để biến miss thành thắng.
+
+| ID | Wave / phụ thuộc | Việc cần làm | Điều kiện ra wave sau |
+|:--|:--|:--|:--|
+| CR0-AUDIT | 0, song song | Dùng artifacts đã có, đọc unit tests và audit SHA; xác nhận fixed cap tách khỏi actual; soát F0 ADD không chạy do thiếu distribution | PASS schema/harness; tái dùng F12/F16/F18/F19 raw |
+| CR0-NOV | 0, song song | Novelty ledger: Matérn \(\nu>1\), clean noise Gaussian, FREQ-VA; chống collision với RGP-PE, RCGP, Robust Zooming, Clip+CW, Janz et al. | Định danh phần mới hoặc thu hẹp theorem; không claim first |
+| CR0-UP | 0, song song | T1–T3 clipped KRR, uniform λ MIG, T5 code audit | Review proof và phản ví dụ |
+| CR0-LOW | 0, song song | T4 bump + Gaussian reflection/cap; T6 hậu giao chỉ sau proof cốt lõi | PASS lemmas ở đúng model, không chuyển sang QA |
+| CR0-IMPL | 0, đợi config/model thống nhất | Draft exact float64 prototype, count protocol, S1–S14, replay sharded | Không leak, unit tests và audit chạy xong |
+| CR1-PILOT | 1, sau CR0 | Benchmark mới chỉ những fixture chưa có (fixed public cap across actual, Matérn λ curve, matched baseline). Kiểm D24 bằng mask/no-mask cùng cadence trước khi tune | Freeze manifest hoặc WEAK-NEG + biến thể |
+| CR2-BLIND | 2, sau pilot/freeze | Holdout độc lập, matched Clip-K-CW-OFUL, FRPE-Med và λ=1; only long shards nếu profiling đạt | Kết quả, proof, độ tái lập; verdict theo nội quy |
+
+Nếu WEAK-NEG: **V-A** signed contrast giữ λ, PASS giảm median width ≥15% và coverage đạt S11; **V-B** clipping bằng certified interval từ epoch trước, PASS clean paired regret giảm ≥0,01 trên ít nhất một cap dương và coverage đạt S11; nếu λ là nguyên nhân trực tiếp, **V-C** soft-λ gắn nhãn heuristic, không nhận theorem. Mở thêm một regime có lý do và giữ frozen holdout riêng. Chỉ gắn FAIL sau ratio ≥2 + CI loại 1 ở tất cả regimes nhắm tới, hai variants thất bại, và audit code sạch. Tiếp tục tự động khi dependency cho phép.
+
