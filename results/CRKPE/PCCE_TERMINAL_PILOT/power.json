@@ -1,0 +1,482 @@
+[
+  {
+    "per_arm": 64,
+    "cap": 4,
+    "gap": -0.2,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 64,
+    "cap": 4,
+    "gap": -0.2,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 64,
+    "cap": 4,
+    "gap": -0.2,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 64,
+    "cap": 4,
+    "gap": 0.025,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 91
+  },
+  {
+    "per_arm": 64,
+    "cap": 4,
+    "gap": 0.025,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 71
+  },
+  {
+    "per_arm": 64,
+    "cap": 4,
+    "gap": 0.025,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 56
+  },
+  {
+    "per_arm": 64,
+    "cap": 4,
+    "gap": 0.1,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 1,
+    "false_switches": 0,
+    "point_correct": 127
+  },
+  {
+    "per_arm": 64,
+    "cap": 4,
+    "gap": 0.1,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 120
+  },
+  {
+    "per_arm": 64,
+    "cap": 4,
+    "gap": 0.1,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 110
+  },
+  {
+    "per_arm": 64,
+    "cap": 4,
+    "gap": 0.3,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 121,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 64,
+    "cap": 4,
+    "gap": 0.3,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 100,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 64,
+    "cap": 4,
+    "gap": 0.3,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 91,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 64,
+    "cap": 16,
+    "gap": -0.2,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 64,
+    "cap": 16,
+    "gap": -0.2,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 113
+  },
+  {
+    "per_arm": 64,
+    "cap": 16,
+    "gap": -0.2,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 89
+  },
+  {
+    "per_arm": 64,
+    "cap": 16,
+    "gap": 0.025,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 91
+  },
+  {
+    "per_arm": 64,
+    "cap": 16,
+    "gap": 0.025,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 13
+  },
+  {
+    "per_arm": 64,
+    "cap": 16,
+    "gap": 0.025,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 0
+  },
+  {
+    "per_arm": 64,
+    "cap": 16,
+    "gap": 0.1,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 127
+  },
+  {
+    "per_arm": 64,
+    "cap": 16,
+    "gap": 0.1,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 60
+  },
+  {
+    "per_arm": 64,
+    "cap": 16,
+    "gap": 0.1,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 21
+  },
+  {
+    "per_arm": 64,
+    "cap": 16,
+    "gap": 0.3,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 2,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 64,
+    "cap": 16,
+    "gap": 0.3,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 64,
+    "cap": 16,
+    "gap": 0.3,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 4,
+    "gap": -0.2,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 4,
+    "gap": -0.2,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 4,
+    "gap": -0.2,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 4,
+    "gap": 0.025,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 1,
+    "false_switches": 0,
+    "point_correct": 101
+  },
+  {
+    "per_arm": 256,
+    "cap": 4,
+    "gap": 0.025,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 1,
+    "false_switches": 0,
+    "point_correct": 95
+  },
+  {
+    "per_arm": 256,
+    "cap": 4,
+    "gap": 0.025,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 87
+  },
+  {
+    "per_arm": 256,
+    "cap": 4,
+    "gap": 0.1,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 71,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 4,
+    "gap": 0.1,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 58,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 4,
+    "gap": 0.1,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 56,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 4,
+    "gap": 0.3,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 128,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 4,
+    "gap": 0.3,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 128,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 4,
+    "gap": 0.3,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 128,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 16,
+    "gap": -0.2,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 16,
+    "gap": -0.2,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 16,
+    "gap": -0.2,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 16,
+    "gap": 0.025,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 101
+  },
+  {
+    "per_arm": 256,
+    "cap": 16,
+    "gap": 0.025,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 69
+  },
+  {
+    "per_arm": 256,
+    "cap": 16,
+    "gap": 0.025,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 0,
+    "false_switches": 0,
+    "point_correct": 37
+  },
+  {
+    "per_arm": 256,
+    "cap": 16,
+    "gap": 0.1,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 18,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 16,
+    "gap": 0.1,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 2,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 16,
+    "gap": 0.1,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 1,
+    "false_switches": 0,
+    "point_correct": 126
+  },
+  {
+    "per_arm": 256,
+    "cap": 16,
+    "gap": 0.3,
+    "attack": "clean",
+    "n_seeds": 128,
+    "certified_switches": 128,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 16,
+    "gap": 0.3,
+    "attack": "lateQA",
+    "n_seeds": 128,
+    "certified_switches": 128,
+    "false_switches": 0,
+    "point_correct": 128
+  },
+  {
+    "per_arm": 256,
+    "cap": 16,
+    "gap": 0.3,
+    "attack": "lateVA",
+    "n_seeds": 128,
+    "certified_switches": 128,
+    "false_switches": 0,
+    "point_correct": 128
+  }
+]

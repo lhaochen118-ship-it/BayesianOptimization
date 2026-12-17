@@ -1,0 +1,37 @@
+{
+  "seeds": [
+    17620,
+    17621,
+    17622,
+    17623,
+    17624,
+    17625,
+    17626,
+    17627,
+    17628,
+    17629,
+    17630,
+    17631
+  ],
+  "horizons": [
+    639,
+    1023
+  ],
+  "caps": [
+    4,
+    16
+  ],
+  "attacks": [
+    "clean",
+    "lateQA",
+    "lateVA"
+  ],
+  "K": 16,
+  "suffix": 128,
+  "sigma": 0.25,
+  "B": 1.5,
+  "delta": 0.1,
+  "kernel": "matern32",
+  "source": "bb271753054ff17c3d5120fe9281b22052504e2a",
+  "note": "Synthetic discovery only. Primary R2 (certified switch) vs stock PCCE-R. M2/M4 mandatory point-estimator ablations; R4 wider-shortlist variant. Gate: >=10% reduction mean terminal simple regret, <=5% relative increase in mean cumulative vs stock; paired cluster upper CI <0 on terminal difference, separate clean/QA/VA and horizon. No global best certificate. No G3."
+}
